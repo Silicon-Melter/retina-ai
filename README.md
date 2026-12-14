@@ -17,13 +17,43 @@ project and is not included.
 
 ## How it works
 
+```mermaid
+flowchart LR
+    subgraph roadside["Roadside (edge/)"]
+        cam["CCTV camera<br/>(already installed)"]
+        relay["Camera relay<br/>MediaMTX on Raspberry Pi 5"]
+        amb["Ambulance detector<br/>YOLO11 + CLIP on Jetson Thor"]
+    end
+
+    subgraph perception["perception/"]
+        det["Detect vehicles<br/>D-FINE-X, 1 frame/s"]
+        lanes["Count queues<br/>per lane"]
+        privacy["Privacy edge<br/>no pixels leave"]
+    end
+
+    calib["map/<br/>camera calibration<br/>pixel to lat/lon"]
+    hub["hub/<br/>ingest, dashboard,<br/>traffic map, plan queue"]
+
+    subgraph planner["planner/"]
+        costs["1. Live travel time<br/>per road and light"]
+        routes["2. Up to 3 distinct<br/>routes to hospital"]
+        greens["3. Early green for<br/>every light on each"]
+        pick["4. Earliest predicted<br/>arrival wins"]
+    end
+
+    plan["Route + signal plan<br/>(simulated in SUMO)"]
+    twin["Digital twin<br/>3D live view"]
+
+    cam --> relay --> det --> lanes --> privacy
+    calib -.-> privacy
+    privacy -- "anonymous observations:<br/>class, position, lane, counts" --> hub
+    privacy --> twin
+    amb -- "ambulance sightings" --> hub
+    hub --> costs --> routes --> greens --> pick --> plan
+    plan --> twin
+    plan -. "re-plan every second" .-> costs
 ```
- CCTV camera ──► perception ──► anonymous observations ──► hub ──► planner ──► signal plan + route
- (existing)      detect vehicles,    (class, position, lane,      (server)   pick route,      (simulated)
-                 count queues        lane counts; no pixels)                 schedule greens
-                       │                                            │
-                       └──────────► map: pixel → lat/lon ◄──────────┴──► digital twin (3D view, SUMO)
-```
+
 
 1. **Perception** (`perception/`) detects vehicles in one camera frame per second (D-FINE-X) and turns them into
    per-lane queue counts. The privacy edge (`perception/scripts/edge.py`) sends only an anonymous observation per
