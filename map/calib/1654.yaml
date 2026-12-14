@@ -1,0 +1,21 @@
+camera: 1654  # BMA TF-PY-03, Pradiphat junction (west frontage road), looking SSW
+frame: [352, 288]
+satellite: Esri World Imagery, Wayback release 22252 (2026-01-29), zoom 19
+origin: [13.7918271, 100.5377743]  # junction box centre
+# 'observed' points are read directly in both the frame and the satellite image. Only 3 exist: the east half
+# of the road is under the expressway deck/shadow in the imagery, and the junction-box paint/patches seen by
+# the camera are not visible (or not yet present) in the 2026-01 imagery. 'inferred' points come from a fit to
+# the observed points plus the observed west-curb line and island-curb curve, with assumptions: horizon row
+# v=-65, road width 16.5 m, far crosswalk perpendicular to the curb. Held-out error of the observed points
+# (each left out of the whole fit): 0.6 / 1.6 / 2.3 m. See README.
+points:  # px = camera pixel (u, v) in the 352x288 frame; latlon via the satellite image (see notes)
+  - {px: [232.5, 122], latlon: [13.7917503, 100.5377112], note: "observed: far crosswalk near (north) edge meets SW island curb tip"}
+  - {px: [234, 88.5], latlon: [13.7916839, 100.5376992], note: "observed: far crosswalk far (south) edge meets west curb"}
+  - {px: [333, 181], latlon: [13.7918519, 100.5376630], note: "observed: SW island curb bend at its north end (start of west-arm crosswalk)"}
+  - {px: [52, 118], latlon: [13.7917042, 100.5378636], note: "inferred (road width 16.5 m, crosswalk perpendicular to curb): far crosswalk near edge at east curb"}
+  - {px: [82, 89], latlon: [13.7916432, 100.5378464], note: "inferred (road width, perpendicular): far crosswalk far edge at east curb"}
+  - {px: [147, 68], latlon: [13.7915963, 100.5377786], note: "inferred (fit): stop line left end at lane divider"}
+  - {px: [232, 70], latlon: [13.7916302, 100.5376801], note: "inferred (on observed west curb line, depth from fit): stop line right end"}
+  - {px: [237, 10], latlon: [13.7912796, 100.5375803], note: "inferred (on observed west curb line, depth from horizon v=-65): west curb far field"}
+  - {px: [292, 285], latlon: [13.7919094, 100.5377222], note: "inferred (fit, west-arm crosswalk edge): dashed crosswalk edge at image bottom"}
+  - {px: [20, 270], latlon: [13.7918675, 100.5378461], note: "inferred (fit): junction box near-left by east curb"}

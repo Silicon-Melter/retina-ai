@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- charoenkrung: route to Charoenkrung Pracharak Hospital, 8 cameras, ready. Built by scripts/group_maps.py from
+     perception/docs/camera_groups.yaml. Road network © OpenStreetMap contributors (ODbL). -->
+<additional>
+    <poly id="route" type="route" color="245,159,0" fill="0" lineWidth="5" layer="10" shape="3790.91,2004.28 3767.95,2008.56 3745.09,2013.62 3734.05,2015.21 3720.63,2017.45 3708.28,2019.47 3693.23,2022.03 3668.65,2026.52 3653.92,2029.64 3610.38,2038.44 3548.53,2052.54 3536.73,2055.35 3524.48,2058.70 3515.38,2061.63 3508.87,2064.02 3490.35,2068.66 3473.11,2075.19 3456.09,2081.17 3447.74,2084.44 3442.86,2086.07 3422.92,2092.80 3403.74,2098.87 3384.55,2104.84 3349.34,2115.24 3340.88,2117.95 3305.98,2128.80 3285.72,2135.31 3233.70,2151.91 3203.99,2163.12 3151.93,2185.91 3138.37,2191.80 3136.96,2192.24 3121.89,2197.34 3101.63,2202.97 3083.33,2207.39 3005.73,2231.68 2984.27,2238.41 2979.72,2239.82 2959.12,2247.54 2950.34,2250.92 2937.54,2239.55 2935.60,2237.99 2933.56,2236.21 2921.94,2225.52 2906.78,2210.82 2883.23,2188.77 2860.65,2167.94 2842.58,2151.45 2837.31,2146.55 2831.61,2141.09 2826.24,2135.97 2819.57,2129.51 2797.96,2109.02 2791.94,2103.12 2773.01,2085.41 2758.71,2071.72 2749.46,2062.81 2736.03,2049.56 2729.25,2042.88 2727.21,2040.76 2720.44,2034.53 2694.20,2009.69 2688.93,2004.79 2686.35,2002.23 2671.83,1988.64 2671.08,1987.86 2669.58,1986.53 2654.73,1972.83 2641.50,1961.02 2634.41,1954.34 2589.14,1911.79 2583.54,1906.56 2578.60,1901.99 2562.14,1886.40 2530.74,1857.44 2522.25,1849.20 2507.73,1835.61 2479.99,1809.00 2470.42,1800.20 2459.88,1790.40 2443.32,1775.14 2438.37,1770.46 2433.96,1766.12 2391.48,1726.69 2374.92,1710.99 2372.02,1708.09 2353.31,1689.83 2342.67,1679.48 2339.12,1675.81 2321.28,1658.55 2301.38,1639.84 2285.79,1625.58 2228.79,1571.68 2213.10,1556.76 2192.77,1538.38 2188.68,1534.59 2145.66,1494.61 2112.43,1463.64 2106.62,1458.30 2099.42,1451.50 2087.16,1439.92 2082.54,1435.69 2069.74,1423.99 2060.92,1415.75 2041.13,1397.38 2030.27,1387.24 2025.54,1382.90 2015.96,1373.99 1996.71,1356.06 1988.22,1348.15 1962.30,1323.98 1947.24,1309.95 1942.94,1305.94 1941.97,1305.16 1937.99,1301.48 1925.63,1289.90 1920.25,1284.89 1885.51,1252.37 1873.26,1240.79 1867.66,1235.55 1852.50,1220.97 1838.74,1207.83 1825.30,1195.13 1820.89,1190.90 1795.40,1166.62 1787.55,1159.16 1783.36,1155.04 1773.04,1145.58 1764.00,1137.33 1728.72,1104.92 1723.88,1100.47 1717.54,1094.67 1699.15,1077.74 1687.74,1067.38 1672.04,1052.91 1648.59,1031.30 1642.57,1025.73 1637.30,1020.83 1586.75,973.83 1571.81,959.80 1565.25,953.45 1511.04,903.22 1507.60,899.99 1502.03,891.99 1495.04,883.98 1486.55,876.07 1473.31,865.26 1458.68,851.67 1431.80,826.17 1427.28,821.83 1412.56,806.14 1407.51,801.35 1405.03,799.01 1398.15,792.89 1390.40,786.20 1377.70,776.39 1370.91,772.25 1358.33,760.23 1320.26,724.59 1313.05,717.57 1303.26,708.88 1257.78,665.79 1236.59,645.41 1234.76,643.63 1213.15,623.81 1170.12,584.05 1162.27,576.81 1169.12,570.65 1207.42,535.82 1226.02,518.90 1214.96,504.56 1165.10,450.93 1162.32,446.59 1152.85,438.79 1123.33,402.10"/>
+    <poi id="start" type="start" color="29,63,191" layer="20" x="3790.91" y="2004.28">
+        <param key="label" value="A · start · Chan Rd under the Chan Expressway (Chan x Charoen Rat)"/>
+        <param key="gui_label" value="A · start"/>
+    </poi>
+    <poi id="hospital" type="hospital" color="26,150,65" layer="20" x="1171.17" y="414.57">
+        <param key="label" value="H · Charoenkrung Pracharak Hospital · โรงพยาบาลเจริญกรุงประชารักษ์"/>
+        <param key="gui_label" value="H · Charoenkrung Pracharak Hospital"/>
+    </poi>
+    <poi id="cam_94" type="camera" color="245,159,0" layer="20" x="3739.96" y="2004.85">
+        <param key="label" value="1 · 94 · แยกใต้ทางด่วนจันทน์ ด้านถนนจันทน์"/>
+        <param key="gui_label" value="1 · 94"/>
+        <param key="n" value="1"/>
+        <param key="id" value="94"/>
+        <param key="name_th" value="แยกใต้ทางด่วนจันทน์ ด้านถนนจันทน์"/>
+        <param key="name_en" value="Intersection under Chan Expy Near Smile Focus Dental Clinic"/>
+        <param key="m_along" value="51"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_208" type="camera" color="245,159,0" layer="20" x="3305.51" y="2118.28">
+        <param key="label" value="2 · 208 · ใกล้ซอยจันทน์ 55 ถนนจันทน์"/>
+        <param key="gui_label" value="2 · 208"/>
+        <param key="n" value="2"/>
+        <param key="id" value="208"/>
+        <param key="name_th" value="ใกล้ซอยจันทน์ 55 ถนนจันทน์"/>
+        <param key="name_en" value="Near Soi Chan 55 on Chan Road"/>
+        <param key="m_along" value="499"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_99" type="camera" color="245,159,0" layer="20" x="2971.60" y="2241.21">
+        <param key="label" value="3 · 99 · แยกตรอกจันทน์ ด้านถนนจันทน์"/>
+        <param key="gui_label" value="3 · 99"/>
+        <param key="n" value="3"/>
+        <param key="id" value="99"/>
+        <param key="name_th" value="แยกตรอกจันทน์ ด้านถนนจันทน์"/>
+        <param key="name_en" value="Trok Chan Intersection"/>
+        <param key="m_along" value="855"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_108" type="camera" color="245,159,0" layer="20" x="2588.58" y="1914.66">
+        <param key="label" value="4 · 108 · ปากซอยเจริญกรุง 72/1 ถนนเจริญกรุง"/>
+        <param key="gui_label" value="4 · 108"/>
+        <param key="n" value="4"/>
+        <param key="id" value="108"/>
+        <param key="name_th" value="ปากซอยเจริญกรุง 72/1 ถนนเจริญกรุง"/>
+        <param key="name_en" value="Entrance to Soi Charoen Krung 72/1 on Charoen Krung Road"/>
+        <param key="m_along" value="1372"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_109" type="camera" color="245,159,0" layer="20" x="2348.85" y="1676.42">
+        <param key="label" value="5 · 109 · ปากซอยเจริญกรุง 85 ถนนเจริญกรุง"/>
+        <param key="gui_label" value="5 · 109"/>
+        <param key="n" value="5"/>
+        <param key="id" value="109"/>
+        <param key="name_th" value="ปากซอยเจริญกรุง 85 ถนนเจริญกรุง"/>
+        <param key="name_en" value="Entrance to Soi Charoen Krung 89 on Charoen Krung Road"/>
+        <param key="m_along" value="1709"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1635" type="camera" color="245,159,0" layer="20" x="1931.55" y="1294.36">
+        <param key="label" value="6 · 1635 · ปากซอยเจริญกรุง 76 ถนนเจริญกรุง"/>
+        <param key="gui_label" value="6 · 1635"/>
+        <param key="n" value="6"/>
+        <param key="id" value="1635"/>
+        <param key="name_th" value="ปากซอยเจริญกรุง 76 ถนนเจริญกรุง"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="2275"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1088" type="camera" color="245,159,0" layer="20" x="1931.58" y="1288.83">
+        <param key="label" value="7 · 1088 · ปากซอยเจริญกรุง 76 ถนนเจริญกรุง"/>
+        <param key="gui_label" value="7 · 1088"/>
+        <param key="n" value="7"/>
+        <param key="id" value="1088"/>
+        <param key="name_th" value="ปากซอยเจริญกรุง 76 ถนนเจริญกรุง"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="2279"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_100" type="camera" color="245,159,0" layer="20" x="1436.89" y="825.54">
+        <param key="label" value="8 · 100 · แยกถนนตก ด้านถนนเจริญกรุง"/>
+        <param key="gui_label" value="8 · 100"/>
+        <param key="n" value="8"/>
+        <param key="id" value="100"/>
+        <param key="name_th" value="แยกถนนตก ด้านถนนเจริญกรุง"/>
+        <param key="name_en" value="Near the police box on Rama 3 Road (outbound)"/>
+        <param key="m_along" value="2956"/>
+        <param key="status" value="ready"/>
+    </poi>
+</additional>

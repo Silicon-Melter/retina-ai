@@ -1,0 +1,12 @@
+data/
+runs/
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.pt
+*.pth
+*.safetensors
+.env
+__pycache__/
+.pytest_cache/

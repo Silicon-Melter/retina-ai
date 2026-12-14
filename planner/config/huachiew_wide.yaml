@@ -1,0 +1,17 @@
+# Wide net of the whole Hua Chiew area (all car roads in lat 13.741-13.766, lon 100.485-100.526), built here by
+# `python -m net.build` from the committed OSM file net/huachiew_wide.osm.xml.gz (© OpenStreetMap contributors, ODbL).
+# The route poly, start and hospital POIs were moved from map's huachiew.poi.xml by lat/lon.
+# Paths are relative to the repo root; demand and runs go to data/wide/ so they don't mix with the narrow net's.
+net: data/net/huachiew_wide.net.xml
+poi: data/net/huachiew_wide.poi.xml
+data: data/wide
+coords: latlon
+start: [13.757124, 100.49471]   # Phan Phiphop Lila bridge junction
+goal: [13.75001, 100.51551]     # Hua Chiew Hospital
+cameras: [1768]
+background: true               # random trips between main roads (sim/demand.py)
+build:                          # read by `python -m net.build` only
+  box: [13.741, 100.485, 13.766, 100.526]   # s, w, n, e
+  osm: net/huachiew_wide.osm.xml.gz
+  old_net: ../map/sumo/groups/huachiew/huachiew.net.xml   # read-only: POIs moved from here by lat/lon
+  old_poi: ../map/sumo/groups/huachiew/huachiew.poi.xml

@@ -1,0 +1,1623 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="Overpass API 0.7.62.11 87bfad18">
+<note>The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.</note>
+<meta osm_base="2026-10-17T07:29:04Z"/>
+
+  <node id="68198899" lat="13.7917125" lon="100.5379687" version="24" timestamp="2020-09-11T07:34:10Z" changeset="90741981" uid="9340863" user="reenas"/>
+  <node id="68198901" lat="13.7941970" lon="100.5388605" version="25" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="68198902" lat="13.7960115" lon="100.5391083" version="26" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="68198903" lat="13.7976486" lon="100.5394065" version="24" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="68198904" lat="13.7993354" lon="100.5400726" version="26" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="68198905" lat="13.8008658" lon="100.5411002" version="25" timestamp="2023-08-04T17:08:06Z" changeset="139450706" uid="10536352" user="oum13928"/>
+  <node id="68198907" lat="13.8023569" lon="100.5426073" version="39" timestamp="2015-11-25T18:29:12Z" changeset="35577219" uid="3048185" user="Tscia"/>
+  <node id="68198909" lat="13.8055665" lon="100.5462004" version="19" timestamp="2015-11-25T18:29:12Z" changeset="35577219" uid="3048185" user="Tscia"/>
+  <node id="85782454" lat="13.7944299" lon="100.5393372" version="30" timestamp="2013-03-19T16:57:50Z" changeset="15422293" uid="100662" user="Paul_012"/>
+  <node id="85782455" lat="13.7924680" lon="100.5385200" version="19" timestamp="2012-03-24T21:31:52Z" changeset="11089116" uid="100662" user="Paul_012"/>
+  <node id="85782456" lat="13.7887729" lon="100.5370139" version="20" timestamp="2020-09-11T07:34:10Z" changeset="90741981" uid="9340863" user="reenas"/>
+  <node id="312524513" lat="13.7918883" lon="100.5378460" version="53" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp">
+    <tag k="highway" v="traffic_signals"/>
+    <tag k="traffic_signals" v="signal"/>
+  </node>
+  <node id="312524514" lat="13.7928258" lon="100.5381817" version="45" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="312524519" lat="13.7960584" lon="100.5388042" version="54" timestamp="2012-03-24T21:12:09Z" changeset="11089116" uid="100662" user="Paul_012"/>
+  <node id="358943720" lat="13.7943854" lon="100.5385943" version="26" timestamp="2009-04-04T12:54:58Z" changeset="162313" uid="100662" user="Paul_012"/>
+  <node id="358943721" lat="13.7955273" lon="100.5387659" version="26" timestamp="2009-04-04T12:54:58Z" changeset="162313" uid="100662" user="Paul_012"/>
+  <node id="359052939" lat="13.7860944" lon="100.5355229" version="24" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="359054661" lat="13.7859221" lon="100.5359289" version="6" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="359055944" lat="13.7861017" lon="100.5356671" version="30" timestamp="2024-08-01T16:35:33Z" changeset="154702232" uid="10536352" user="oum13928"/>
+  <node id="359059453" lat="13.7924054" lon="100.5353482" version="7" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="359059515" lat="13.7917914" lon="100.5383151" version="5" timestamp="2022-10-14T13:24:09Z" changeset="127525938" uid="10536352" user="oum13928"/>
+  <node id="359059996" lat="13.7929786" lon="100.5384754" version="29" timestamp="2025-06-27T15:38:09Z" changeset="168192154" uid="13669494" user="Kri_ttt">
+    <tag k="highway" v="motorway_junction"/>
+    <tag k="name" v="แยกทางด่วนถนนกำแพงเพชร 2"/>
+    <tag k="name:en" v="Kamphaeng Phet 2 Interchange"/>
+    <tag k="name:th" v="แยกทางด่วนถนนกำแพงเพชร 2"/>
+    <tag k="ref" v="น.2-06"/>
+  </node>
+  <node id="359060220" lat="13.7939686" lon="100.5386715" version="9" timestamp="2009-03-12T19:12:45Z" changeset="798159" uid="100662" user="Paul_012"/>
+  <node id="359060221" lat="13.7951439" lon="100.5388603" version="12" timestamp="2009-03-12T19:12:45Z" changeset="798159" uid="100662" user="Paul_012"/>
+  <node id="359061228" lat="13.7945797" lon="100.5394512" version="2" timestamp="2021-07-13T08:50:27Z" changeset="107892639" uid="13325735" user="GrabTH_Kulyada"/>
+  <node id="359061229" lat="13.7954666" lon="100.5397589" version="2" timestamp="2021-07-13T08:50:27Z" changeset="107892639" uid="13325735" user="GrabTH_Kulyada"/>
+  <node id="479831647" lat="13.8061251" lon="100.5468184" version="2" timestamp="2015-11-25T18:29:11Z" changeset="35577219" uid="3048185" user="Tscia"/>
+  <node id="479831653" lat="13.8017576" lon="100.5419421" version="4" timestamp="2023-08-04T17:08:06Z" changeset="139450706" uid="10536352" user="oum13928"/>
+  <node id="479831654" lat="13.8011842" lon="100.5413824" version="4" timestamp="2023-08-04T17:08:06Z" changeset="139450706" uid="10536352" user="oum13928"/>
+  <node id="479831657" lat="13.7887429" lon="100.5367617" version="3" timestamp="2020-09-11T07:34:10Z" changeset="90741981" uid="9340863" user="reenas"/>
+  <node id="479831666" lat="13.7872093" lon="100.5361149" version="3" timestamp="2020-09-11T07:34:10Z" changeset="90741981" uid="9340863" user="reenas"/>
+  <node id="479831668" lat="13.7852549" lon="100.5355856" version="3" timestamp="2020-09-11T07:34:10Z" changeset="90741981" uid="9340863" user="reenas"/>
+  <node id="479831670" lat="13.7833631" lon="100.5348403" version="2" timestamp="2012-03-24T21:31:56Z" changeset="11089116" uid="100662" user="Paul_012"/>
+  <node id="1388450692" lat="13.7916787" lon="100.5378107" version="6" timestamp="2023-10-08T14:28:11Z" changeset="142307615" uid="20420219" user="KeepBlue">
+    <tag k="crossing" v="marked"/>
+    <tag k="crossing:markings" v="yes"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="1626400907" lat="13.7898696" lon="100.5375279" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="1637549436" lat="13.7913943" lon="100.5402646" version="2" timestamp="2022-10-14T13:24:09Z" changeset="127525938" uid="10536352" user="oum13928"/>
+  <node id="1637549464" lat="13.7949958" lon="100.5391626" version="2" timestamp="2019-06-20T14:36:07Z" changeset="71447501" uid="1159672" user="merylstreet"/>
+  <node id="1686419383" lat="13.7911765" lon="100.5413460" version="5" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="1686419389" lat="13.7913245" lon="100.5406034" version="2" timestamp="2022-10-14T13:24:09Z" changeset="127525938" uid="10536352" user="oum13928"/>
+  <node id="1686419414" lat="13.7915196" lon="100.5396497" version="3" timestamp="2022-10-14T13:24:09Z" changeset="127525938" uid="10536352" user="oum13928"/>
+  <node id="1688832768" lat="13.7937052" lon="100.5390328" version="2" timestamp="2012-03-24T21:12:10Z" changeset="11089116" uid="100662" user="Paul_012"/>
+  <node id="1688832782" lat="13.7915888" lon="100.5381538" version="3" timestamp="2020-09-11T07:34:10Z" changeset="90741981" uid="9340863" user="reenas"/>
+  <node id="1689264120" lat="13.8003025" lon="100.5406707" version="4" timestamp="2023-08-04T17:08:06Z" changeset="139450706" uid="10536352" user="oum13928"/>
+  <node id="1689264172" lat="13.7965788" lon="100.5391847" version="3" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="1689264174" lat="13.7982251" lon="100.5395871" version="3" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="1689264192" lat="13.7970987" lon="100.5392764" version="3" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="1689264202" lat="13.7951976" lon="100.5390345" version="4" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="1689264265" lat="13.7987708" lon="100.5398066" version="4" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="1689264277" lat="13.7958247" lon="100.5387960" version="1" timestamp="2012-03-24T21:11:59Z" changeset="11089116" uid="100662" user="Paul_012"/>
+  <node id="1689319762" lat="13.7880070" lon="100.5363514" version="3" timestamp="2020-09-11T09:17:37Z" changeset="90748139" uid="9340863" user="reenas"/>
+  <node id="1689319785" lat="13.7861497" lon="100.5353509" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="1689319801" lat="13.7861461" lon="100.5355442" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="1689319816" lat="13.7920212" lon="100.5380251" version="3" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="1693570194" lat="13.7865118" lon="100.5356982" version="4" timestamp="2020-09-11T09:17:37Z" changeset="90748139" uid="9340863" user="reenas"/>
+  <node id="1693570221" lat="13.7870198" lon="100.5359155" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="1693570238" lat="13.7872705" lon="100.5360261" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="1693570352" lat="13.7899436" lon="100.5371404" version="3" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="1693570378" lat="13.7900432" lon="100.5367784" version="2" timestamp="2018-09-12T07:33:10Z" changeset="62511044" uid="8606969" user="sridhar1"/>
+  <node id="1693570389" lat="13.7901662" lon="100.5363393" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="1693570411" lat="13.7903059" lon="100.5356950" version="2" timestamp="2018-09-12T08:18:39Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="1693570415" lat="13.7903283" lon="100.5355827" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="1693570424" lat="13.7904061" lon="100.5352607" version="2" timestamp="2018-09-12T08:18:39Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="1693570430" lat="13.7904609" lon="100.5352910" version="1" timestamp="2012-03-27T18:33:06Z" changeset="11117752" uid="510836" user="Rub21"/>
+  <node id="1693570457" lat="13.7905760" lon="100.5365433" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="1693570469" lat="13.7906408" lon="100.5361678" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="1693570491" lat="13.7908132" lon="100.5354392" version="1" timestamp="2012-03-27T18:33:07Z" changeset="11117752" uid="510836" user="Rub21"/>
+  <node id="1693570495" lat="13.7909795" lon="100.5369474" version="1" timestamp="2012-03-27T18:33:07Z" changeset="11117752" uid="510836" user="Rub21"/>
+  <node id="1693570516" lat="13.7909853" lon="100.5366326" version="1" timestamp="2012-03-27T18:33:07Z" changeset="11117752" uid="510836" user="Rub21"/>
+  <node id="1693570527" lat="13.7911277" lon="100.5363876" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="1693570571" lat="13.7919931" lon="100.5373807" version="1" timestamp="2012-03-27T18:33:09Z" changeset="11117752" uid="510836" user="Rub21"/>
+  <node id="1693570584" lat="13.7920719" lon="100.5370043" version="2" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="1693570585" lat="13.7921346" lon="100.5366958" version="2" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="1693570595" lat="13.7922676" lon="100.5360535" version="2" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="1702233598" lat="13.7944893" lon="100.5381309" version="1" timestamp="2012-04-05T06:35:20Z" changeset="11184782" uid="346601" user="Russ McD"/>
+  <node id="1702233600" lat="13.7941611" lon="100.5366839" version="2" timestamp="2018-09-12T02:23:39Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="1702233603" lat="13.7936636" lon="100.5366637" version="1" timestamp="2012-04-05T06:35:20Z" changeset="11184782" uid="346601" user="Russ McD"/>
+  <node id="1702233607" lat="13.7931074" lon="100.5373089" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="1702233610" lat="13.7924767" lon="100.5372184" version="1" timestamp="2012-04-05T06:35:20Z" changeset="11184782" uid="346601" user="Russ McD"/>
+  <node id="1702233615" lat="13.7921797" lon="100.5364618" version="2" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="1702233635" lat="13.7953576" lon="100.5382993" version="1" timestamp="2012-04-05T06:35:21Z" changeset="11184782" uid="346601" user="Russ McD"/>
+  <node id="1702233637" lat="13.7929407" lon="100.5373384" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="1702233639" lat="13.7920550" lon="100.5370870" version="2" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="1702233641" lat="13.7927870" lon="100.5373156" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="1702233643" lat="13.7953229" lon="100.5386271" version="1" timestamp="2012-04-05T06:35:21Z" changeset="11184782" uid="346601" user="Russ McD"/>
+  <node id="1702233647" lat="13.7952343" lon="100.5367496" version="1" timestamp="2012-04-05T06:35:21Z" changeset="11184782" uid="346601" user="Russ McD"/>
+  <node id="1702233651" lat="13.7953101" lon="100.5387333" version="1" timestamp="2012-04-05T06:35:21Z" changeset="11184782" uid="346601" user="Russ McD"/>
+  <node id="1702233667" lat="13.7939501" lon="100.5366852" version="2" timestamp="2018-09-12T02:23:39Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="1702233668" lat="13.7944475" lon="100.5389984" version="2" timestamp="2022-05-11T17:46:54Z" changeset="120851793" uid="10536352" user="oum13928"/>
+  <node id="1702233671" lat="13.7933523" lon="100.5366356" version="2" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="1702233673" lat="13.7942138" lon="100.5373872" version="2" timestamp="2025-11-14T02:37:12Z" changeset="174629881" uid="22904804" user="GrabTH_Tanyaporn"/>
+  <node id="1702233675" lat="13.7935368" lon="100.5380070" version="1" timestamp="2012-04-05T06:35:21Z" changeset="11184782" uid="346601" user="Russ McD"/>
+  <node id="1702233678" lat="13.7953203" lon="100.5382543" version="1" timestamp="2012-04-05T06:35:21Z" changeset="11184782" uid="346601" user="Russ McD"/>
+  <node id="1702233681" lat="13.7926059" lon="100.5365319" version="3" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="1702233688" lat="13.7926399" lon="100.5372672" version="1" timestamp="2012-04-05T06:35:22Z" changeset="11184782" uid="346601" user="Russ McD"/>
+  <node id="1702233697" lat="13.7946048" lon="100.5389336" version="3" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="1702233699" lat="13.7923155" lon="100.5371667" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="1702233704" lat="13.7999181" lon="100.5404123" version="3" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="1702233707" lat="13.7931765" lon="100.5372982" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="1702233710" lat="13.7939407" lon="100.5387972" version="1" timestamp="2012-04-05T06:35:22Z" changeset="11184782" uid="346601" user="Russ McD"/>
+  <node id="1726187746" lat="13.7850505" lon="100.5355811" version="3" timestamp="2025-03-31T03:58:56Z" changeset="164311683" uid="13669494" user="Kri_ttt"/>
+  <node id="1799856654" lat="13.7921359" lon="100.5379304" version="3" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="2029199177" lat="13.7916023" lon="100.5392130" version="2" timestamp="2022-10-14T13:24:09Z" changeset="127525938" uid="10536352" user="oum13928"/>
+  <node id="2029199179" lat="13.7922981" lon="100.5392187" version="5" timestamp="2023-09-18T04:20:20Z" changeset="141404612" uid="20275044" user="patthamawan"/>
+  <node id="3055431253" lat="13.7867876" lon="100.5362747" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="5900820734" lat="13.7948358" lon="100.5395693" version="2" timestamp="2021-07-13T08:50:27Z" changeset="107892639" uid="13325735" user="GrabTH_Kulyada"/>
+  <node id="5900820749" lat="13.7951704" lon="100.5382320" version="1" timestamp="2018-09-12T02:23:35Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900820755" lat="13.7923746" lon="100.5354985" version="2" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="5900820781" lat="13.7940265" lon="100.5392174" version="2" timestamp="2021-07-13T08:50:27Z" changeset="107892639" uid="13325735" user="GrabTH_Kulyada"/>
+  <node id="5900820782" lat="13.7931765" lon="100.5396357" version="1" timestamp="2018-09-12T02:23:36Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900820783" lat="13.7931901" lon="100.5393957" version="1" timestamp="2018-09-12T02:23:36Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900820784" lat="13.7932162" lon="100.5391670" version="1" timestamp="2018-09-12T02:23:36Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900836185" lat="13.7932064" lon="100.5391429" version="1" timestamp="2018-09-12T02:23:36Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900836186" lat="13.7931947" lon="100.5391147" version="1" timestamp="2018-09-12T02:23:36Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900836187" lat="13.7931888" lon="100.5390872" version="1" timestamp="2018-09-12T02:23:36Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900836188" lat="13.7932285" lon="100.5388900" version="2" timestamp="2021-07-13T08:50:27Z" changeset="107892639" uid="13325735" user="GrabTH_Kulyada"/>
+  <node id="5900836189" lat="13.7925508" lon="100.5397931" version="2" timestamp="2022-11-15T02:33:01Z" changeset="128915335" uid="15509145" user="GrabTH_Napittha"/>
+  <node id="5900836225" lat="13.7935214" lon="100.5366504" version="2" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="5900836226" lat="13.7935451" lon="100.5364989" version="2" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="5900836227" lat="13.7935724" lon="100.5364102" version="3" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="5900836228" lat="13.7936758" lon="100.5364149" version="3" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="5900836241" lat="13.7940635" lon="100.5373746" version="1" timestamp="2018-09-12T02:23:36Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900836243" lat="13.7938811" lon="100.5373625" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5900836244" lat="13.7931491" lon="100.5379580" version="1" timestamp="2018-09-12T02:23:37Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900836248" lat="13.7937910" lon="100.5380401" version="1" timestamp="2018-09-12T02:23:37Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900836251" lat="13.7935893" lon="100.5361435" version="1" timestamp="2018-09-12T02:23:37Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900836252" lat="13.7936948" lon="100.5358176" version="2" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="5900836253" lat="13.7937065" lon="100.5373478" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5900836254" lat="13.7937534" lon="100.5370635" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5900836255" lat="13.7937625" lon="100.5370293" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5900836256" lat="13.7935372" lon="100.5369535" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5900836260" lat="13.7949266" lon="100.5367282" version="1" timestamp="2018-09-12T02:23:37Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900836261" lat="13.7953215" lon="100.5370018" version="1" timestamp="2018-09-12T02:23:37Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900836262" lat="13.7953463" lon="100.5368502" version="1" timestamp="2018-09-12T02:23:37Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900836263" lat="13.7953228" lon="100.5368033" version="1" timestamp="2018-09-12T02:23:37Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5900836264" lat="13.7952864" lon="100.5367725" version="1" timestamp="2018-09-12T02:23:37Z" changeset="62506276" uid="8606969" user="sridhar1"/>
+  <node id="5901276058" lat="13.7912709" lon="100.5408914" version="3" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="5901276062" lat="13.7914693" lon="100.5398855" version="2" timestamp="2022-10-14T13:24:09Z" changeset="127525938" uid="10536352" user="oum13928"/>
+  <node id="5901276096" lat="13.7891984" lon="100.5372588" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="5901276132" lat="13.7889856" lon="100.5371718" version="3" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="5901276136" lat="13.7885603" lon="100.5369979" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="5901276138" lat="13.7879895" lon="100.5367687" version="1" timestamp="2018-09-12T07:33:08Z" changeset="62511044" uid="8606969" user="sridhar1"/>
+  <node id="5901276140" lat="13.7875412" lon="100.5365836" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="5901276145" lat="13.7910194" lon="100.5355260" version="1" timestamp="2018-09-12T07:33:08Z" changeset="62511044" uid="8606969" user="sridhar1"/>
+  <node id="5901276147" lat="13.7914611" lon="100.5374135" version="1" timestamp="2018-09-12T07:33:08Z" changeset="62511044" uid="8606969" user="sridhar1"/>
+  <node id="5901276148" lat="13.7915421" lon="100.5371879" version="1" timestamp="2018-09-12T07:33:08Z" changeset="62511044" uid="8606969" user="sridhar1"/>
+  <node id="5901276149" lat="13.7918649" lon="100.5362936" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901276150" lat="13.7921863" lon="100.5364305" version="1" timestamp="2018-09-12T07:33:08Z" changeset="62511044" uid="8606969" user="sridhar1"/>
+  <node id="5901276151" lat="13.7883711" lon="100.5365009" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="5901276153" lat="13.7902693" lon="100.5358659" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901276158" lat="13.7923259" lon="100.5357384" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901276159" lat="13.7913413" lon="100.5363366" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901276160" lat="13.7913003" lon="100.5370845" version="1" timestamp="2018-09-12T07:33:08Z" changeset="62511044" uid="8606969" user="sridhar1"/>
+  <node id="5901276161" lat="13.7913797" lon="100.5368790" version="2" timestamp="2018-09-17T01:12:36Z" changeset="62649460" uid="7868172" user="poornima1"/>
+  <node id="5901276162" lat="13.7918480" lon="100.5367792" version="1" timestamp="2018-09-12T07:33:08Z" changeset="62511044" uid="8606969" user="sridhar1"/>
+  <node id="5901276163" lat="13.7919225" lon="100.5365989" version="1" timestamp="2018-09-12T07:33:08Z" changeset="62511044" uid="8606969" user="sridhar1"/>
+  <node id="5901276177" lat="13.7904795" lon="100.5349812" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901276178" lat="13.7905286" lon="100.5347903" version="1" timestamp="2018-09-12T07:33:08Z" changeset="62511044" uid="8606969" user="sridhar1"/>
+  <node id="5901343154" lat="13.7910922" lon="100.5417988" version="2" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="5901343162" lat="13.7912483" lon="100.5409988" version="3" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="5901343177" lat="13.7915088" lon="100.5396991" version="2" timestamp="2022-10-14T13:24:09Z" changeset="127525938" uid="10536352" user="oum13928"/>
+  <node id="5901343179" lat="13.7921684" lon="100.5377514" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901343180" lat="13.7921723" lon="100.5376763" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901343181" lat="13.7921684" lon="100.5376241" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901343182" lat="13.7921554" lon="100.5375878" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901343183" lat="13.7921253" lon="100.5375543" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901343184" lat="13.7920824" lon="100.5375315" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901343185" lat="13.7919714" lon="100.5374811" version="1" timestamp="2018-09-12T08:18:37Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343186" lat="13.7902226" lon="100.5360804" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901343187" lat="13.7909376" lon="100.5362414" version="1" timestamp="2018-09-12T08:18:37Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343188" lat="13.7914364" lon="100.5391167" version="1" timestamp="2018-09-12T08:18:37Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343189" lat="13.7914416" lon="100.5390000" version="1" timestamp="2018-09-12T08:18:37Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343190" lat="13.7914651" lon="100.5389544" version="1" timestamp="2018-09-12T08:18:37Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343191" lat="13.7914859" lon="100.5389437" version="1" timestamp="2018-09-12T08:18:37Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343192" lat="13.7916486" lon="100.5389772" version="2" timestamp="2022-10-14T13:24:09Z" changeset="127525938" uid="10536352" user="oum13928"/>
+  <node id="5901343193" lat="13.7905872" lon="100.5385736" version="1" timestamp="2018-09-12T08:18:37Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343194" lat="13.7906567" lon="100.5382952" version="1" timestamp="2018-09-12T08:18:37Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343195" lat="13.7907878" lon="100.5385897" version="1" timestamp="2018-09-12T08:18:37Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343196" lat="13.7908477" lon="100.5383456" version="1" timestamp="2018-09-12T08:18:37Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343197" lat="13.7913022" lon="100.5387948" version="1" timestamp="2018-09-12T08:18:38Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343198" lat="13.7913612" lon="100.5384811" version="1" timestamp="2018-09-12T08:18:38Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343199" lat="13.7902069" lon="100.5381766" version="1" timestamp="2018-09-12T08:18:38Z" changeset="62512148" uid="8606969" user="sridhar1"/>
+  <node id="5901343200" lat="13.7917305" lon="100.5385823" version="2" timestamp="2022-10-14T13:24:09Z" changeset="127525938" uid="10536352" user="oum13928"/>
+  <node id="5901343217" lat="13.7895257" lon="100.5373934" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="5901343218" lat="13.7894358" lon="100.5373552" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="5901343234" lat="13.7885645" lon="100.5365780" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="5901343236" lat="13.7883522" lon="100.5364928" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="5901343250" lat="13.7915612" lon="100.5368086" version="2" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="5901343251" lat="13.7917060" lon="100.5364975" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901374267" lat="13.7918148" lon="100.5382174" version="2" timestamp="2022-10-14T13:24:09Z" changeset="127525938" uid="10536352" user="oum13928"/>
+  <node id="5901374268" lat="13.7918447" lon="100.5380707" version="2" timestamp="2022-10-14T13:24:09Z" changeset="127525938" uid="10536352" user="oum13928"/>
+  <node id="5901375894" lat="13.7925083" lon="100.5370246" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901375895" lat="13.7924419" lon="100.5372070" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901375897" lat="13.7919978" lon="100.5363507" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="5901375908" lat="13.7901126" lon="100.5365470" version="1" timestamp="2018-09-12T08:35:37Z" changeset="62512582" uid="8606969" user="sridhar1"/>
+  <node id="5901458026" lat="13.7885163" lon="100.5365565" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="5901458027" lat="13.7883913" lon="100.5365083" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="5911130595" lat="13.7840674" lon="100.5351642" version="2" timestamp="2025-10-12T06:46:30Z" changeset="173164998" uid="13669494" user="Kri_ttt"/>
+  <node id="5911169062" lat="13.7854997" lon="100.5357596" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="6785960888" lat="13.7923008" lon="100.5352947" version="2" timestamp="2020-09-11T08:37:17Z" changeset="90745582" uid="9340863" user="reenas"/>
+  <node id="7171144870" lat="13.7917374" lon="100.5392390" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi">
+    <tag k="access" v="yes"/>
+    <tag k="barrier" v="lift_gate"/>
+  </node>
+  <node id="7171144871" lat="13.7921294" lon="100.5393069" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144872" lat="13.7917423" lon="100.5392458" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144873" lat="13.7917399" lon="100.5392445" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144874" lat="13.7924409" lon="100.5393443" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144875" lat="13.7924379" lon="100.5393590" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144876" lat="13.7917448" lon="100.5392334" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144877" lat="13.7917389" lon="100.5392355" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144878" lat="13.7917382" lon="100.5392421" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144879" lat="13.7917418" lon="100.5392336" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144880" lat="13.7930166" lon="100.5394420" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144881" lat="13.7930498" lon="100.5394143" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144882" lat="13.7930719" lon="100.5392468" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144883" lat="13.7930419" lon="100.5392093" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171144884" lat="13.7930623" lon="100.5392239" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159585" lat="13.7930530" lon="100.5392154" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159586" lat="13.7930683" lon="100.5392357" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159587" lat="13.7930367" lon="100.5394334" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159588" lat="13.7930437" lon="100.5394261" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159589" lat="13.7930277" lon="100.5394394" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159590" lat="13.7926445" lon="100.5391449" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159591" lat="13.7924950" lon="100.5393529" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159592" lat="13.7924972" lon="100.5393605" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159593" lat="13.7924925" lon="100.5393668" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159594" lat="13.7924970" lon="100.5393567" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159595" lat="13.7924956" lon="100.5393643" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159596" lat="13.7924962" lon="100.5393546" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159597" lat="13.7924973" lon="100.5393586" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159598" lat="13.7924967" lon="100.5393627" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171159599" lat="13.7924942" lon="100.5393658" version="1" timestamp="2020-01-30T06:54:11Z" changeset="80294233" uid="9551348" user="Sorahdoi"/>
+  <node id="7171244461" lat="13.7874183" lon="100.5360925" version="3" timestamp="2020-09-11T09:17:37Z" changeset="90748139" uid="9340863" user="reenas"/>
+  <node id="7171244462" lat="13.7873819" lon="100.5360737" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="7413685417" lat="13.7874828" lon="100.5361214" version="2" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="7896074078" lat="13.7879667" lon="100.5364399" version="1" timestamp="2020-09-11T07:34:10Z" changeset="90741981" uid="9340863" user="reenas"/>
+  <node id="7896074079" lat="13.7865809" lon="100.5358551" version="1" timestamp="2020-09-11T07:34:10Z" changeset="90741981" uid="9340863" user="reenas"/>
+  <node id="7896084407" lat="13.7883131" lon="100.5365887" version="1" timestamp="2020-09-11T07:34:10Z" changeset="90741981" uid="9340863" user="reenas"/>
+  <node id="7896084408" lat="13.7924862" lon="100.5382852" version="2" timestamp="2022-07-20T09:16:06Z" changeset="123841331" uid="9569437" user="GrabTH_Voramate"/>
+  <node id="7896084409" lat="13.7922478" lon="100.5381940" version="2" timestamp="2022-07-20T09:16:06Z" changeset="123841331" uid="9569437" user="GrabTH_Voramate"/>
+  <node id="7896084410" lat="13.7899803" lon="100.5374926" version="1" timestamp="2020-09-11T07:34:10Z" changeset="90741981" uid="9340863" user="reenas"/>
+  <node id="7896084411" lat="13.7881047" lon="100.5367416" version="1" timestamp="2020-09-11T07:34:10Z" changeset="90741981" uid="9340863" user="reenas"/>
+  <node id="7896084412" lat="13.7868413" lon="100.5362320" version="1" timestamp="2020-09-11T07:34:10Z" changeset="90741981" uid="9340863" user="reenas"/>
+  <node id="7896119174" lat="13.7931231" lon="100.5382785" version="1" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="7896119175" lat="13.7935099" lon="100.5383939" version="1" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="7896119176" lat="13.7929681" lon="100.5383818" version="1" timestamp="2020-09-11T08:04:39Z" changeset="90743745" uid="9340863" user="reenas"/>
+  <node id="7896119177" lat="13.7918688" lon="100.5379597" version="2" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp">
+    <tag k="highway" v="traffic_signals"/>
+    <tag k="traffic_signals" v="signal"/>
+  </node>
+  <node id="7896119178" lat="13.7917868" lon="100.5378540" version="2" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp">
+    <tag k="highway" v="traffic_signals"/>
+    <tag k="traffic_signals" v="signal"/>
+  </node>
+  <node id="7896201347" lat="13.7935480" lon="100.5364323" version="2" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="7896201348" lat="13.7930592" lon="100.5366021" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334565" lat="13.7934122" lon="100.5373237" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334566" lat="13.7932312" lon="100.5373009" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334567" lat="13.7928886" lon="100.5373384" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334568" lat="13.7937652" lon="100.5370051" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334569" lat="13.7937599" lon="100.5369870" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334570" lat="13.7937508" lon="100.5369763" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334571" lat="13.7937137" lon="100.5369709" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334572" lat="13.7925682" lon="100.5359195" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334573" lat="13.7925786" lon="100.5358471" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334574" lat="13.7925695" lon="100.5358189" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334575" lat="13.7925448" lon="100.5357988" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334576" lat="13.7911720" lon="100.5363031" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334577" lat="13.7911968" lon="100.5362897" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334578" lat="13.7912228" lon="100.5362856" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334579" lat="13.7925422" lon="100.5360617" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="7896334580" lat="13.7915067" lon="100.5357324" version="1" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas"/>
+  <node id="8051202100" lat="13.7917236" lon="100.5379503" version="3" timestamp="2020-10-27T18:28:31Z" changeset="93137895" uid="12006547" user="_wp"/>
+  <node id="8051202107" lat="13.7817701" lon="100.5338672" version="2" timestamp="2020-10-29T02:37:54Z" changeset="93207192" uid="12006547" user="_wp"/>
+  <node id="8051230126" lat="13.7838464" lon="100.5346644" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230127" lat="13.7839953" lon="100.5347229" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp">
+    <tag k="bus" v="yes"/>
+    <tag k="highway" v="bus_stop"/>
+    <tag k="public_transport" v="platform"/>
+  </node>
+  <node id="8051230130" lat="13.7857345" lon="100.5354227" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230136" lat="13.7860659" lon="100.5359864" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230137" lat="13.7862326" lon="100.5355806" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230139" lat="13.7862140" lon="100.5356240" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230140" lat="13.7836420" lon="100.5345843" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8051230141" lat="13.7860752" lon="100.5355658" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8051230142" lat="13.7891087" lon="100.5367999" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230147" lat="13.7891051" lon="100.5372207" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230148" lat="13.7893473" lon="100.5368972" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230150" lat="13.7893267" lon="100.5369498" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230151" lat="13.7890912" lon="100.5368494" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8051230153" lat="13.7895866" lon="100.5370523" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp">
+    <tag k="bus" v="yes"/>
+    <tag k="highway" v="bus_stop"/>
+    <tag k="public_transport" v="platform"/>
+  </node>
+  <node id="8051230154" lat="13.7917237" lon="100.5376575" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230155" lat="13.7916525" lon="100.5378998" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230156" lat="13.7920661" lon="100.5378070" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230157" lat="13.7919947" lon="100.5380431" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230158" lat="13.7920388" lon="100.5378973" version="2" timestamp="2023-10-08T14:28:11Z" changeset="142307615" uid="20420219" user="KeepBlue">
+    <tag k="crossing" v="marked"/>
+    <tag k="crossing:markings" v="yes"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8051230159" lat="13.7920025" lon="100.5380171" version="2" timestamp="2023-10-08T14:28:11Z" changeset="142307615" uid="20420219" user="KeepBlue">
+    <tag k="crossing" v="marked"/>
+    <tag k="crossing:markings" v="yes"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8051230160" lat="13.7919735" lon="100.5376510" version="2" timestamp="2020-10-31T09:22:57Z" changeset="93328965" uid="12006547" user="_wp"/>
+  <node id="8051230161" lat="13.7918706" lon="100.5376018" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230162" lat="13.7919368" lon="100.5376329" version="2" timestamp="2023-10-08T14:28:11Z" changeset="142307615" uid="20420219" user="KeepBlue">
+    <tag k="crossing" v="marked"/>
+    <tag k="crossing:markings" v="yes"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8051230163" lat="13.7918143" lon="100.5376547" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051230164" lat="13.7920010" lon="100.5377437" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp"/>
+  <node id="8051281082" lat="13.7913119" lon="100.5410848" version="3" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="8051281083" lat="13.7912365" lon="100.5410715" version="4" timestamp="2026-01-05T06:27:05Z" changeset="176846353" uid="22262867" user="ramenguykung">
+    <tag k="crossing" v="marked"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8051285386" lat="13.7910685" lon="100.5423324" version="3" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="8051285389" lat="13.7908009" lon="100.5435245" version="2" timestamp="2020-12-20T18:29:03Z" changeset="96150663" uid="11930575" user="Phatrapol TInmanee"/>
+  <node id="8051285403" lat="13.7916728" lon="100.5382283" version="1" timestamp="2020-10-27T18:28:31Z" changeset="93137895" uid="12006547" user="_wp"/>
+  <node id="8051285404" lat="13.7917219" lon="100.5379596" version="1" timestamp="2020-10-27T18:28:31Z" changeset="93137895" uid="12006547" user="_wp"/>
+  <node id="8051285405" lat="13.7916665" lon="100.5382628" version="2" timestamp="2024-03-04T01:25:28Z" changeset="148186597" uid="14062769" user="NaanAvanIllai">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8051285406" lat="13.7916611" lon="100.5385580" version="3" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8051285407" lat="13.7915844" lon="100.5389637" version="3" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8051285410" lat="13.7913863" lon="100.5403034" version="3" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="8061246437" lat="13.7836013" lon="100.5345687" version="1" timestamp="2020-10-29T02:37:54Z" changeset="93207192" uid="12006547" user="_wp"/>
+  <node id="8061246439" lat="13.7836972" lon="100.5346059" version="1" timestamp="2020-10-29T02:37:54Z" changeset="93207192" uid="12006547" user="_wp"/>
+  <node id="8065839677" lat="13.7899101" lon="100.5375130" version="2" timestamp="2020-10-30T14:47:53Z" changeset="93297077" uid="12006547" user="_wp"/>
+  <node id="8065839680" lat="13.7899008" lon="100.5375407" version="1" timestamp="2020-10-30T14:30:44Z" changeset="93296284" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8065846363" lat="13.7888282" lon="100.5371075" version="1" timestamp="2020-10-30T14:47:53Z" changeset="93297077" uid="12006547" user="_wp">
+    <tag k="crossing" v="marked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8065846368" lat="13.7860969" lon="100.5355749" version="1" timestamp="2020-10-30T14:47:53Z" changeset="93297077" uid="12006547" user="_wp"/>
+  <node id="8065846371" lat="13.7860538" lon="100.5355568" version="1" timestamp="2020-10-30T14:47:53Z" changeset="93297077" uid="12006547" user="_wp"/>
+  <node id="8065846375" lat="13.7898929" lon="100.5375640" version="1" timestamp="2020-10-30T14:47:53Z" changeset="93297077" uid="12006547" user="_wp"/>
+  <node id="8065846382" lat="13.7858949" lon="100.5359180" version="1" timestamp="2020-10-30T14:47:53Z" changeset="93297077" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8065846383" lat="13.7859449" lon="100.5359380" version="1" timestamp="2020-10-30T14:47:53Z" changeset="93297077" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8065871689" lat="13.7898312" lon="100.5375129" version="1" timestamp="2020-10-30T14:30:44Z" changeset="93296284" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8065896884" lat="13.7916602" lon="100.5382974" version="1" timestamp="2020-10-30T14:53:38Z" changeset="93297314" uid="12006547" user="_wp"/>
+  <node id="8068204625" lat="13.7920720" lon="100.5365032" version="1" timestamp="2020-10-31T09:22:57Z" changeset="93328965" uid="12006547" user="_wp"/>
+  <node id="8068204626" lat="13.7922260" lon="100.5365499" version="2" timestamp="2023-10-08T14:28:11Z" changeset="142307615" uid="20420219" user="KeepBlue"/>
+  <node id="8068204627" lat="13.7921661" lon="100.5365323" version="2" timestamp="2023-10-08T14:28:11Z" changeset="142307615" uid="20420219" user="KeepBlue">
+    <tag k="crossing" v="marked"/>
+    <tag k="crossing:markings" v="yes"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068204628" lat="13.7922828" lon="100.5353925" version="1" timestamp="2020-10-31T09:22:57Z" changeset="93328965" uid="12006547" user="_wp"/>
+  <node id="8068204630" lat="13.7923906" lon="100.5354204" version="2" timestamp="2023-10-08T14:28:11Z" changeset="142307615" uid="20420219" user="KeepBlue">
+    <tag k="crossing" v="marked"/>
+    <tag k="crossing:markings" v="yes"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068204641" lat="13.7920442" lon="100.5366545" version="2" timestamp="2024-03-04T01:25:29Z" changeset="148186597" uid="14062769" user="NaanAvanIllai">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068204642" lat="13.7921655" lon="100.5360104" version="1" timestamp="2020-10-31T09:22:57Z" changeset="93328965" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068204643" lat="13.7920933" lon="100.5363911" version="2" timestamp="2024-03-04T01:25:30Z" changeset="148186597" uid="14062769" user="NaanAvanIllai">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068204644" lat="13.7919861" lon="100.5369714" version="1" timestamp="2020-10-31T09:22:57Z" changeset="93328965" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068204645" lat="13.7919171" lon="100.5373482" version="2" timestamp="2024-03-04T01:25:29Z" changeset="148186597" uid="14062769" user="NaanAvanIllai">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068267986" lat="13.7861732" lon="100.5354436" version="1" timestamp="2020-10-31T09:47:09Z" changeset="93329794" uid="12006547" user="_wp"/>
+  <node id="8068267987" lat="13.7862420" lon="100.5354762" version="1" timestamp="2020-10-31T09:47:09Z" changeset="93329794" uid="12006547" user="_wp"/>
+  <node id="8068267988" lat="13.7862988" lon="100.5355031" version="1" timestamp="2020-10-31T09:47:09Z" changeset="93329794" uid="12006547" user="_wp"/>
+  <node id="8068267993" lat="13.7893607" lon="100.5368164" version="1" timestamp="2020-10-31T09:47:09Z" changeset="93329794" uid="12006547" user="_wp"/>
+  <node id="8068267994" lat="13.7880327" lon="100.5362879" version="2" timestamp="2024-03-04T01:26:23Z" changeset="148186597" uid="14062769" user="NaanAvanIllai">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068267995" lat="13.7865453" lon="100.5356147" version="2" timestamp="2024-03-04T01:26:34Z" changeset="148186597" uid="14062769" user="NaanAvanIllai">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068267996" lat="13.7870458" lon="100.5358412" version="1" timestamp="2020-10-31T09:47:09Z" changeset="93329794" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068267997" lat="13.7874347" lon="100.5360397" version="1" timestamp="2020-10-31T09:47:09Z" changeset="93329794" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068267998" lat="13.7883757" lon="100.5364244" version="1" timestamp="2020-10-31T09:47:09Z" changeset="93329794" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068267999" lat="13.7884143" lon="100.5364397" version="1" timestamp="2020-10-31T09:47:09Z" changeset="93329794" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068268000" lat="13.7885414" lon="100.5364903" version="2" timestamp="2024-03-04T01:26:23Z" changeset="148186597" uid="14062769" user="NaanAvanIllai">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8068268002" lat="13.7899728" lon="100.5370342" version="1" timestamp="2020-10-31T09:47:09Z" changeset="93329794" uid="12006547" user="_wp">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8087282639" lat="13.7953522" lon="100.5382571" version="2" timestamp="2021-07-14T04:41:38Z" changeset="107944664" uid="11589182" user="vavilala1"/>
+  <node id="8245540609" lat="13.7909121" lon="100.5429634" version="1" timestamp="2020-12-20T18:29:03Z" changeset="96150663" uid="11930575" user="Phatrapol TInmanee"/>
+  <node id="8245540611" lat="13.7914086" lon="100.5405397" version="1" timestamp="2020-12-20T18:29:03Z" changeset="96150663" uid="11930575" user="Phatrapol TInmanee"/>
+  <node id="8245540612" lat="13.7916603" lon="100.5393250" version="1" timestamp="2020-12-20T18:29:03Z" changeset="96150663" uid="11930575" user="Phatrapol TInmanee"/>
+  <node id="8245540613" lat="13.7918618" lon="100.5383410" version="1" timestamp="2020-12-20T18:29:03Z" changeset="96150663" uid="11930575" user="Phatrapol TInmanee"/>
+  <node id="8245540614" lat="13.7916804" lon="100.5392267" version="1" timestamp="2020-12-20T18:29:03Z" changeset="96150663" uid="11930575" user="Phatrapol TInmanee">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8245540615" lat="13.7915902" lon="100.5396631" version="3" timestamp="2022-09-27T07:47:22Z" changeset="126684966" uid="16482415" user="iamsu">
+    <tag k="crossing" v="traffic_signals"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8245540616" lat="13.7915804" lon="100.5397106" version="5" timestamp="2022-09-27T07:47:16Z" changeset="126684954" uid="16482415" user="iamsu">
+    <tag k="crossing" v="traffic_signals"/>
+    <tag k="crossing:island" v="no"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8245587117" lat="13.7914632" lon="100.5402764" version="2" timestamp="2024-03-04T01:25:24Z" changeset="148186597" uid="14062769" user="NaanAvanIllai">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8245587118" lat="13.7913915" lon="100.5406132" version="2" timestamp="2024-03-04T01:25:25Z" changeset="148186597" uid="14062769" user="NaanAvanIllai">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8245587119" lat="13.7912562" lon="100.5413565" version="3" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8245587120" lat="13.7911568" lon="100.5419072" version="2" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8245587121" lat="13.7910986" lon="100.5421857" version="3" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt">
+    <tag k="crossing" v="unmarked"/>
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8245587122" lat="13.7908826" lon="100.5431124" version="1" timestamp="2020-12-20T18:29:03Z" changeset="96150663" uid="11930575" user="Phatrapol TInmanee">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8245587123" lat="13.7908206" lon="100.5434248" version="1" timestamp="2020-12-20T18:29:03Z" changeset="96150663" uid="11930575" user="Phatrapol TInmanee">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8245587124" lat="13.7907824" lon="100.5436178" version="1" timestamp="2020-12-20T18:29:03Z" changeset="96150663" uid="11930575" user="Phatrapol TInmanee">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8245587125" lat="13.7907369" lon="100.5438469" version="1" timestamp="2020-12-20T18:29:03Z" changeset="96150663" uid="11930575" user="Phatrapol TInmanee">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="8605933584" lat="13.7893975" lon="100.5389350" version="1" timestamp="2021-04-08T09:23:10Z" changeset="102548024" uid="10482165" user="mog_ali"/>
+  <node id="8605933585" lat="13.7894266" lon="100.5389456" version="1" timestamp="2021-04-08T09:23:10Z" changeset="102548024" uid="10482165" user="mog_ali"/>
+  <node id="8605933586" lat="13.7902538" lon="100.5390805" version="1" timestamp="2021-04-08T09:23:10Z" changeset="102548024" uid="10482165" user="mog_ali"/>
+  <node id="8605933588" lat="13.7915951" lon="100.5392562" version="3" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="8690723373" lat="13.7932121" lon="100.5389520" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8690723374" lat="13.7940121" lon="100.5392835" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8690723375" lat="13.7953657" lon="100.5397809" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8690723376" lat="13.7965346" lon="100.5398904" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8690723380" lat="13.7973553" lon="100.5399826" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8690723409" lat="13.7918527" lon="100.5383853" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8690723410" lat="13.7927063" lon="100.5387358" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8690723411" lat="13.7938706" lon="100.5392334" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8690723412" lat="13.7946313" lon="100.5395029" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8690723413" lat="13.7950715" lon="100.5397336" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8690723414" lat="13.7955052" lon="100.5398034" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8690723415" lat="13.7967894" lon="100.5399120" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8690723416" lat="13.7972009" lon="100.5399629" version="1" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp"/>
+  <node id="8915916870" lat="13.7951114" lon="100.5396693" version="1" timestamp="2021-07-13T08:50:27Z" changeset="107892639" uid="13325735" user="GrabTH_Kulyada"/>
+  <node id="8915916871" lat="13.7955375" lon="100.5397319" version="1" timestamp="2021-07-13T08:50:27Z" changeset="107892639" uid="13325735" user="GrabTH_Kulyada"/>
+  <node id="8915916872" lat="13.7953750" lon="100.5397451" version="1" timestamp="2021-07-13T08:50:27Z" changeset="107892639" uid="13325735" user="GrabTH_Kulyada"/>
+  <node id="9733196778" lat="13.7947670" lon="100.5391085" version="1" timestamp="2022-05-11T17:46:54Z" changeset="120851793" uid="10536352" user="oum13928"/>
+  <node id="9733196779" lat="13.7946140" lon="100.5390604" version="1" timestamp="2022-05-11T17:46:54Z" changeset="120851793" uid="10536352" user="oum13928"/>
+  <node id="10566695806" lat="13.7934050" lon="100.5386393" version="1" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="10566695807" lat="13.7937775" lon="100.5387561" version="1" timestamp="2023-01-19T04:02:07Z" changeset="131445071" uid="10536352" user="oum13928"/>
+  <node id="11007341216" lat="13.7829876" lon="100.5346870" version="1" timestamp="2023-06-26T10:31:28Z" changeset="137785846" uid="14109441" user="cghisa_grab"/>
+  <node id="11007483342" lat="13.7923660" lon="100.5382392" version="1" timestamp="2023-06-26T12:26:23Z" changeset="137790764" uid="14109441" user="cghisa_grab"/>
+  <node id="11007483343" lat="13.7918618" lon="100.5380316" version="1" timestamp="2023-06-26T12:26:23Z" changeset="137790764" uid="14109441" user="cghisa_grab"/>
+  <node id="11013552269" lat="13.8065740" lon="100.5472523" version="2" timestamp="2024-08-13T18:09:39Z" changeset="155208644" uid="10536352" user="oum13928"/>
+  <node id="11090092901" lat="13.7996372" lon="100.5402424" version="1" timestamp="2023-08-04T17:08:06Z" changeset="139450706" uid="10536352" user="oum13928"/>
+  <node id="11090092902" lat="13.8005868" lon="100.5408747" version="1" timestamp="2023-08-04T17:08:06Z" changeset="139450706" uid="10536352" user="oum13928"/>
+  <node id="11090092903" lat="13.8014852" lon="100.5416609" version="1" timestamp="2023-08-04T17:08:06Z" changeset="139450706" uid="10536352" user="oum13928"/>
+  <node id="12528348239" lat="13.7894742" lon="100.5389576" version="2" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt">
+    <tag k="access" v="private"/>
+    <tag k="barrier" v="gate"/>
+  </node>
+  <node id="12528348240" lat="13.7914984" lon="100.5392373" version="2" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt">
+    <tag k="access" v="private"/>
+    <tag k="barrier" v="gate"/>
+  </node>
+  <node id="12717568107" lat="13.7965716" lon="100.5398935" version="1" timestamp="2025-04-01T03:38:16Z" changeset="164355314" uid="13669494" user="Kri_ttt">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <node id="12839467635" lat="13.7931246" lon="100.5362441" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467636" lat="13.7926670" lon="100.5361403" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467637" lat="13.7925840" lon="100.5365283" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467638" lat="13.7926289" lon="100.5363185" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467639" lat="13.7930976" lon="100.5363918" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467640" lat="13.7925545" lon="100.5367080" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467641" lat="13.7925080" lon="100.5360972" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467642" lat="13.7924162" lon="100.5365007" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467643" lat="13.7935588" lon="100.5364143" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467644" lat="13.7937514" lon="100.5363243" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467645" lat="13.7936883" lon="100.5363646" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467646" lat="13.7936359" lon="100.5364131" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467647" lat="13.7935247" lon="100.5364213" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467648" lat="13.7934394" lon="100.5364094" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467649" lat="13.7934430" lon="100.5362676" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467650" lat="13.7934919" lon="100.5362950" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467651" lat="13.7935088" lon="100.5363124" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467652" lat="13.7935185" lon="100.5363335" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467653" lat="13.7935176" lon="100.5363765" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467654" lat="13.7935310" lon="100.5363993" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12839467655" lat="13.7935555" lon="100.5364197" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt"/>
+  <node id="12880766656" lat="13.7906212" lon="100.5444427" version="1" timestamp="2025-06-02T11:06:16Z" changeset="167086910" uid="13669494" user="Kri_ttt"/>
+  <node id="12880766657" lat="13.7906697" lon="100.5444899" version="1" timestamp="2025-06-02T11:06:16Z" changeset="167086910" uid="13669494" user="Kri_ttt"/>
+  <node id="12880766660" lat="13.7906289" lon="100.5444649" version="1" timestamp="2025-06-02T11:06:16Z" changeset="167086910" uid="13669494" user="Kri_ttt"/>
+  <node id="12880766661" lat="13.7906472" lon="100.5444794" version="1" timestamp="2025-06-02T11:06:16Z" changeset="167086910" uid="13669494" user="Kri_ttt"/>
+  <node id="12880766664" lat="13.7906520" lon="100.5444817" version="1" timestamp="2025-06-02T11:06:16Z" changeset="167086910" uid="13669494" user="Kri_ttt"/>
+  <node id="13227230439" lat="13.7845494" lon="100.5353686" version="1" timestamp="2025-10-12T06:46:30Z" changeset="173164998" uid="13669494" user="Kri_ttt"/>
+  <node id="13227230469" lat="13.7846139" lon="100.5353960" version="1" timestamp="2025-10-12T06:46:30Z" changeset="173164998" uid="13669494" user="Kri_ttt"/>
+  <node id="13227230480" lat="13.7849229" lon="100.5355270" version="1" timestamp="2025-10-12T06:46:30Z" changeset="173164998" uid="13669494" user="Kri_ttt"/>
+  <node id="13227230508" lat="13.7856431" lon="100.5358171" version="1" timestamp="2025-10-12T06:46:30Z" changeset="173164998" uid="13669494" user="Kri_ttt"/>
+  <node id="13227230526" lat="13.7855968" lon="100.5357985" version="1" timestamp="2025-10-12T06:46:30Z" changeset="173164998" uid="13669494" user="Kri_ttt"/>
+  <node id="13232981062" lat="13.7877996" lon="100.5366903" version="1" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="13232981320" lat="13.7913899" lon="100.5399657" version="1" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="13232981321" lat="13.7913423" lon="100.5402259" version="1" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="13232981324" lat="13.7914675" lon="100.5395350" version="1" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="13232981325" lat="13.7917119" lon="100.5383173" version="1" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt"/>
+  <node id="13232981331" lat="13.7915273" lon="100.5392429" version="1" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt">
+    <tag k="highway" v="crossing"/>
+  </node>
+  <way id="32012384" version="13" timestamp="2025-04-02T16:29:26Z" changeset="164429562" uid="13669494" user="Kri_ttt">
+    <nd ref="359059996"/>
+    <nd ref="359060220"/>
+    <nd ref="359060221"/>
+    <tag k="bridge" v="viaduct"/>
+    <tag k="destination:street" v="ถนนกำแพงเพชร (สวนจตุจักร)"/>
+    <tag k="destination:street:lang:en" v="Kamphaeng Phet Road"/>
+    <tag k="highway" v="motorway_link"/>
+    <tag k="junction:ref" v="น.2-06"/>
+    <tag k="layer" v="2"/>
+    <tag k="maxspeed" v="30"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="toll" v="yes"/>
+  </way>
+  <way id="124874076" version="13" timestamp="2024-03-10T12:19:09Z" changeset="148457521" uid="14062769" user="NaanAvanIllai">
+    <nd ref="7896119178"/>
+    <nd ref="312524513"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="name" v="ถนนพระรามที่ 6"/>
+    <tag k="name:en" v="Rama VI Road"/>
+    <tag k="name:etymology:wikidata" v="Q161389"/>
+    <tag k="name:th" v="ถนนพระรามที่ 6"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="149695473" version="21" timestamp="2026-01-05T06:28:12Z" changeset="176846781" uid="22262867" user="ramenguykung">
+    <nd ref="5911130595"/>
+    <nd ref="13227230439"/>
+    <nd ref="13227230469"/>
+    <nd ref="13227230480"/>
+    <nd ref="1726187746"/>
+    <nd ref="5911169062"/>
+    <nd ref="13227230526"/>
+    <nd ref="13227230508"/>
+    <nd ref="8065846382"/>
+    <nd ref="359054661"/>
+    <nd ref="8065846383"/>
+    <nd ref="8051230136"/>
+    <nd ref="3055431253"/>
+    <nd ref="5901276140"/>
+    <nd ref="13232981062"/>
+    <nd ref="5901276138"/>
+    <nd ref="5901276136"/>
+    <nd ref="8065846363"/>
+    <nd ref="5901276132"/>
+    <nd ref="8051230147"/>
+    <nd ref="5901276096"/>
+    <nd ref="5901343218"/>
+    <nd ref="5901343217"/>
+    <nd ref="8065871689"/>
+    <nd ref="1626400907"/>
+    <nd ref="8065839680"/>
+    <nd ref="8051285405"/>
+    <nd ref="359059515"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="maxspeed" v="30"/>
+    <tag k="name" v="ซอยประดิพัทธ์ 4"/>
+    <tag k="name:th" v="ซอยประดิพัทธ์ 4"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="150890457" version="13" timestamp="2024-03-10T12:19:09Z" changeset="148457521" uid="14062769" user="NaanAvanIllai">
+    <nd ref="1637549464"/>
+    <nd ref="9733196778"/>
+    <nd ref="9733196779"/>
+    <nd ref="1702233668"/>
+    <nd ref="1702233710"/>
+    <nd ref="7896119176"/>
+    <nd ref="1689319816"/>
+    <nd ref="8051230159"/>
+    <nd ref="7896119177"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="name" v="ถนนพระรามที่ 6"/>
+    <tag k="name:en" v="Rama VI Road"/>
+    <tag k="name:etymology:wikidata" v="Q161389"/>
+    <tag k="name:th" v="ถนนพระรามที่ 6"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="156389830" version="8" timestamp="2022-09-27T07:50:58Z" changeset="126685190" uid="16482415" user="iamsu">
+    <nd ref="1686419414"/>
+    <nd ref="8245540615"/>
+    <nd ref="5900836189"/>
+    <tag k="highway" v="residential"/>
+    <tag k="lit" v="yes"/>
+    <tag k="name" v="ซอยประดิพัทธ์ 7"/>
+    <tag k="name:en" v="Soi Pradiphat 7"/>
+    <tag k="name:th" v="ซอยประดิพัทธ์ 7"/>
+    <tag k="sidewalk" v="no"/>
+    <tag k="surface" v="concrete"/>
+  </way>
+  <way id="157124210" version="5" timestamp="2020-10-31T09:22:57Z" changeset="93328965" uid="12006547" user="_wp">
+    <nd ref="1693570585"/>
+    <nd ref="8068204641"/>
+    <nd ref="5901276163"/>
+    <nd ref="5901343251"/>
+    <nd ref="5901276159"/>
+    <nd ref="7896334578"/>
+    <nd ref="7896334577"/>
+    <nd ref="7896334576"/>
+    <nd ref="1693570527"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="157124231" version="3" timestamp="2020-10-31T09:22:57Z" changeset="93328965" uid="12006547" user="_wp">
+    <nd ref="1693570584"/>
+    <nd ref="8068204644"/>
+    <nd ref="5901343250"/>
+    <nd ref="1693570516"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="157124359" version="3" timestamp="2020-10-31T09:47:09Z" changeset="93329794" uid="12006547" user="_wp">
+    <nd ref="1693570352"/>
+    <nd ref="8068268002"/>
+    <nd ref="1693570378"/>
+    <nd ref="5901375908"/>
+    <nd ref="1693570389"/>
+    <nd ref="5901343186"/>
+    <nd ref="5901276153"/>
+    <nd ref="1693570411"/>
+    <nd ref="1693570415"/>
+    <nd ref="1693570424"/>
+    <nd ref="5901276177"/>
+    <nd ref="5901276178"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="พระราม 6 ซอย 41"/>
+    <tag k="name:en" v="Rama VI Soi 41"/>
+    <tag k="name:th" v="พระราม 6 ซอย 41"/>
+  </way>
+  <way id="157124388" version="3" timestamp="2020-10-31T09:22:57Z" changeset="93328965" uid="12006547" user="_wp">
+    <nd ref="1693570571"/>
+    <nd ref="8068204645"/>
+    <nd ref="5901276148"/>
+    <nd ref="5901276160"/>
+    <nd ref="1693570495"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="157124517" version="1" timestamp="2012-03-27T18:34:42Z" changeset="11117752" uid="510836" user="Rub21">
+    <nd ref="1693570457"/>
+    <nd ref="1693570469"/>
+    <nd ref="1693570491"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="157124535" version="6" timestamp="2021-08-30T11:58:35Z" changeset="110457605" uid="10217273" user="Nithinat S">
+    <nd ref="1693570595"/>
+    <nd ref="8068204642"/>
+    <nd ref="7896334580"/>
+    <nd ref="5901276145"/>
+    <nd ref="1693570491"/>
+    <nd ref="1693570430"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="ซอยประดิพัทธ์ 2"/>
+    <tag k="name:en" v="Phadiphat 2"/>
+    <tag k="name:th" v="ซอยประดิพัทธ์ 2"/>
+  </way>
+  <way id="157988277" version="4" timestamp="2025-04-01T04:25:03Z" changeset="164356063" uid="13669494" user="Kri_ttt">
+    <nd ref="5900836244"/>
+    <nd ref="1702233675"/>
+    <nd ref="5900836248"/>
+    <nd ref="1702233598"/>
+    <nd ref="5900820749"/>
+    <nd ref="1702233678"/>
+    <nd ref="8087282639"/>
+    <nd ref="1702233635"/>
+    <nd ref="1702233643"/>
+    <nd ref="1702233651"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="พระรามที่ 6 ซอย 43"/>
+    <tag k="name:th" v="พระรามที่ 6 ซอย 43"/>
+    <tag k="source" v="Bing"/>
+  </way>
+  <way id="157988279" version="8" timestamp="2025-11-14T02:37:12Z" changeset="174629881" uid="22904804" user="GrabTH_Tanyaporn">
+    <nd ref="1702233639"/>
+    <nd ref="1702233699"/>
+    <nd ref="5901375895"/>
+    <nd ref="1702233610"/>
+    <nd ref="1702233688"/>
+    <nd ref="1702233641"/>
+    <nd ref="7896334567"/>
+    <nd ref="1702233637"/>
+    <nd ref="1702233607"/>
+    <nd ref="1702233707"/>
+    <nd ref="7896334566"/>
+    <nd ref="7896334565"/>
+    <nd ref="5900836253"/>
+    <nd ref="5900836243"/>
+    <nd ref="5900836241"/>
+    <nd ref="1702233673"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="ซอยประดิพัทธ์ 3"/>
+    <tag k="name:en" v="Soi Pradiphat 3"/>
+    <tag k="name:th" v="ซอยประดิพัทธ์ 3"/>
+    <tag k="source" v="Bing"/>
+  </way>
+  <way id="157988281" version="4" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt">
+    <nd ref="5900836261"/>
+    <nd ref="5900836262"/>
+    <nd ref="5900836263"/>
+    <nd ref="5900836264"/>
+    <nd ref="1702233647"/>
+    <nd ref="5900836260"/>
+    <nd ref="1702233600"/>
+    <nd ref="1702233667"/>
+    <nd ref="1702233603"/>
+    <nd ref="5900836225"/>
+    <nd ref="1702233671"/>
+    <nd ref="7896201348"/>
+    <nd ref="1702233681"/>
+    <nd ref="12839467637"/>
+    <nd ref="12839467642"/>
+    <nd ref="1702233615"/>
+    <tag k="alt_name" v="ซอยอาเซี่ยน"/>
+    <tag k="alt_name:en" v="Soi Asean"/>
+    <tag k="alt_name:th" v="ซอยอาเซี่ยน"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="ซอยประดิพัทธ์ 1"/>
+    <tag k="name:en" v="Phadiphat 1"/>
+    <tag k="name:th" v="ซอยประดิพัทธ์ 1"/>
+    <tag k="source" v="Bing"/>
+  </way>
+  <way id="192361657" version="3" timestamp="2020-03-04T09:50:31Z" changeset="81767200" uid="9445119" user="GrabID_Aulia Hamdan">
+    <nd ref="7171159593"/>
+    <nd ref="7171159599"/>
+    <nd ref="7171159595"/>
+    <nd ref="7171159598"/>
+    <nd ref="7171159592"/>
+    <nd ref="7171159597"/>
+    <nd ref="7171159594"/>
+    <nd ref="7171159596"/>
+    <nd ref="7171159591"/>
+    <nd ref="7171144874"/>
+    <nd ref="2029199179"/>
+    <tag k="access" v="private"/>
+    <tag k="highway" v="service"/>
+    <tag k="source" v="Bing"/>
+    <tag k="tunnel" v="building_passage"/>
+  </way>
+  <way id="465100597" version="9" timestamp="2026-03-15T09:05:03Z" changeset="179888167" uid="13669494" user="Kri_ttt">
+    <nd ref="359059515"/>
+    <nd ref="5901343200"/>
+    <nd ref="5901343192"/>
+    <nd ref="2029199177"/>
+    <nd ref="8605933588"/>
+    <nd ref="1686419414"/>
+    <nd ref="5901343177"/>
+    <nd ref="5901276062"/>
+    <nd ref="1637549436"/>
+    <nd ref="8051285410"/>
+    <nd ref="1686419389"/>
+    <nd ref="5901276058"/>
+    <nd ref="5901343162"/>
+    <nd ref="8051281083"/>
+    <nd ref="1686419383"/>
+    <nd ref="5901343154"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="4"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="ถนนประดิพัทธ์"/>
+    <tag k="name:en" v="Pradiphat Road"/>
+    <tag k="name:etymology:wikidata" v="Q138675110"/>
+    <tag k="name:th" v="ถนนประดิพัทธ์"/>
+    <tag k="sidewalk" v="both"/>
+    <tag k="sidewalk:both" v="separate"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="465100604" version="7" timestamp="2026-01-05T06:28:04Z" changeset="176846781" uid="22262867" user="ramenguykung">
+    <nd ref="8915916871"/>
+    <nd ref="359061229"/>
+    <nd ref="8915916872"/>
+    <nd ref="8915916870"/>
+    <nd ref="5900820734"/>
+    <nd ref="359061228"/>
+    <nd ref="5900820781"/>
+    <nd ref="5900836188"/>
+    <nd ref="8245540613"/>
+    <nd ref="359059515"/>
+    <tag k="highway" v="residential"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="481757224" version="6" timestamp="2026-03-15T09:05:03Z" changeset="179888167" uid="13669494" user="Kri_ttt">
+    <nd ref="312524513"/>
+    <nd ref="7896119177"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="ถนนประดิพัทธ์"/>
+    <tag k="name:en" v="Pradiphat Road"/>
+    <tag k="name:etymology:wikidata" v="Q138675110"/>
+    <tag k="name:th" v="ถนนประดิพัทธ์"/>
+  </way>
+  <way id="481757225" version="6" timestamp="2026-03-15T09:05:03Z" changeset="179888167" uid="13669494" user="Kri_ttt">
+    <nd ref="1693570584"/>
+    <nd ref="1702233639"/>
+    <nd ref="1693570571"/>
+    <nd ref="5901343185"/>
+    <nd ref="8051230162"/>
+    <nd ref="312524513"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="ถนนประดิพัทธ์"/>
+    <tag k="name:en" v="Pradiphat Road"/>
+    <tag k="name:etymology:wikidata" v="Q138675110"/>
+    <tag k="name:th" v="ถนนประดิพัทธ์"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="481757228" version="4" timestamp="2026-03-15T09:05:03Z" changeset="179888167" uid="13669494" user="Kri_ttt">
+    <nd ref="1693570595"/>
+    <nd ref="5901276150"/>
+    <nd ref="1702233615"/>
+    <nd ref="8068204627"/>
+    <nd ref="1693570585"/>
+    <nd ref="1693570584"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="maxspeed" v="30"/>
+    <tag k="name" v="ถนนประดิพัทธ์"/>
+    <tag k="name:en" v="Pradiphat Road"/>
+    <tag k="name:etymology:wikidata" v="Q138675110"/>
+    <tag k="name:th" v="ถนนประดิพัทธ์"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="481757231" version="7" timestamp="2026-03-15T09:05:03Z" changeset="179888167" uid="13669494" user="Kri_ttt">
+    <nd ref="359059453"/>
+    <nd ref="8068204630"/>
+    <nd ref="5900820755"/>
+    <nd ref="5901276158"/>
+    <nd ref="1693570595"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="ถนนประดิพัทธ์"/>
+    <tag k="name:en" v="Pradiphat Road"/>
+    <tag k="name:etymology:wikidata" v="Q138675110"/>
+    <tag k="name:th" v="ถนนประดิพัทธ์"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="624960455" version="2" timestamp="2021-05-02T13:56:28Z" changeset="103996265" uid="12006547" user="_wp">
+    <nd ref="5900836188"/>
+    <nd ref="8690723373"/>
+    <nd ref="5900836187"/>
+    <nd ref="5900836186"/>
+    <nd ref="5900836185"/>
+    <nd ref="5900820784"/>
+    <nd ref="5900820783"/>
+    <nd ref="5900820782"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="624960464" version="3" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt">
+    <nd ref="5900836228"/>
+    <nd ref="12839467646"/>
+    <nd ref="5900836227"/>
+    <nd ref="12839467643"/>
+    <nd ref="12839467655"/>
+    <nd ref="7896201347"/>
+    <nd ref="5900836226"/>
+    <nd ref="5900836225"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="624960472" version="1" timestamp="2018-09-12T02:23:39Z" changeset="62506276" uid="8606969" user="sridhar1">
+    <nd ref="5900836252"/>
+    <nd ref="5900836251"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="624960473" version="3" timestamp="2020-09-11T09:36:13Z" changeset="90749240" uid="9340863" user="reenas">
+    <nd ref="5900836256"/>
+    <nd ref="7896334571"/>
+    <nd ref="7896334570"/>
+    <nd ref="7896334569"/>
+    <nd ref="7896334568"/>
+    <nd ref="5900836255"/>
+    <nd ref="5900836254"/>
+    <nd ref="5900836253"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="625008658" version="1" timestamp="2018-09-12T07:33:10Z" changeset="62511044" uid="8606969" user="sridhar1">
+    <nd ref="5901276148"/>
+    <nd ref="5901276147"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="625008659" version="3" timestamp="2020-10-31T09:22:57Z" changeset="93328965" uid="12006547" user="_wp">
+    <nd ref="5901276150"/>
+    <nd ref="8068204643"/>
+    <nd ref="5901375897"/>
+    <nd ref="5901276149"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="625008662" version="3" timestamp="2026-01-05T06:29:26Z" changeset="176846781" uid="22262867" user="ramenguykung">
+    <nd ref="7896334579"/>
+    <nd ref="7896334572"/>
+    <nd ref="7896334573"/>
+    <nd ref="7896334574"/>
+    <nd ref="7896334575"/>
+    <nd ref="5901276158"/>
+    <tag k="highway" v="residential"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="625008663" version="1" timestamp="2018-09-12T07:33:10Z" changeset="62511044" uid="8606969" user="sridhar1">
+    <nd ref="5901276161"/>
+    <nd ref="5901276160"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="625008664" version="1" timestamp="2018-09-12T07:33:10Z" changeset="62511044" uid="8606969" user="sridhar1">
+    <nd ref="5901276163"/>
+    <nd ref="5901276162"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="625016646" version="2" timestamp="2020-09-11T09:34:09Z" changeset="90749134" uid="9340863" user="reenas">
+    <nd ref="5901343185"/>
+    <nd ref="5901343184"/>
+    <nd ref="5901343183"/>
+    <nd ref="5901343182"/>
+    <nd ref="5901343181"/>
+    <nd ref="5901343180"/>
+    <nd ref="5901343179"/>
+    <nd ref="1799856654"/>
+    <tag k="highway" v="service"/>
+  </way>
+  <way id="625016647" version="2" timestamp="2019-07-25T15:58:15Z" changeset="72652917" uid="4240913" user="Corban8">
+    <nd ref="5901343186"/>
+    <nd ref="1693570469"/>
+    <nd ref="5901343187"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="625016649" version="2" timestamp="2020-10-27T18:28:31Z" changeset="93137895" uid="12006547" user="_wp">
+    <nd ref="5901343192"/>
+    <nd ref="8051285407"/>
+    <nd ref="5901343191"/>
+    <nd ref="5901343190"/>
+    <nd ref="5901343189"/>
+    <nd ref="5901343188"/>
+    <tag k="highway" v="service"/>
+  </way>
+  <way id="625016650" version="1" timestamp="2018-09-12T08:18:39Z" changeset="62512148" uid="8606969" user="sridhar1">
+    <nd ref="5901343194"/>
+    <nd ref="5901343193"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="625016651" version="1" timestamp="2018-09-12T08:18:39Z" changeset="62512148" uid="8606969" user="sridhar1">
+    <nd ref="5901343196"/>
+    <nd ref="5901343195"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="625016652" version="1" timestamp="2018-09-12T08:18:39Z" changeset="62512148" uid="8606969" user="sridhar1">
+    <nd ref="5901343198"/>
+    <nd ref="5901343197"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="625016653" version="3" timestamp="2020-10-27T18:28:31Z" changeset="93137895" uid="12006547" user="_wp">
+    <nd ref="5901343200"/>
+    <nd ref="8051285406"/>
+    <nd ref="5901343198"/>
+    <nd ref="5901343196"/>
+    <nd ref="5901343194"/>
+    <nd ref="5901343199"/>
+    <tag k="highway" v="residential"/>
+    <tag k="lanes" v="2"/>
+    <tag k="surface" v="concrete"/>
+  </way>
+  <way id="625016664" version="1" timestamp="2018-09-12T08:18:39Z" changeset="62512148" uid="8606969" user="sridhar1">
+    <nd ref="5901343251"/>
+    <nd ref="5901343250"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="625021065" version="6" timestamp="2026-03-15T09:05:03Z" changeset="179888167" uid="13669494" user="Kri_ttt">
+    <nd ref="5901374267"/>
+    <nd ref="359059515"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lane_markings" v="yes"/>
+    <tag k="lanes" v="4"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="ถนนประดิพัทธ์"/>
+    <tag k="name:en" v="Pradiphat Road"/>
+    <tag k="name:etymology:wikidata" v="Q138675110"/>
+    <tag k="name:th" v="ถนนประดิพัทธ์"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="625021066" version="4" timestamp="2026-03-15T09:05:03Z" changeset="179888167" uid="13669494" user="Kri_ttt">
+    <nd ref="5901374268"/>
+    <nd ref="5901374267"/>
+    <tag k="bridge" v="yes"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="layer" v="1"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="ถนนประดิพัทธ์"/>
+    <tag k="name:en" v="Pradiphat Road"/>
+    <tag k="name:etymology:wikidata" v="Q138675110"/>
+    <tag k="name:th" v="ถนนประดิพัทธ์"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="625021078" version="1" timestamp="2018-09-12T08:35:37Z" changeset="62512582" uid="8606969" user="sridhar1">
+    <nd ref="5901375895"/>
+    <nd ref="5901375894"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="708689663" version="3" timestamp="2026-09-16T07:41:08Z" changeset="189096622" uid="13669494" user="Kri_ttt">
+    <nd ref="85782454"/>
+    <nd ref="1688832768"/>
+    <nd ref="85782455"/>
+    <tag k="alt_name" v="ทางด่วนขั้นที่ 2"/>
+    <tag k="alt_name:en" v="2nd-stage expressway"/>
+    <tag k="alt_name:th" v="ทางด่วนขั้นที่ 2"/>
+    <tag k="bicycle" v="no"/>
+    <tag k="bridge" v="viaduct"/>
+    <tag k="foot" v="no"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="lanes" v="5"/>
+    <tag k="layer" v="2"/>
+    <tag k="maxspeed" v="100"/>
+    <tag k="motorcycle" v="no"/>
+    <tag k="name" v="ทางพิเศษศรีรัช"/>
+    <tag k="name:de" v="Si Rat Expressway"/>
+    <tag k="name:en" v="Sirat Expressway"/>
+    <tag k="name:etymology:wikidata" v="Q85987157"/>
+    <tag k="name:fr" v="Autoroute Si Rat"/>
+    <tag k="name:ja" v="シラット高速道路"/>
+    <tag k="name:th" v="ทางพิเศษศรีรัช"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="toll" v="yes"/>
+  </way>
+  <way id="708689664" version="5" timestamp="2026-09-16T07:41:08Z" changeset="189096622" uid="13669494" user="Kri_ttt">
+    <nd ref="85782455"/>
+    <nd ref="1688832782"/>
+    <nd ref="7896084410"/>
+    <nd ref="85782456"/>
+    <nd ref="7896084411"/>
+    <nd ref="7896084412"/>
+    <nd ref="479831668"/>
+    <nd ref="479831670"/>
+    <nd ref="11007341216"/>
+    <tag k="alt_name" v="ทางด่วนขั้นที่ 2"/>
+    <tag k="alt_name:en" v="2nd-stage expressway"/>
+    <tag k="alt_name:th" v="ทางด่วนขั้นที่ 2"/>
+    <tag k="bicycle" v="no"/>
+    <tag k="bridge" v="viaduct"/>
+    <tag k="foot" v="no"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="lanes" v="3"/>
+    <tag k="layer" v="2"/>
+    <tag k="maxspeed" v="100"/>
+    <tag k="motorcycle" v="no"/>
+    <tag k="name" v="ทางพิเศษศรีรัช"/>
+    <tag k="name:de" v="Si Rat Expressway"/>
+    <tag k="name:en" v="Sirat Expressway"/>
+    <tag k="name:etymology:wikidata" v="Q85987157"/>
+    <tag k="name:fr" v="Autoroute Si Rat"/>
+    <tag k="name:ja" v="シラット高速道路"/>
+    <tag k="name:th" v="ทางพิเศษศรีรัช"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="toll" v="yes"/>
+  </way>
+  <way id="768048532" version="3" timestamp="2020-03-04T09:50:31Z" changeset="81767200" uid="9445119" user="GrabID_Aulia Hamdan">
+    <nd ref="7171144870"/>
+    <nd ref="7171144878"/>
+    <nd ref="7171144873"/>
+    <nd ref="7171144872"/>
+    <nd ref="7171144871"/>
+    <nd ref="7171144875"/>
+    <nd ref="7171159593"/>
+    <tag k="access" v="private"/>
+    <tag k="highway" v="service"/>
+  </way>
+  <way id="768048533" version="3" timestamp="2020-12-20T18:29:03Z" changeset="96150663" uid="11930575" user="Phatrapol TInmanee">
+    <nd ref="7171144870"/>
+    <nd ref="8245540614"/>
+    <nd ref="2029199177"/>
+    <tag k="access" v="private"/>
+    <tag k="highway" v="service"/>
+    <tag k="source" v="Bing"/>
+  </way>
+  <way id="768048534" version="2" timestamp="2020-03-04T09:50:31Z" changeset="81767200" uid="9445119" user="GrabID_Aulia Hamdan">
+    <nd ref="2029199179"/>
+    <nd ref="7171144876"/>
+    <nd ref="7171144879"/>
+    <nd ref="7171144877"/>
+    <nd ref="7171144870"/>
+    <tag k="access" v="private"/>
+    <tag k="highway" v="service"/>
+    <tag k="source" v="Bing"/>
+  </way>
+  <way id="774945248" version="2" timestamp="2020-03-04T09:50:31Z" changeset="81767200" uid="9445119" user="GrabID_Aulia Hamdan">
+    <nd ref="7171159593"/>
+    <nd ref="7171144880"/>
+    <nd ref="7171159589"/>
+    <nd ref="7171159587"/>
+    <nd ref="7171159588"/>
+    <nd ref="7171144881"/>
+    <nd ref="7171144882"/>
+    <nd ref="7171159586"/>
+    <nd ref="7171144884"/>
+    <nd ref="7171159585"/>
+    <nd ref="7171144883"/>
+    <nd ref="7171159590"/>
+    <tag k="access" v="private"/>
+    <tag k="highway" v="service"/>
+  </way>
+  <way id="864231131" version="5" timestamp="2020-10-30T14:47:53Z" changeset="93297077" uid="12006547" user="_wp">
+    <nd ref="8051202107"/>
+    <nd ref="8061246437"/>
+    <nd ref="8051230140"/>
+    <nd ref="8061246439"/>
+    <nd ref="8051230126"/>
+    <nd ref="8051230127"/>
+    <nd ref="8051230130"/>
+    <nd ref="8065846371"/>
+    <nd ref="8051230141"/>
+    <nd ref="8065846368"/>
+    <nd ref="8051230139"/>
+    <nd ref="8051230151"/>
+    <nd ref="8051230150"/>
+    <nd ref="8051230153"/>
+    <nd ref="8051230155"/>
+    <nd ref="8051202100"/>
+    <nd ref="8051285404"/>
+    <tag k="footway" v="sidewalk"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="864235884" version="2" timestamp="2023-10-08T14:28:11Z" changeset="142307615" uid="20420219" user="KeepBlue">
+    <nd ref="8051230154"/>
+    <nd ref="1388450692"/>
+    <nd ref="8051230155"/>
+    <tag k="crossing" v="marked"/>
+    <tag k="crossing:markings" v="yes"/>
+    <tag k="footway" v="crossing"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="864235885" version="2" timestamp="2023-10-08T14:28:11Z" changeset="142307615" uid="20420219" user="KeepBlue">
+    <nd ref="8051230156"/>
+    <nd ref="8051230158"/>
+    <nd ref="8051230159"/>
+    <nd ref="8051230157"/>
+    <tag k="crossing" v="marked"/>
+    <tag k="crossing:markings" v="yes"/>
+    <tag k="footway" v="crossing"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="864235886" version="2" timestamp="2023-10-08T14:28:11Z" changeset="142307615" uid="20420219" user="KeepBlue">
+    <nd ref="8051230160"/>
+    <nd ref="8051230162"/>
+    <nd ref="8051230161"/>
+    <tag k="crossing" v="marked"/>
+    <tag k="crossing:markings" v="yes"/>
+    <tag k="footway" v="crossing"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="864235887" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp">
+    <nd ref="8051230161"/>
+    <nd ref="8051230163"/>
+    <nd ref="8051230154"/>
+    <tag k="footway" v="sidewalk"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="864235888" version="1" timestamp="2020-10-27T18:06:59Z" changeset="93136955" uid="12006547" user="_wp">
+    <nd ref="8051230160"/>
+    <nd ref="8051230164"/>
+    <nd ref="8051230156"/>
+    <tag k="footway" v="sidewalk"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="864237308" version="3" timestamp="2024-03-10T12:19:09Z" changeset="148457521" uid="14062769" user="NaanAvanIllai">
+    <nd ref="7896119177"/>
+    <nd ref="7896119178"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="name" v="ถนนพระรามที่ 6"/>
+    <tag k="name:en" v="Rama VI Road"/>
+    <tag k="name:etymology:wikidata" v="Q161389"/>
+    <tag k="name:th" v="ถนนพระรามที่ 6"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="864237309" version="3" timestamp="2026-03-15T09:05:03Z" changeset="179888167" uid="13669494" user="Kri_ttt">
+    <nd ref="7896119177"/>
+    <nd ref="5901374268"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="name" v="ถนนประดิพัทธ์"/>
+    <tag k="name:en" v="Pradiphat Road"/>
+    <tag k="name:etymology:wikidata" v="Q138675110"/>
+    <tag k="name:th" v="ถนนประดิพัทธ์"/>
+  </way>
+  <way id="864237310" version="4" timestamp="2024-03-10T12:19:09Z" changeset="148457521" uid="14062769" user="NaanAvanIllai">
+    <nd ref="312524513"/>
+    <nd ref="8051230158"/>
+    <nd ref="1799856654"/>
+    <nd ref="312524514"/>
+    <nd ref="7896119174"/>
+    <nd ref="7896119175"/>
+    <nd ref="358943720"/>
+    <nd ref="1702233651"/>
+    <nd ref="358943721"/>
+    <nd ref="1689264277"/>
+    <nd ref="312524519"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="name" v="ถนนพระรามที่ 6"/>
+    <tag k="name:en" v="Rama VI Road"/>
+    <tag k="name:etymology:wikidata" v="Q161389"/>
+    <tag k="name:th" v="ถนนพระรามที่ 6"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="864242015" version="1" timestamp="2020-10-27T18:28:31Z" changeset="93137895" uid="12006547" user="_wp">
+    <nd ref="8051285404"/>
+    <nd ref="8051285403"/>
+    <tag k="bridge" v="yes"/>
+    <tag k="footway" v="sidewalk"/>
+    <tag k="highway" v="footway"/>
+    <tag k="layer" v="1"/>
+  </way>
+  <way id="865359484" version="1" timestamp="2020-10-30T14:53:38Z" changeset="93297314" uid="12006547" user="_wp">
+    <nd ref="8065846375"/>
+    <nd ref="8065896884"/>
+    <tag k="footway" v="sidewalk"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="865359485" version="1" timestamp="2020-10-30T14:53:38Z" changeset="93297314" uid="12006547" user="_wp">
+    <nd ref="8051285403"/>
+    <nd ref="8065839677"/>
+    <tag k="footway" v="sidewalk"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="865595007" version="2" timestamp="2026-01-05T06:29:10Z" changeset="176846781" uid="22262867" user="ramenguykung">
+    <nd ref="8051230161"/>
+    <nd ref="8068204645"/>
+    <nd ref="8068204644"/>
+    <nd ref="8068204641"/>
+    <nd ref="8068204625"/>
+    <nd ref="8068204643"/>
+    <nd ref="8068204642"/>
+    <nd ref="8068204628"/>
+    <nd ref="6785960888"/>
+    <tag k="footway" v="sidewalk"/>
+    <tag k="highway" v="footway"/>
+    <tag k="surface" v="paving_stones"/>
+  </way>
+  <way id="865595008" version="2" timestamp="2023-10-08T14:28:11Z" changeset="142307615" uid="20420219" user="KeepBlue">
+    <nd ref="8068204625"/>
+    <nd ref="8068204627"/>
+    <nd ref="8068204626"/>
+    <tag k="crossing" v="marked"/>
+    <tag k="crossing:markings" v="yes"/>
+    <tag k="footway" v="crossing"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="865600571" version="2" timestamp="2022-10-20T02:33:15Z" changeset="127815258" uid="15509145" user="GrabTH_Napittha">
+    <nd ref="1689319785"/>
+    <nd ref="8068267986"/>
+    <nd ref="8068267987"/>
+    <nd ref="8068267988"/>
+    <nd ref="8068267995"/>
+    <nd ref="8068267996"/>
+    <nd ref="8068267997"/>
+    <nd ref="8068267994"/>
+    <nd ref="8068267998"/>
+    <nd ref="8068267999"/>
+    <nd ref="8068268000"/>
+    <nd ref="8068267993"/>
+    <nd ref="8068268002"/>
+    <nd ref="8051230154"/>
+    <tag k="footway" v="sidewalk"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="927614155" version="3" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt">
+    <nd ref="8605933588"/>
+    <nd ref="13232981331"/>
+    <nd ref="12528348240"/>
+    <nd ref="8605933586"/>
+    <nd ref="12528348239"/>
+    <nd ref="8605933585"/>
+    <nd ref="8605933584"/>
+    <tag k="access" v="private"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="938073574" version="2" timestamp="2025-04-01T03:38:16Z" changeset="164355314" uid="13669494" user="Kri_ttt">
+    <nd ref="8690723409"/>
+    <nd ref="8690723410"/>
+    <nd ref="8690723373"/>
+    <nd ref="8690723411"/>
+    <nd ref="8690723374"/>
+    <nd ref="8690723412"/>
+    <nd ref="8690723413"/>
+    <nd ref="8690723375"/>
+    <nd ref="8690723414"/>
+    <nd ref="8690723376"/>
+    <nd ref="12717568107"/>
+    <nd ref="8690723415"/>
+    <nd ref="8690723416"/>
+    <nd ref="8690723380"/>
+    <tag k="footway" v="sidewalk"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="1133352772" version="6" timestamp="2026-09-16T07:41:08Z" changeset="189096622" uid="13669494" user="Kri_ttt">
+    <nd ref="359055944"/>
+    <nd ref="7896074079"/>
+    <nd ref="479831666"/>
+    <nd ref="7896074078"/>
+    <nd ref="7896084407"/>
+    <nd ref="479831657"/>
+    <nd ref="68198899"/>
+    <nd ref="11007483343"/>
+    <tag k="alt_name" v="ทางด่วนขั้นที่ 2"/>
+    <tag k="alt_name:en" v="2nd-stage expressway"/>
+    <tag k="alt_name:th" v="ทางด่วนขั้นที่ 2"/>
+    <tag k="bicycle" v="no"/>
+    <tag k="bridge" v="viaduct"/>
+    <tag k="foot" v="no"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="lanes" v="3"/>
+    <tag k="layer" v="2"/>
+    <tag k="maxspeed" v="100"/>
+    <tag k="motorcycle" v="no"/>
+    <tag k="name" v="ทางพิเศษศรีรัช"/>
+    <tag k="name:de" v="Si Rat Expressway"/>
+    <tag k="name:en" v="Sirat Expressway"/>
+    <tag k="name:etymology:wikidata" v="Q85987157"/>
+    <tag k="name:fr" v="Autoroute Si Rat"/>
+    <tag k="name:ja" v="シラット高速道路"/>
+    <tag k="name:th" v="ทางพิเศษศรีรัช"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="toll" v="yes"/>
+  </way>
+  <way id="1185028826" version="3" timestamp="2026-09-16T07:41:08Z" changeset="189096622" uid="13669494" user="Kri_ttt">
+    <nd ref="11007483342"/>
+    <nd ref="7896084408"/>
+    <nd ref="359059996"/>
+    <tag k="alt_name" v="ทางด่วนขั้นที่ 2"/>
+    <tag k="alt_name:en" v="2nd-stage expressway"/>
+    <tag k="alt_name:th" v="ทางด่วนขั้นที่ 2"/>
+    <tag k="bicycle" v="no"/>
+    <tag k="bridge" v="viaduct"/>
+    <tag k="foot" v="no"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="lanes" v="5"/>
+    <tag k="layer" v="2"/>
+    <tag k="maxspeed" v="100"/>
+    <tag k="motorcycle" v="no"/>
+    <tag k="name" v="ทางพิเศษศรีรัช"/>
+    <tag k="name:de" v="Si Rat Expressway"/>
+    <tag k="name:en" v="Sirat Expressway"/>
+    <tag k="name:etymology:wikidata" v="Q85987157"/>
+    <tag k="name:fr" v="Autoroute Si Rat"/>
+    <tag k="name:ja" v="シラット高速道路"/>
+    <tag k="name:th" v="ทางพิเศษศรีรัช"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="toll" v="yes"/>
+    <tag k="turn:lanes" v="slight_left|slight_left|through|through|through"/>
+  </way>
+  <way id="1185028827" version="3" timestamp="2026-09-16T07:41:08Z" changeset="189096622" uid="13669494" user="Kri_ttt">
+    <nd ref="11007483343"/>
+    <nd ref="7896084409"/>
+    <nd ref="11007483342"/>
+    <tag k="alt_name" v="ทางด่วนขั้นที่ 2"/>
+    <tag k="alt_name:en" v="2nd-stage expressway"/>
+    <tag k="alt_name:th" v="ทางด่วนขั้นที่ 2"/>
+    <tag k="bicycle" v="no"/>
+    <tag k="bridge" v="viaduct"/>
+    <tag k="foot" v="no"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="lanes" v="4"/>
+    <tag k="layer" v="2"/>
+    <tag k="maxspeed" v="100"/>
+    <tag k="motorcycle" v="no"/>
+    <tag k="name" v="ทางพิเศษศรีรัช"/>
+    <tag k="name:de" v="Si Rat Expressway"/>
+    <tag k="name:en" v="Sirat Expressway"/>
+    <tag k="name:etymology:wikidata" v="Q85987157"/>
+    <tag k="name:fr" v="Autoroute Si Rat"/>
+    <tag k="name:ja" v="シラット高速道路"/>
+    <tag k="name:th" v="ทางพิเศษศรีรัช"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="toll" v="yes"/>
+  </way>
+  <way id="1185055269" version="5" timestamp="2026-09-16T07:41:08Z" changeset="189096622" uid="13669494" user="Kri_ttt">
+    <nd ref="359059996"/>
+    <nd ref="10566695806"/>
+    <nd ref="10566695807"/>
+    <nd ref="68198901"/>
+    <nd ref="1702233697"/>
+    <nd ref="1689264202"/>
+    <nd ref="68198902"/>
+    <nd ref="1689264172"/>
+    <nd ref="1689264192"/>
+    <nd ref="68198903"/>
+    <nd ref="1689264174"/>
+    <nd ref="1689264265"/>
+    <nd ref="68198904"/>
+    <nd ref="11090092901"/>
+    <nd ref="1702233704"/>
+    <nd ref="1689264120"/>
+    <nd ref="11090092902"/>
+    <nd ref="68198905"/>
+    <nd ref="479831654"/>
+    <nd ref="11090092903"/>
+    <nd ref="479831653"/>
+    <nd ref="68198907"/>
+    <nd ref="68198909"/>
+    <nd ref="479831647"/>
+    <nd ref="11013552269"/>
+    <tag k="alt_name" v="ทางด่วนขั้นที่ 2"/>
+    <tag k="alt_name:en" v="2nd-stage expressway"/>
+    <tag k="alt_name:th" v="ทางด่วนขั้นที่ 2"/>
+    <tag k="bicycle" v="no"/>
+    <tag k="bridge" v="viaduct"/>
+    <tag k="foot" v="no"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="lanes" v="3"/>
+    <tag k="layer" v="2"/>
+    <tag k="maxspeed" v="100"/>
+    <tag k="motorcycle" v="no"/>
+    <tag k="name" v="ทางพิเศษศรีรัช"/>
+    <tag k="name:de" v="Si Rat Expressway"/>
+    <tag k="name:en" v="Sirat Expressway"/>
+    <tag k="name:etymology:wikidata" v="Q85987157"/>
+    <tag k="name:fr" v="Autoroute Si Rat"/>
+    <tag k="name:ja" v="シラット高速道路"/>
+    <tag k="name:th" v="ทางพิเศษศรีรัช"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="surface" v="asphalt"/>
+    <tag k="toll" v="yes"/>
+  </way>
+  <way id="1386935024" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt">
+    <nd ref="12839467635"/>
+    <nd ref="12839467639"/>
+    <nd ref="7896201348"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="1386935025" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt">
+    <nd ref="12839467636"/>
+    <nd ref="12839467638"/>
+    <nd ref="12839467637"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="1386935026" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt">
+    <nd ref="12839467638"/>
+    <nd ref="12839467639"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="1386935027" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt">
+    <nd ref="12839467637"/>
+    <nd ref="12839467640"/>
+    <tag k="highway" v="service"/>
+    <tag k="service" v="alley"/>
+  </way>
+  <way id="1386935028" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt">
+    <nd ref="12839467641"/>
+    <nd ref="12839467642"/>
+    <tag k="highway" v="path"/>
+    <tag k="service" v="alley"/>
+  </way>
+  <way id="1386935029" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt">
+    <nd ref="12839467644"/>
+    <nd ref="12839467645"/>
+    <nd ref="12839467646"/>
+    <tag k="highway" v="path"/>
+  </way>
+  <way id="1386935030" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt">
+    <nd ref="7896201347"/>
+    <nd ref="12839467647"/>
+    <nd ref="12839467648"/>
+    <tag k="highway" v="path"/>
+  </way>
+  <way id="1386935031" version="1" timestamp="2025-05-15T07:38:19Z" changeset="166289553" uid="13669494" user="Kri_ttt">
+    <nd ref="12839467649"/>
+    <nd ref="12839467650"/>
+    <nd ref="12839467651"/>
+    <nd ref="12839467652"/>
+    <nd ref="12839467653"/>
+    <nd ref="12839467654"/>
+    <nd ref="12839467655"/>
+    <tag k="highway" v="path"/>
+  </way>
+  <way id="1391562434" version="2" timestamp="2025-10-14T15:11:38Z" changeset="173281051" uid="13669494" user="Kri_ttt">
+    <nd ref="12880766657"/>
+    <nd ref="12880766664"/>
+    <nd ref="12880766661"/>
+    <nd ref="12880766660"/>
+    <nd ref="12880766656"/>
+    <nd ref="8245587125"/>
+    <nd ref="8245587124"/>
+    <nd ref="8051285389"/>
+    <nd ref="8245587123"/>
+    <nd ref="8245587122"/>
+    <nd ref="8245540609"/>
+    <nd ref="8051285386"/>
+    <nd ref="8245587121"/>
+    <nd ref="8245587120"/>
+    <nd ref="8245587119"/>
+    <nd ref="8051281082"/>
+    <nd ref="8245587118"/>
+    <nd ref="8245540611"/>
+    <nd ref="8245587117"/>
+    <nd ref="8245540616"/>
+    <nd ref="8245540615"/>
+    <nd ref="8245540612"/>
+    <nd ref="8245540614"/>
+    <nd ref="8690723409"/>
+    <nd ref="8245540613"/>
+    <tag k="footway" v="sidewalk"/>
+    <tag k="highway" v="footway"/>
+    <tag k="surface" v="paving_stones"/>
+  </way>
+  <way id="1427233544" version="1" timestamp="2025-09-05T02:10:03Z" changeset="171475978" uid="14385472" user="boonyakornj">
+    <nd ref="359052939"/>
+    <nd ref="1689319801"/>
+    <nd ref="8051230137"/>
+    <nd ref="1693570194"/>
+    <nd ref="1693570221"/>
+    <nd ref="1693570238"/>
+    <nd ref="7171244462"/>
+    <nd ref="7171244461"/>
+    <nd ref="7413685417"/>
+    <nd ref="1689319762"/>
+    <nd ref="5901343236"/>
+    <nd ref="5901276151"/>
+    <nd ref="5901458027"/>
+    <nd ref="5901458026"/>
+    <nd ref="5901343234"/>
+    <nd ref="8051230142"/>
+    <nd ref="8051230148"/>
+    <nd ref="1693570352"/>
+    <nd ref="1388450692"/>
+    <nd ref="7896119178"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="name" v="ถนนพระรามที่ 6"/>
+    <tag k="name:en" v="Rama VI Road"/>
+    <tag k="name:etymology:wikidata" v="Q161389"/>
+    <tag k="name:th" v="ถนนพระรามที่ 6"/>
+    <tag k="oneway" v="no"/>
+  </way>
+  <way id="1442162251" version="2" timestamp="2026-01-05T06:27:39Z" changeset="176846781" uid="22262867" user="ramenguykung">
+    <nd ref="8051285403"/>
+    <nd ref="8051285405"/>
+    <nd ref="8065896884"/>
+    <nd ref="13232981325"/>
+    <nd ref="8051285406"/>
+    <nd ref="8051285407"/>
+    <nd ref="13232981331"/>
+    <nd ref="13232981324"/>
+    <nd ref="13232981320"/>
+    <nd ref="13232981321"/>
+    <tag k="footway" v="sidewalk"/>
+    <tag k="highway" v="footway"/>
+    <tag k="surface" v="paving_stones"/>
+  </way>
+
+</osm>

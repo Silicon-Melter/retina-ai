@@ -1,0 +1,176 @@
+# E4 counts: count lines on the BMA archive cameras (full-frame pixels, x y) and the SUMO edge each direction maps to.
+# A vehicle counts when the bottom centre of its box crosses the line (perception/count.py); direction +1 = ends up on
+# the side where (b - a) x (p - a) > 0, which on screen (y down) is to the right of a -> b; -1 = the other side.
+# sumo_edge is set by scripts/e4_automap.py (calibrated web camera or a pose fitted to tracks; `auto` holds the
+# evidence and confidence); the E4 UI (scripts/e4_ui.py) can override it. Lines: 2026-11-26/27 from tracked paths.
+# Windows (fixed before counting): 08:00 (AM peak), 13:00 (midday), 17:30 (PM peak), 15 min each, Tue-Thu 10-12 Nov
+# 2026; 10:00 and 15:00 added 2026-11-27 before counting, as the fresh test of the frozen E4b plan-A pipeline. Hand counts (the counter's check) cover the first hand_min minutes of each `hand_windows` window on `hand_day`.
+days:
+- '2026-11-10'
+- '2026-11-11'
+- '2026-11-12'
+windows:
+- 08:00
+- '13:00'
+- '17:30'
+- '10:00'
+- '15:00'
+window_min: 15
+hand_day: '2026-11-11'
+hand_windows:
+- 08:00
+- '13:00'
+hand_min: 5
+sites:
+  DS-33:
+    dir: 5.DS-33
+    lat: 13.75709
+    lon: 100.52063
+    channels:
+    - 58
+    - 59
+  PP-03:
+    dir: 2.PP-03
+    lat: 13.7564
+    lon: 100.50963
+    channels:
+    - 17
+  PN-10:
+    dir: 1.PN-10
+    lat: 13.75712
+    lon: 100.49471
+    channels:
+    - 30
+    - 32
+lines:
+  DS-33_59_a:
+    site: DS-33
+    channel: 59
+    line:
+    - - 0
+      - 524
+    - - 663
+      - 524
+    directions:
+      -1:
+        sumo_edge: '832948781'
+        note: 'auto: ถนนหลานหลวง, low confidence'
+        auto:
+          confidence: low
+          road: ถนนหลานหลวง
+          heading_diff_deg: 20
+          distance_m: 40
+          flow_heading_deg: 251
+          tracks: 759
+          method: pose fitted to tracks (score 0.601 vs 0.583 at 30+ deg)
+  PP-03_17_a:
+    site: PP-03
+    channel: 17
+    line:
+    - - 1650
+      - 590
+    - - 1650
+      - 1320
+    directions:
+      -1:
+        sumo_edge: 23610038#0
+        note: 'auto: ถนนจักรพรรดิพงษ์, medium confidence'
+        auto:
+          confidence: medium
+          road: ถนนจักรพรรดิพงษ์
+          heading_diff_deg: 28
+          distance_m: 13
+          flow_heading_deg: 215
+          tracks: 653
+          method: calibration of web camera 1782 (not reviewed; 82 SIFT inliers); track-fit pose agrees
+      1:
+        sumo_edge: -23610038#9
+        note: 'auto: ถนนจักรพรรดิพงษ์, medium confidence'
+        auto:
+          confidence: medium
+          road: ถนนจักรพรรดิพงษ์
+          heading_diff_deg: 26
+          distance_m: 6
+          flow_heading_deg: 33
+          tracks: 338
+          method: calibration of web camera 1782 (not reviewed; 82 SIFT inliers); track-fit pose agrees
+  PN-10_30_a:
+    site: PN-10
+    channel: 30
+    line:
+    - - 1047
+      - 560
+    - - 1047
+      - 920
+    directions:
+      -1:
+        sumo_edge: 1010193158#0
+        note: 'auto: ถนนอัษฎางค์, high confidence'
+        auto:
+          confidence: high
+          road: ถนนอัษฎางค์
+          heading_diff_deg: 12
+          distance_m: 31
+          flow_heading_deg: 156
+          tracks: 1131
+          method: calibration of web camera 1768 (reviewed; 30 SIFT inliers); track-fit pose agrees
+  DS-33_58_a:
+    site: DS-33
+    channel: 58
+    line:
+    - - 1310
+      - 700
+    - - 1920
+      - 700
+    directions:
+      1:
+        sumo_edge: 983190976#0
+        note: 'auto: ถนนสวรรคโลก, low confidence'
+        auto:
+          confidence: low
+          road: ถนนสวรรคโลก
+          heading_diff_deg: 1
+          distance_m: 4
+          flow_heading_deg: 204
+          tracks: 315
+          method: pose fitted to tracks (score 0.665 vs 0.65 at 30+ deg)
+  PN-10_32_a:
+    site: PN-10
+    channel: 32
+    line:
+    - - 1000
+      - 400
+    - - 1000
+      - 735
+    directions:
+      -1:
+        sumo_edge: 1010193158#0
+        note: 'auto: ถนนอัษฎางค์, medium confidence'
+        auto:
+          confidence: medium
+          road: ถนนอัษฎางค์
+          heading_diff_deg: 15
+          distance_m: 2
+          flow_heading_deg: 153
+          tracks: 433
+          method: pose fitted to tracks (score 0.571 vs 0.476 at 30+ deg)
+  PN-10_32_b:
+    site: PN-10
+    channel: 32
+    line:
+    - - 0
+      - 800
+    - - 980
+      - 800
+    directions:
+      1:
+        sumo_edge: 1161155531#0
+        note: 'auto: ถนนสมเด็จพระปิ่นเกล้า, low confidence'
+        auto:
+          confidence: low
+          road: ถนนสมเด็จพระปิ่นเกล้า
+          heading_diff_deg: 16
+          distance_m: 55
+          flow_heading_deg: 282
+          tracks: 114
+          method: pose fitted to tracks (score 0.571 vs 0.476 at 30+ deg)

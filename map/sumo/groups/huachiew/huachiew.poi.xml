@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- huachiew: route to Hua Chiew Hospital, 8 cameras, recording. Built by scripts/group_maps.py from
+     perception/docs/camera_groups.yaml. Road network © OpenStreetMap contributors (ODbL). -->
+<additional>
+    <poly id="route" type="route" color="227,38,47" fill="0" lineWidth="5" layer="10" shape="578.44,1288.53 586.06,1299.20 599.71,1312.67 613.80,1323.71 626.19,1331.98 635.56,1337.23 679.74,1363.51 700.86,1374.59 715.88,1376.67 722.80,1377.71 737.61,1378.47 750.70,1377.55 764.55,1375.43 852.69,1358.05 956.19,1338.12 1011.20,1327.18 1020.40,1325.35 1023.54,1324.71 1036.32,1322.13 1053.32,1318.70 1088.07,1311.83 1193.53,1290.37 1280.16,1271.77 1284.39,1270.80 1287.31,1270.15 1291.64,1270.29 1302.66,1270.47 1320.71,1272.68 1325.01,1276.58 1334.28,1281.95 1343.78,1284.66 1357.08,1284.41 1369.65,1279.74 1378.35,1273.04 1384.34,1265.22 1387.42,1258.05 1389.65,1247.11 1413.48,1240.07 1417.38,1238.99 1425.29,1237.05 1513.53,1220.56 1548.07,1213.25 1571.23,1210.08 1590.02,1214.51 1650.98,1202.72 1655.20,1201.97 1674.68,1198.67 1696.47,1190.62 1719.64,1186.11 1725.91,1186.26 1731.74,1187.63 1736.27,1189.43 1747.49,1195.03 1773.45,1211.45 1776.46,1213.24 1801.57,1226.79 1815.60,1231.96 1835.34,1239.61 1843.64,1243.75 1860.25,1251.93 1889.35,1266.39 1927.30,1285.21 1933.23,1288.35 2019.78,1334.02 2033.25,1341.19 2037.78,1343.65 2073.77,1364.12 2077.54,1366.14 2080.56,1367.82 2136.61,1397.26 2143.93,1401.73 2167.86,1415.27 2171.52,1417.29 2179.92,1422.76 2182.54,1418.57 2187.57,1410.64 2189.75,1407.33 2197.07,1395.21 2201.12,1387.38 2204.64,1378.44 2207.30,1367.95 2208.66,1358.11 2208.61,1348.48 2206.47,1327.34 2204.29,1312.83 2197.56,1266.33 2194.59,1239.76 2194.38,1238.32 2193.46,1229.79 2192.64,1222.93 2190.90,1206.99 2190.18,1200.12 2175.24,1065.06 2173.40,1048.56 2173.09,1046.90 2169.60,1016.34 2169.50,1014.35 2167.33,999.18 2158.23,932.19 2155.44,911.05 2149.15,862.22 2146.22,847.04 2139.04,819.78 2132.44,802.37 2119.02,769.32 2106.04,736.38 2098.89,720.29 2113.08,716.73 2120.23,714.12 2181.79,692.38 2210.52,682.05 2242.60,670.64 2252.25,667.27 2268.83,661.40 2272.51,659.98 2313.81,645.42 2351.96,631.83 2359.33,629.22 2443.76,598.99 2449.73,596.82 2457.75,593.99 2463.38,592.14 2501.85,579.55 2527.97,570.87 2565.03,558.38 2578.58,553.93 2583.89,552.08 2653.90,528.62 2705.70,511.36 2711.12,509.51 2725.42,504.62 2737.56,500.27 2771.27,488.20 2823.84,469.28"/>
+    <poi id="start" type="start" color="29,63,191" layer="20" x="578.44" y="1288.53">
+        <param key="label" value="A · start · Phan Phiphop Lila bridge junction (Sanam Luang NE corner)"/>
+        <param key="gui_label" value="A · start"/>
+    </poi>
+    <poi id="hospital" type="hospital" color="26,150,65" layer="20" x="2832.63" y="515.58">
+        <param key="label" value="H · Hua Chiew Hospital · โรงพยาบาลหัวเฉียว"/>
+        <param key="gui_label" value="H · Hua Chiew Hospital"/>
+    </poi>
+    <poi id="cam_1768" type="camera" color="227,38,47" layer="20" x="602.05" y="1318.11">
+        <param key="label" value="1 · 1768 · แยกผ่านพิภพ"/>
+        <param key="gui_label" value="1 · 1768"/>
+        <param key="n" value="1"/>
+        <param key="id" value="1768"/>
+        <param key="name_th" value="แยกผ่านพิภพ"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="38"/>
+        <param key="status" value="recording"/>
+    </poi>
+    <poi id="cam_1506" type="camera" color="227,38,47" layer="20" x="1048.67" y="1317.56">
+        <param key="label" value="2 · 1506 · แยกคอกวัว"/>
+        <param key="gui_label" value="2 · 1506"/>
+        <param key="n" value="2"/>
+        <param key="id" value="1506"/>
+        <param key="name_th" value="แยกคอกวัว"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="505"/>
+        <param key="status" value="recording"/>
+    </poi>
+    <poi id="cam_1650" type="camera" color="227,38,47" layer="20" x="1720.03" y="1175.72">
+        <param key="label" value="3 · 1650 · TF-PN-03 ป้อมมหากาฬ"/>
+        <param key="gui_label" value="3 · 1650"/>
+        <param key="n" value="3"/>
+        <param key="id" value="1650"/>
+        <param key="name_th" value="TF-PN-03 ป้อมมหากาฬ"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="1213"/>
+        <param key="status" value="recording"/>
+    </poi>
+    <poi id="cam_1159" type="camera" color="227,38,47" layer="20" x="1851.46" y="1256.19">
+        <param key="label" value="4 · 1159 · ทางแยกผ่านฟ้า"/>
+        <param key="gui_label" value="4 · 1159"/>
+        <param key="n" value="4"/>
+        <param key="id" value="1159"/>
+        <param key="name_th" value="ทางแยกผ่านฟ้า"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="1363"/>
+        <param key="status" value="recording"/>
+    </poi>
+    <poi id="cam_1782" type="camera" color="227,38,47" layer="20" x="2194.49" y="1220.73">
+        <param key="label" value="5 · 1782 · ทางแยกหลานหลวง"/>
+        <param key="gui_label" value="5 · 1782"/>
+        <param key="n" value="5"/>
+        <param key="id" value="1782"/>
+        <param key="name_th" value="ทางแยกหลานหลวง"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="1941"/>
+        <param key="status" value="recording"/>
+    </poi>
+    <poi id="cam_1039" type="camera" color="227,38,47" layer="20" x="2178.28" y="1046.93">
+        <param key="label" value="6 · 1039 · ใกล้สะพานนริศดำรัส คลองมหานาค ถนนจักรพรรดิพงษ์"/>
+        <param key="gui_label" value="6 · 1039"/>
+        <param key="n" value="6"/>
+        <param key="id" value="1039"/>
+        <param key="name_th" value="ใกล้สะพานนริศดำรัส คลองมหานาค ถนนจักรพรรดิพงษ์"/>
+        <param key="name_en" value="Near the police box on Rama 4 Road (Inbound)"/>
+        <param key="m_along" value="2115"/>
+        <param key="status" value="recording"/>
+    </poi>
+    <poi id="cam_1589" type="camera" color="227,38,47" layer="20" x="2112.15" y="726.79">
+        <param key="label" value="7 · 1589 · แยกแม้นศรี"/>
+        <param key="gui_label" value="7 · 1589"/>
+        <param key="n" value="7"/>
+        <param key="id" value="1589"/>
+        <param key="name_th" value="แยกแม้นศรี"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="2442"/>
+        <param key="status" value="recording"/>
+    </poi>
+    <poi id="cam_1439" type="camera" color="227,38,47" layer="20" x="2320.32" y="641.81">
+        <param key="label" value="8 · 1439 · หน้าปากซอยแม้นศรี 2"/>
+        <param key="gui_label" value="8 · 1439"/>
+        <param key="n" value="8"/>
+        <param key="id" value="1439"/>
+        <param key="name_th" value="หน้าปากซอยแม้นศรี 2"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="2688"/>
+        <param key="status" value="recording"/>
+    </poi>
+</additional>

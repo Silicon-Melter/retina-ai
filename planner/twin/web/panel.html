@@ -1,0 +1,120 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Camera live view</title>
+<!-- The viewer's camera panel for a site whose edge is another machine: the hub's live video, played the same way as the
+     hub dashboard (hub/hub/static/index.html): WebRTC (WHEP, about 0.5 s behind) when opened over http on the
+     tailnet, HLS over https (Funnel) or as fallback; no player controls, and HLS is pulled back to the live edge.
+     ?webrtc=<whep url> and ?hls=<m3u8 url> override the hub defaults (same host, ports 8889 and 8443/8888). -->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #9aa4b2; font: 12px system-ui, sans-serif; overflow: hidden; }
+  video { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+  #note { position: fixed; left: 8px; bottom: 6px; background: rgba(0, 0, 0, .55); padding: 2px 6px; border-radius: 4px; }
+</style>
+<video id="video" muted autoplay playsinline></video>
+<div id="note">Connecting video…</div>
+<script src="vendor/hls-1.5.20.min.js"></script>
+<script src="vendor/mediamtx-reader.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const note = text => { $("note").textContent = text; };
+const q = new URLSearchParams(location.search);
+let hlsPlayer = null, hlsRetry = null, rtcFails = 0, onHls = false;
+
+function webrtcUrl() {  // null over https: WebRTC on :8889 isn't published through Funnel
+  return q.get("webrtc") || (location.protocol === "http:" ? `http://${location.hostname}:8889/live/whep` : null);
+}
+function hlsUrl() {
+  return q.get("hls") || `${location.protocol}//${location.hostname}:${location.protocol === "https:" ? 8443 : 8888}/live/index.m3u8`;
+}
+function stopHls() {
+  clearTimeout(hlsRetry);
+  if (hlsPlayer) hlsPlayer.destroy();
+  hlsPlayer = null;
+  $("video").removeAttribute("src");
+}
+function startVideo() {
+  const video = $("video"), url = hlsUrl();
+  const live = () => note(onHls ? "Live · HLS fallback (higher delay)" : "Live · HLS");
+  video.srcObject = null;
+  if (window.Hls && Hls.isSupported()) {
+    const hls = hlsPlayer = new Hls({ lowLatencyMode: true, maxLiveSyncPlaybackRate: 1.5 });
+    hls.on(Hls.Events.MANIFEST_PARSED, () => { live(); video.play().catch(() => {}); });
+    hls.on(Hls.Events.ERROR, (_, data) => {
+      if (!data.fatal) return;
+      note("Video offline, retrying…");
+      hls.destroy();
+      hlsPlayer = null;
+      hlsRetry = setTimeout(startVideo, 5000);
+    });
+    hls.loadSource(url);
+    hls.attachMedia(video);
+  } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    video.src = url;  // Safari / iOS play HLS natively
+    video.addEventListener("loadedmetadata", live, { once: true });
+    video.addEventListener("error", () => { note("Video offline, retrying…"); hlsRetry = setTimeout(startVideo, 5000); }, { once: true });
+  } else {
+    note("This browser can't play HLS video.");
+  }
+}
+// One WebRTC attempt. Any error, a dead track/transport, or no track within 8 s closes the reader and calls fail().
+// Foreground (onHls false): retry after 1 s, 2 s, ..., max 10 s; after 3 failures in a row fall back to HLS.
+// While on HLS this runs in the background every 60 s, and on success replaces HLS.
+function startWebRTC() {
+  const video = $("video");
+  let failed = false, live = false;
+  const fail = why => {
+    if (failed) return;
+    failed = true;
+    clearTimeout(timer);
+    reader.close();
+    console.warn("WebRTC:", why);
+    if (onHls) { setTimeout(startWebRTC, 60000); return; }
+    if (++rtcFails >= 3) {
+      rtcFails = 0;
+      onHls = true;
+      startVideo();
+      setTimeout(startWebRTC, 60000);
+      return;
+    }
+    note("Reconnecting…");
+    setTimeout(startWebRTC, Math.min(1000 * 2 ** (rtcFails - 1), 10000));
+  };
+  const timer = setTimeout(() => fail("no track in 8 s"), 8000);
+  const reader = new MediaMTXWebRTCReader({
+    url: webrtcUrl(),
+    onError: fail,
+    onTrack: evt => {
+      if (failed) return;
+      const stream = evt.streams[0];
+      if (!live) {
+        live = true;
+        clearTimeout(timer);
+        stopHls();
+        onHls = false;
+        rtcFails = 0;
+        note("Live · WebRTC");
+      }
+      if (video.srcObject !== stream) { video.srcObject = stream; video.play().catch(() => {}); }
+      evt.track.onended = () => fail("track ended");
+      const ice = evt.receiver.transport && evt.receiver.transport.iceTransport;
+      if (ice) ice.onstatechange = () => { if (["disconnected", "failed", "closed"].includes(ice.state)) fail("ice " + ice.state); };
+    },
+  });
+}
+if (webrtcUrl() && window.MediaMTXWebRTCReader && window.RTCPeerConnection) startWebRTC(); else startVideo();
+
+// HLS falls behind after a stall or a hidden tab and then stays there (hls.js only speeds up to 1.5x for small gaps).
+// Every 2 s: jump to the live edge when more than LAG_MAX_S behind it, and resume a paused video.
+const LAG_MAX_S = 3;
+setInterval(() => {
+  const video = $("video");
+  if (hlsPlayer) {
+    if (hlsPlayer.latency > LAG_MAX_S && hlsPlayer.liveSyncPosition) video.currentTime = hlsPlayer.liveSyncPosition;
+  } else if (!video.srcObject && video.seekable.length) {  // native HLS (Safari / iOS): seekable ends at the live edge
+    const edge = video.seekable.end(video.seekable.length - 1);
+    if (edge - video.currentTime > LAG_MAX_S + 5) video.currentTime = edge - 3;
+  }
+  if (video.paused && (video.srcObject || video.currentSrc)) video.play().catch(() => {});
+}, 2000);
+$("video").ondblclick = () => $("video").requestFullscreen && $("video").requestFullscreen();
+</script>

@@ -1,0 +1,151 @@
+{
+ "source": "OpenStreetMap: BBBike's Bangkok extract (amenity=hospital, healthcare=hospital)",
+ "attribution": "© OpenStreetMap contributors, ODbL",
+ "fetched": "2026-12-09",
+ "hospitals": [
+  {
+   "osm": "osm-w173039143",
+   "name": "Bangkok Adventist Hospital",
+   "name_th": "โรงพยาบาลมิชชั่น",
+   "lonlat": [
+    100.51904,
+    13.75742
+   ],
+   "edge": "24829592#1",
+   "edge_m": 61
+  },
+  {
+   "osm": "osm-w164007675",
+   "name": "Hua Chiew Hospital",
+   "name_th": "โรงพยาบาลหัวเฉียว",
+   "lonlat": [
+    100.51541,
+    13.74996
+   ],
+   "edge": "1059339518#1",
+   "edge_m": 38
+  },
+  {
+   "osm": "osm-n9729267417",
+   "name": "Huachiew TCM",
+   "name_th": "",
+   "lonlat": [
+    100.51659,
+    13.75016
+   ],
+   "edge": "-157109494#0",
+   "edge_m": 20
+  },
+  {
+   "osm": "osm-w164008838",
+   "name": "Klang Hospital",
+   "name_th": "โรงพยาบาลกลาง",
+   "lonlat": [
+    100.50895,
+    13.7465
+   ],
+   "edge": "157109532",
+   "edge_m": 60
+  },
+  {
+   "osm": "osm-w156924988",
+   "name": "National Cancer Institute",
+   "name_th": "สถาบันมะเร็งแห่งชาติ",
+   "lonlat": [
+    100.52707,
+    13.76762
+   ],
+   "edge": "696059239#0",
+   "edge_m": 181
+  },
+  {
+   "osm": "osm-w156924968",
+   "name": "Prasat Neurological Institute",
+   "name_th": "สถาบันประสาทวิทยา",
+   "lonlat": [
+    100.52708,
+    13.7684
+   ],
+   "edge": "696059239#0",
+   "edge_m": 151
+  },
+  {
+   "osm": "osm-w863297144",
+   "name": "Priest Hospital",
+   "name_th": "โรงพยาบาลสงฆ์",
+   "lonlat": [
+    100.52669,
+    13.76193
+   ],
+   "edge": "-157690697#1",
+   "edge_m": 95
+  },
+  {
+   "osm": "osm-r2100322",
+   "name": "Ramathibodi Hospital",
+   "name_th": "โรงพยาบาลรามาธิบดี",
+   "lonlat": [
+    100.52658,
+    13.76756
+   ],
+   "edge": "696059239#0",
+   "edge_m": 135
+  },
+  {
+   "osm": "osm-w448985840",
+   "name": "Samitivej Chinatown Hospital",
+   "name_th": "โรงพยาบาลสมิติเวช",
+   "lonlat": [
+    100.51253,
+    13.73778
+   ],
+   "edge": null,
+   "edge_m": null
+  },
+  {
+   "osm": "osm-r10888392",
+   "name": "Siriraj Hospital",
+   "name_th": "โรงพยาบาลศิริราช",
+   "lonlat": [
+    100.48565,
+    13.75786
+   ],
+   "edge": null,
+   "edge_m": null
+  },
+  {
+   "osm": "osm-r11262072",
+   "name": "Siriraj Piyamaharajkarun Hospital",
+   "name_th": "โรงพยาบาลศิริราช ปิยมหาราชการุณย์",
+   "lonlat": [
+    100.48638,
+    13.75991
+   ],
+   "edge": null,
+   "edge_m": null
+  },
+  {
+   "osm": "osm-w305102123",
+   "name": "Thian Fah Foundation Hospital",
+   "name_th": "โรงพยาบาลเทียนฟ้ามูลนิธิ",
+   "lonlat": [
+    100.51229,
+    13.73825
+   ],
+   "edge": null,
+   "edge_m": null
+  },
+  {
+   "osm": "osm-w164007674",
+   "name": "Thonburi Bumrungmuang Hospital",
+   "name_th": "โรงพยาบาลธนบุรีบำรุงเมือง",
+   "lonlat": [
+    100.51445,
+    13.75033
+   ],
+   "edge": "463831507#7",
+   "edge_m": 41
+  }
+ ],
+ "edge_rule": "nearest passenger edge within 400 m that is not a motorway and is connected both ways to the main network"
+}

@@ -1,0 +1,53 @@
+# Docker Compose version of the two systemd units (plus the optional GPU perception service).
+# Every service uses host networking so ports, Funnel and the tailnet-IP ingest bind stay the same.
+#   docker compose up -d --build                         mediamtx + hub
+#   docker compose --profile perception up -d --build    also perception (needs perception/lanes/<cam>.yaml)
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1.21.2-ffmpeg
+    network_mode: host
+    restart: unless-stopped
+    working_dir: /hub
+    volumes:
+      - ./:/hub:ro
+    # The edge URL from .env (no env_file here: .env also holds secrets). MTX_PATHS_<PATH>_<KEY> overrides a path key.
+    environment:
+      MTX_PATHS_LIVE_SOURCE: ${EDGE_RTSP:?set EDGE_RTSP in .env}
+    command: /hub/mediamtx/mediamtx.yml
+
+  hub:
+    build: ./hub
+    network_mode: host
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      RETINA_DATA_DIR: /data
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./data:/data
+
+  perception:
+    profiles: ["perception"]
+    build:
+      context: ../perception
+      dockerfile: deploy/server.Dockerfile
+    network_mode: host
+    restart: unless-stopped
+    devices:
+      - nvidia.com/gpu=all
+    env_file: .env
+    volumes:
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+      - ../perception/data/models:/app/data/models:ro
+    command:
+      - --src
+      - rtsp://127.0.0.1:8554/live
+      - --cam
+      - ${PERCEPTION_CAM:-cam1}
+      - --model
+      - ${PERCEPTION_MODEL:-dfine_x}  # public weights; the fine-tuned dfine_x_vd is not published
+      - --source
+      - cam1
+    depends_on:
+      - hub
+      - mediamtx

@@ -1,0 +1,14 @@
+[Unit]
+Description=RETINA MediaMTX (edge camera -> HLS /live)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@ROOT@
+ExecStart=@ROOT@/mediamtx/mediamtx @ROOT@/mediamtx/mediamtx.yml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

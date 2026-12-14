@@ -1,0 +1,39 @@
+camera: 1654  # Pradiphat junction, looking SSW down the Rama VI frontage road; 4 approach lanes come toward the camera
+# View B: BMA turned the camera at ~05:50 on 2026-10-18 to look farther up the road, and it stayed there until our
+# recording stopped (19 Oct 18:41). Only view B is used (decided 2026-10-21). View A (16 Oct 23:24 to 18 Oct ~05:50,
+# the view map's calib/1654.yaml is for) has no lane file here.
+frame: [352, 288]
+span: ["2026-10-18T06:00", "2026-10-19T18:42"]  # recorded frames in view B
+# Reference view for perception/view.py: per-pixel median of this window. Frames are registered to it (BMA shifted
+# the view by (-2, -9.5) px at ~11:55 on 19 Oct); frames that don't match are skipped.
+reference: {day: "2026-10-19", from: "11:00", to: "11:30"}
+# Image (u, v) -> local metres (x east, y north). Fitted 2026-10-21 from 7 road-paint points seen in both views
+# (stop line, lane lines, crosswalk edge; their metres from map's view-A calibration) plus the lane vanishing
+# point (235.5, 101) sent to infinity along the road. Near points fit to 0.1 m; depth far up the road is
+# extrapolated from a 6.6 m baseline, so treat distances past ~40 m (v < 160) as rough.
+H:
+  - [0.151737, -0.010342, -20.833921]
+  - [-0.044097, -0.193431, 80.292533]
+  - [0.000131, -0.010257, 1.0]
+gap_m: 5  # a queue ends at the first gap longer than one car length (front-to-rear, metres)
+# Drafted 2026-10-21 from a midday median frame: lane lines read at the stop line (v=220) and drawn toward the
+# vanishing point. Each polygon runs from the near edge of the crosswalk (v=274, so the motorcycle box and the
+# crosswalk, where motorcycles also stop, are inside) to v=135 (~100 m up the road). Lanes are numbered 1-4 left to right as seen in the image (lane 4 is the
+# kerb lane). A person should check these against frames (scripts/draw_lanes.py) and correct them.
+lanes:
+  - id: "1"
+    polygon: [[106.8, 274], [143.9, 274], [217.5, 135], [210.2, 135]]
+    stop_line: [[147.0, 220], [172.5, 220]]
+  - id: "2"
+    polygon: [[143.9, 274], [170.8, 274], [222.8, 135], [217.5, 135]]
+    stop_line: [[172.5, 220], [191.0, 220]]
+  - id: "3"
+    polygon: [[170.8, 274], [199.9, 274], [228.5, 135], [222.8, 135]]
+    stop_line: [[191.0, 220], [211.0, 220]]
+  - id: "4"
+    polygon: [[199.9, 274], [235.5, 274], [235.5, 135], [228.5, 135]]
+    stop_line: [[211.0, 220], [235.5, 220]]
+# Detections whose box bottom-centre falls in one of these [u1, v1, u2, v2] boxes (reference coordinates) are dropped.
+masks:
+  - [318, 245, 348, 270]  # blue sign on the SW island, detected as a car in view A
+  - [214, 180, 232, 197]  # blue overhead sign above lanes 3-4, detected as a car in ~25% of frames

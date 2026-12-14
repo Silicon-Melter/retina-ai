@@ -1,0 +1,15 @@
+# Site file of field camera 9001, written by planner cams.site_file from calib/9001.yaml.
+# H: image px -> metres east, north of origin, after the lens term k1 (planner cams.geo.undistort; 0 = none).
+# masks: [u1, v1, u2, v2] boxes whose detections are dropped.
+camera: 9001
+frame: [1280, 720]
+origin: [13.728364, 100.778308]
+H:
+- [-6.236527945898875e-06, -1.6939167381926398e-06, -0.0005367220260056855]
+- [7.039337915543589e-06, 1.9249543906571685e-06, -0.008237056744980906]
+- [3.6321365214165305e-08, 1.4792095185792684e-06, -0.0006518730571062832]
+k1: -0.32
+far_m: 100.0
+gap_m: 5
+lanes: []
+masks: []

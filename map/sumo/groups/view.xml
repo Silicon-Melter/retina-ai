@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sumo-gui view for sumo/groups/*/<group>.sumocfg: constant-size POIs labelled with their gui_label param
+     ("n · id"; sumo-gui's font has no Thai glyphs, the full "n · id · Thai name" is in the label param). -->
+<viewsettings>
+    <scheme name="retina groups">
+        <background backgroundColor="white" showGrid="0"/>
+        <pois poiTextParam="gui_label" poi_minSize="1" poi_exaggeration="2" poi_constantSize="1" poiText_show="1"
+              poiText_size="50" poiText_color="black" poiText_bgColor="255,255,255,200" poiText_constantSize="1"/>
+    </scheme>
+</viewsettings>

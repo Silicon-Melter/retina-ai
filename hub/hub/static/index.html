@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RETINA Live</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #ffffff; --text: #1b1f24; --muted: #5f6b7a; --line: #dde1e6;
+    --accent: #1f6feb; --alert: #d1242f; --alert-text: #ffffff; --ok: #1a7f37; --off: #8c959f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1216; --panel: #181c22; --text: #e6e9ed; --muted: #9aa5b1; --line: #2b313a;
+            --accent: #4c8dff; --alert: #f04747; --ok: #3fb950; --off: #6e7681; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px 16px;
+           border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { margin: 0; font-size: 18px; letter-spacing: .5px; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  header .right { margin-left: auto; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px;
+           border: 1px solid var(--line); font-size: 13px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--off); }
+  .online .dot { background: var(--ok); }
+  button, select { font: inherit; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line);
+                   background: var(--panel); color: var(--text); cursor: pointer; }
+  main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 16px; padding: 16px;
+         max-width: 1500px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+  .card h2 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+  video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; display: block; }
+  .video-note { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  #alert { display: none; background: var(--alert); color: var(--alert-text); border-radius: 10px; padding: 14px 16px;
+           font-weight: 700; font-size: 20px; margin-bottom: 16px; }
+  #alert small { display: block; font-weight: 400; font-size: 13px; opacity: .9; }
+  #alert.show { display: block; animation: pulse 1s ease-in-out infinite alternate; }
+  @keyframes pulse { from { opacity: 1; } to { opacity: .75; } }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .tile .n { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tile .l { color: var(--muted); font-size: 12px; }
+  .side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); font-size: 13px; }
+  .wide { grid-column: 1 / -1; }
+  .logs a { color: var(--accent); text-decoration: none; }
+  .logs li { margin: 2px 0; }
+  .logs ul { margin: 4px 0 10px; padding-left: 18px; }
+  td.blk { color: var(--alert); font-weight: 600; }
+  .stale td { color: var(--muted); }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>RETINA Live</h1>
+    <div class="sub">Ambulance detection · ระบบตรวจจับรถพยาบาล</div>
+  </div>
+  <div class="right">
+    <label class="sub">Camera / กล้อง <select id="source"></select></label>
+    <span id="status" class="badge"><span class="dot"></span><span id="status-text">offline · ออฟไลน์</span></span>
+    <button id="sound">🔔 Enable alert sound</button>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div id="alert"></div>
+    <div class="card">
+      <video id="video" muted autoplay playsinline></video>
+      <div class="video-note" id="video-note">Connecting video… · กำลังเชื่อมต่อวิดีโอ</div>
+    </div>
+  </section>
+
+  <div class="side">
+    <div class="card">
+      <h2>Lane queues · แถวคอยรายช่องจราจร</h2>
+      <table>
+        <thead><tr><th>Lane · ช่อง</th><th>Queue · แถว</th><th>Motorcycles · จยย.</th><th></th></tr></thead>
+        <tbody id="lanes"></tbody>
+      </table>
+      <div class="meta" id="lanes-meta">No queue data yet · ยังไม่มีข้อมูลแถวคอย</div>
+    </div>
+    <div class="card">
+      <h2>Traffic now · การจราจร</h2>
+      <div class="tiles" id="tiles"></div>
+      <div class="meta" id="last-update">No data yet · ยังไม่มีข้อมูล</div>
+    </div>
+    <div class="card">
+      <h2>Ambulance events · เหตุการณ์รถพยาบาล</h2>
+      <table>
+        <thead><tr><th>Time</th><th>Camera</th><th>ID</th><th>Score</th></tr></thead>
+        <tbody id="events"></tbody>
+      </table>
+      <div class="empty" id="events-empty">No ambulance detected yet · ยังไม่พบรถพยาบาล</div>
+    </div>
+  </div>
+
+  <div class="card wide logs">
+    <h2>Log files (JSON Lines) · ไฟล์บันทึก</h2>
+    <div id="logs" class="empty">Loading…</div>
+  </div>
+</main>
+
+<script src="/static/hls.min.js"></script>
+<script src="/static/mediamtx-reader.js"></script>
+<script>
+const ONLINE_S = 5;            // a source is online if its last record arrived within this many seconds
+const ALERT_HOLD_MS = 15000;   // how long the banner stays after an ambulance_detected event
+const CLASSES = [["car", "Car · รถยนต์"], ["motorcycle", "Motorcycle · จยย."], ["bus", "Bus · รถบัส"], ["truck", "Truck · รถบรรทุก"]];
+
+const $ = id => document.getElementById(id);
+const sources = {};            // source -> {record, seen: ms timestamp}
+const laneSources = {};        // source -> {record, seen}; lane_state records only
+let selected = null, userPicked = false, soundOn = false, alertUntil = 0, lastAlert = null, audioCtx = null;
+
+// ---- video: WebRTC (WHEP, ~0.5 s) when opened over http; HLS over https (Funnel) or as fallback ----
+// Always the newest frame: the video has no player controls (click = sound on/off, double click = full screen),
+// and keepLive() pulls HLS, which plays from a buffer, back to the live edge.
+const note = text => { $("video-note").textContent = text; };
+let hlsPlayer = null, hlsRetry = null, rtcFails = 0, onHls = false;
+
+function webrtcUrl() {  // null over https: WebRTC on :8889 isn't published through Funnel
+  const q = new URLSearchParams(location.search).get("webrtc");
+  if (q) return q;
+  return location.protocol === "http:" ? `http://${location.hostname}:8889/live/whep` : null;
+}
+
+function hlsUrl() {
+  const q = new URLSearchParams(location.search).get("hls");
+  if (q) return q;
+  const port = location.protocol === "https:" ? 8443 : 8888;
+  return `${location.protocol}//${location.hostname}:${port}/live/index.m3u8`;
+}
+
+function stopHls() {
+  clearTimeout(hlsRetry);
+  if (hlsPlayer) hlsPlayer.destroy();
+  hlsPlayer = null;
+  $("video").removeAttribute("src");
+}
+
+function startVideo() {
+  const video = $("video"), url = hlsUrl();
+  const live = () => note(onHls ? "HLS fallback (higher delay) · ใช้ HLS สำรอง (หน่วงมากกว่า)" : "Live · HLS · ถ่ายทอดสด");
+  video.srcObject = null;
+  if (window.Hls && Hls.isSupported()) {
+    const hls = hlsPlayer = new Hls({ lowLatencyMode: true, maxLiveSyncPlaybackRate: 1.5 });
+    hls.on(Hls.Events.MANIFEST_PARSED, () => { live(); video.play().catch(() => {}); });
+    hls.on(Hls.Events.ERROR, (_, data) => {
+      if (!data.fatal) return;
+      note("Video offline, retrying… · วิดีโอขาดการเชื่อมต่อ กำลังลองใหม่");
+      hls.destroy();
+      hlsPlayer = null;
+      hlsRetry = setTimeout(startVideo, 5000);
+    });
+    hls.loadSource(url);
+    hls.attachMedia(video);
+  } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    video.src = url;  // Safari / iOS play HLS natively
+    video.addEventListener("loadedmetadata", live, { once: true });
+    video.addEventListener("error", () => { note("Video offline, retrying…"); hlsRetry = setTimeout(startVideo, 5000); }, { once: true });
+  } else {
+    note("This browser can't play HLS video.");
+  }
+}
+
+// One WebRTC attempt. Any error, a dead track/transport, or no track within 8 s closes the reader and calls fail().
+// Foreground (onHls false): retry after 1 s, 2 s, ..., max 10 s; after 3 failures in a row fall back to HLS.
+// While on HLS this runs in the background every 60 s, and on success replaces HLS.
+function startWebRTC() {
+  const video = $("video");
+  let failed = false, live = false;
+  const fail = why => {
+    if (failed) return;
+    failed = true;
+    clearTimeout(timer);
+    reader.close();
+    console.warn("WebRTC:", why);
+    if (onHls) { setTimeout(startWebRTC, 60000); return; }
+    if (++rtcFails >= 3) {
+      rtcFails = 0;
+      onHls = true;
+      startVideo();
+      setTimeout(startWebRTC, 60000);
+      return;
+    }
+    note("Reconnecting… · กำลังเชื่อมต่อใหม่");
+    setTimeout(startWebRTC, Math.min(1000 * 2 ** (rtcFails - 1), 10000));
+  };
+  const timer = setTimeout(() => fail("no track in 8 s"), 8000);
+  const reader = new MediaMTXWebRTCReader({
+    url: webrtcUrl(),
+    onError: fail,
+    onTrack: evt => {
+      if (failed) return;
+      const stream = evt.streams[0];
+      if (!live) {
+        live = true;
+        clearTimeout(timer);
+        stopHls();
+        onHls = false;
+        rtcFails = 0;
+        note("Live · WebRTC · ถ่ายทอดสด (click the video for sound · คลิกที่วิดีโอเพื่อเปิดเสียง)");
+      }
+      if (video.srcObject !== stream) { video.srcObject = stream; video.play().catch(() => {}); }
+      evt.track.onended = () => fail("track ended");
+      const ice = evt.receiver.transport && evt.receiver.transport.iceTransport;
+      if (ice) ice.onstatechange = () => { if (["disconnected", "failed", "closed"].includes(ice.state)) fail("ice " + ice.state); };
+    },
+  });
+}
+
+if (webrtcUrl() && window.MediaMTXWebRTCReader && window.RTCPeerConnection) startWebRTC(); else startVideo();
+
+// HLS falls behind after a stall or a hidden tab and then stays there (hls.js only speeds up to 1.5x for small gaps).
+// Every 2 s: jump to the live edge when more than LAG_MAX_S behind it, and resume a paused video.
+const LAG_MAX_S = 3;  // normal HLS lag here is ~1 s (Firefox, 2026-12-06)
+function keepLive() {
+  const video = $("video");
+  if (hlsPlayer) {
+    if (hlsPlayer.latency > LAG_MAX_S && hlsPlayer.liveSyncPosition) video.currentTime = hlsPlayer.liveSyncPosition;
+  } else if (!video.srcObject && video.seekable.length) {  // native HLS (Safari / iOS): seekable ends at the live edge
+    const edge = video.seekable.end(video.seekable.length - 1);
+    if (edge - video.currentTime > LAG_MAX_S + 5) video.currentTime = edge - 3;
+  }
+  if (video.paused && (video.srcObject || video.currentSrc)) video.play().catch(() => {});
+}
+setInterval(keepLive, 2000);
+$("video").onclick = () => { $("video").muted = !$("video").muted; };
+$("video").ondblclick = () => $("video").requestFullscreen && $("video").requestFullscreen();
+
+// ---- sound ----
+$("sound").onclick = () => {
+  soundOn = !soundOn;
+  if (soundOn) { audioCtx = audioCtx || new AudioContext(); audioCtx.resume(); beep(1); }
+  $("sound").textContent = soundOn ? "🔔 Alert sound on" : "🔕 Enable alert sound";
+};
+
+function beep(times = 3) {
+  if (!soundOn || !audioCtx) return;
+  for (let i = 0; i < times; i++) {
+    const t = audioCtx.currentTime + i * 0.45, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(960, t);
+    osc.frequency.setValueAtTime(770, t + 0.2);
+    gain.gain.setValueAtTime(0.15, t);
+    gain.gain.setValueAtTime(0, t + 0.4);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + 0.4);
+  }
+}
+
+// ---- data ----
+const fmtTime = ts => (ts || "").slice(11, 19);
+const ids = list => (list || []).map(a => "A" + a).join(", ");
+
+function addSource(name) {
+  if ($("source").querySelector(`option[value="${name}"]`)) return;
+  const opt = document.createElement("option");
+  opt.value = opt.textContent = name;
+  $("source").appendChild(opt);
+}
+function select(name) { selected = name; $("source").value = name; }
+$("source").onchange = e => { selected = e.target.value; userPicked = true; render(); };
+
+function onRecord(r, seen = Date.now()) {
+  if (r.event === "lane_state") {  // separate from `sources`: must not touch the camera list, online badge or traffic tiles
+    laneSources[r.source] = { record: r, seen };
+    renderLanes();
+    return;
+  }
+  sources[r.source] = { record: r, seen };
+  addSource(r.source);
+  // Until the viewer picks one: show cam1, else whichever camera is sending now.
+  const cur = sources[selected], curOnline = cur && Date.now() - cur.seen < ONLINE_S * 1000;
+  if (!userPicked && selected !== "cam1" && (r.source === "cam1" || !curOnline)) select(r.source);
+  if (r.event === "ambulance_detected" && seen > Date.now() - ALERT_HOLD_MS) {
+    lastAlert = r;
+    alertUntil = Date.now() + ALERT_HOLD_MS;
+    beep();
+    addEvent(r, true);
+  }
+  render();
+}
+
+function renderLanes() {
+  const names = Object.keys(laneSources);
+  const name = laneSources[selected] ? selected : names.length === 1 ? names[0] : null;
+  const ls = name && laneSources[name];
+  const r = ls && ls.record;
+  const stale = !ls || Date.now() - ls.seen >= ONLINE_S * 1000;
+  $("lanes").parentElement.classList.toggle("stale", stale);
+  $("lanes").innerHTML = ((r && r.lanes) || []).map(l => `<tr><td>${l.lane_id}</td><td class="num">${l.queue_len}</td><td class="num">${l.motorcycles}</td>`
+    + (l.blocked ? `<td class="blk">full · เต็ม</td>` : "<td></td>") + "</tr>").join("");
+  $("lanes-meta").textContent = r ? `Updated ${fmtTime(r.timestamp)} · ${r.model} · ${r.latency_ms} ms` : "No queue data yet · ยังไม่มีข้อมูลแถวคอย";
+}
+
+function render() {
+  renderLanes();
+  const s = sources[selected];
+  const online = s && Date.now() - s.seen < ONLINE_S * 1000;
+  $("status").classList.toggle("online", !!online);
+  $("status-text").textContent = online ? "online · ออนไลน์" : "offline · ออฟไลน์";
+
+  const r = s && s.record;
+  const counts = (r && r.traffic.counts) || {};
+  $("tiles").innerHTML = CLASSES.map(([k, label]) => `<div class="tile"><div class="n">${counts[k] ?? 0}</div><div class="l">${label}</div></div>`).join("")
+    + `<div class="tile"><div class="n">${r ? r.traffic.total_vehicles : 0}</div><div class="l">Total · รวม</div></div>`;
+  $("last-update").textContent = r ? `Last update ${fmtTime(r.timestamp)} (${selected})` : "No data yet · ยังไม่มีข้อมูล";
+
+  const em = r && r.emergency_detection;
+  const alert = $("alert");
+  if (Date.now() < alertUntil && lastAlert) {
+    alert.innerHTML = `🚑 AMBULANCE ${ids(lastAlert.emergency_detection.new_ambulance_ids)} INCOMING · พบรถพยาบาล`
+      + `<small>${lastAlert.source} · ${fmtTime(lastAlert.timestamp)} · score ${lastAlert.emergency_detection.max_ambulance_score}</small>`;
+    alert.classList.add("show");
+  } else if (online && em && em.ambulance_detected) {
+    alert.innerHTML = `🚑 Tracking ${ids(em.ambulance_ids)} · กำลังติดตามรถพยาบาล<small>${selected} · score ${em.max_ambulance_score}</small>`;
+    alert.classList.add("show");
+  } else {
+    alert.classList.remove("show");
+  }
+}
+
+function addEvent(r, top) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td class="num">${fmtTime(r.timestamp)}</td><td>${r.source}</td>`
+    + `<td>${ids(r.emergency_detection.new_ambulance_ids)}</td><td class="num">${r.emergency_detection.max_ambulance_score}</td>`;
+  const body = $("events");
+  top ? body.prepend(tr) : body.appendChild(tr);
+  while (body.rows.length > 50) body.deleteRow(-1);
+  $("events-empty").style.display = "none";
+}
+
+async function loadInitial() {
+  const [latest, evts, lanes] = await Promise.all([fetch("/api/latest").then(r => r.json()), fetch("/api/events?limit=50").then(r => r.json()),
+    fetch("/api/lanes").then(r => r.json()).catch(() => ({}))]);
+  evts.forEach(e => addEvent(e, false));
+  for (const [, v] of Object.entries(latest)) onRecord(v.record, Date.now() - v.age_s * 1000);
+  for (const [, v] of Object.entries(lanes)) onRecord(v.record, Date.now() - v.age_s * 1000);
+}
+
+async function loadLogs() {
+  const logs = await fetch("/api/logs").then(r => r.json());
+  const html = Object.entries(logs).map(([src, files]) => `<b>${src}</b><ul>`
+    + files.map(f => `<li><a href="/api/logs/${src}/${f.file}" download>${f.file}</a> · ${(f.bytes / 1024).toFixed(0)} KB</li>`).join("")
+    + "</ul>").join("");
+  $("logs").innerHTML = html || "No logs yet · ยังไม่มีไฟล์";
+  $("logs").classList.toggle("empty", !html);
+}
+
+function connect() {
+  const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
+  ws.onmessage = e => { const m = JSON.parse(e.data); if (m.type === "record") onRecord(m.record); };
+  ws.onclose = () => setTimeout(connect, 3000);
+}
+
+loadInitial().catch(console.error).finally(connect);
+loadLogs().catch(console.error);
+setInterval(() => loadLogs().catch(() => {}), 60000);
+setInterval(render, 1000);  // ages out the online badge and the alert banner
+</script>
+</body>
+</html>

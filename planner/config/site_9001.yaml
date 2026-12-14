@@ -1,0 +1,17 @@
+# Field camera site 9001 (python -m twin.site, 2026-12-07): car roads within about 1500 m of the first, placeholder point;
+# the camera position below is the real pin. Background traffic only. No `camera_lanes`: twin/server.py aligns by position
+# inside the footprint of calib/9001.yaml.
+net: data/net/site_9001.net.xml
+data: data/site_9001
+coords: latlon
+camera: 9001
+camera_latlon: [13.728364, 100.778308]
+background: true
+background_period: {low: 6.0, mid: 3.0, high: 3.0}   # s between trips
+observed_only: true   # twin.server shows only what the camera sees: no background traffic (2026-12-07)
+build:
+  box: [13.71503, 100.76413, 13.74197, 100.79187]   # s, w, n, e
+  osm: net/site_9001.osm.xml.gz
+  impute_lanes: true
+rail: net/site_9001_rail.json
+panel_url: panel.html   # the hub's live video, played as on the hub dashboard (twin/web/panel.html)

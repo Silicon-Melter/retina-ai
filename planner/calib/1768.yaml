@@ -1,0 +1,131 @@
+camera: 1768
+frame:
+- 352
+- 288
+frame_ref: data/calib_frames/1768_0900.jpg
+satellite: data/sat/1768.json
+origin:
+- 13.75739
+- 100.49493
+reviewed: true
+points:
+- px:
+  - 15
+  - 205
+  latlon:
+  - 13.7575002
+  - 100.4950815
+  note: near (west) edge of the red zebra crosswalk across Ratchadamnoen Klang north
+    carriageway, at its north end by the lawn's white-striped curb; near frame edge
+    (lens distortion); med
+- px:
+  - 22
+  - 181.8000030517578
+  latlon:
+  - 13.7575404677503
+  - 100.49516121196757
+  note: far (east) edge of the same crosswalk at its north end, where it meets the
+    lawn curb; frame edge; low-med
+- px:
+  - 128
+  - 165
+  latlon:
+  - 13.7574038
+  - 100.4951942
+  note: west tip (north corner) of the Ratchadamnoen Klang central median, where the
+    red crosswalk meets its black/white curb; med-high
+- px:
+  - 167
+  - 158
+  latlon:
+  - 13.757336
+  - 100.4952264
+  note: south corner of the median's west face (black/white curb end, start of the
+    second red crosswalk); med
+- px:
+  - 262
+  - 155
+  latlon:
+  - 13.7572214
+  - 100.4952639
+  note: west tip of the SE triangle island, at the near (north) edge of the red crosswalk
+    across the southbound canal-side road; med
+- px:
+  - 192.5
+  - 220
+  latlon:
+  - 13.7572865
+  - 100.4950333
+  note: farthest point of the hedge island's rounded NE end (curb top in frame); curve
+    tangent, so position along the curb is uncertain; low-med
+- px:
+  - 154
+  - 270.5
+  latlon:
+  - 13.7572891
+  - 100.4949689
+  note: hedge island north curb where the straight NW side starts to round into the
+    NE end; low-med
+- px:
+  - 253.5
+  - 214.8000030517578
+  latlon:
+  - 13.757229800374752
+  - 100.49504175245096
+  note: ''
+- px:
+  - 202
+  - 138.8000030517578
+  latlon:
+  - 13.75729717405748
+  - 100.49531728004558
+  note: ''
+- px:
+  - 79
+  - 112.80000305175781
+  latlon:
+  - 13.757708901697143
+  - 100.49573346158712
+  note: ''
+- px:
+  - 63.5
+  - 111.80000305175781
+  latlon:
+  - 13.75775943185756
+  - 100.49570070655841
+  note: ''
+- px:
+  - 34
+  - 125.80000305175781
+  latlon:
+  - 13.757787504164188
+  - 100.49559473440661
+  note: ''
+- px:
+  - 260.5
+  - 121.80000305175781
+  latlon:
+  - 13.757209213967812
+  - 100.49540205776702
+  note: ''
+- px:
+  - 112
+  - 113.80000305175781
+  latlon:
+  - 13.757531110305242
+  - 100.49555619907869
+  note: ''
+- px:
+  - 309.5
+  - 123.30000305175781
+  latlon:
+  - 13.757124996829718
+  - 100.49537700980386
+  note: ''
+- px:
+  - 96
+  - 221.8000030517578
+  latlon:
+  - 13.75737390517251
+  - 100.49503789891816
+  note: ''

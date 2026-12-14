@@ -1,0 +1,38 @@
+# MediaMTX relay for RETINA edge: one RTSP-over-TCP pull from the camera, served as :8554/cam1.
+# The camera URL (with its password) is NOT in this file: compose passes it as MTX_PATHS_CAM1_SOURCE from .env.
+
+logLevel: info
+logDestinations: [stdout]
+
+# Only RTSP is used. Everything else is off.
+api: false
+metrics: false
+pprof: false
+playback: false
+rtmp: false
+hls: false
+webrtc: false
+srt: false
+moq: false
+
+rtsp: true
+rtspTransports: [tcp]
+rtspEncryption: "no"
+# Listens on all interfaces (network_mode: host), so the hub reaches it over tailscale0.
+rtspAddress: :8554
+
+# The laptop also sits on shared Wi-Fi, so reading is limited to localhost (reflex) and the tailnet (hub).
+# Nobody may publish: the only source is the camera pull below.
+authMethod: internal
+authInternalUsers:
+  - user: any
+    pass:
+    ips: [127.0.0.1/32, ::1/128, 100.64.0.0/10, fd7a:115c:a1e0::/48]
+    permissions:
+      - action: read
+
+paths:
+  cam1:
+    source: rtsp://placeholder.invalid/  # overridden by MTX_PATHS_CAM1_SOURCE
+    sourceOnDemand: false
+    rtspTransport: tcp

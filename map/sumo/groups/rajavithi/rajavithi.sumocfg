@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sumo-gui -c sumo/groups/rajavithi/rajavithi.sumocfg   (road network © OpenStreetMap contributors, ODbL) -->
+<configuration>
+    <input>
+        <net-file value="rajavithi.net.xml"/>
+        <additional-files value="rajavithi.poi.xml"/>
+    </input>
+    <gui_only>
+        <gui-settings-file value="../view.xml"/>
+    </gui_only>
+</configuration>

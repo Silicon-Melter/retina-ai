@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ramathibodi: route to Ramathibodi Hospital, 12 cameras, ready. Built by scripts/group_maps.py from
+     perception/docs/camera_groups.yaml. Road network © OpenStreetMap contributors (ODbL). -->
+<additional>
+    <poly id="route" type="route" color="245,159,0" fill="0" lineWidth="5" layer="10" shape="1031.47,3511.65 1011.98,3481.66 1010.81,3479.66 1007.59,3474.66 1006.10,3472.33 983.17,3438.11 965.28,3411.22 963.36,3408.33 962.07,3406.55 944.82,3381.88 935.38,3369.10 933.67,3366.55 927.99,3358.66 887.92,3299.77 875.28,3280.99 869.49,3272.77 867.35,3269.66 840.56,3230.44 839.49,3228.88 837.13,3225.44 830.70,3216.21 830.17,3215.44 728.39,3066.00 785.68,3034.72 803.80,3024.32 832.44,3008.46 903.84,2968.64 993.36,2918.64 1078.44,2871.16 1130.96,2841.96 1188.36,2810.01 1194.54,2806.29 1299.04,2748.43 1330.07,2731.14 1402.56,2690.78 1458.22,2660.59 1488.93,2642.64 1503.69,2634.44 1525.28,2622.52 1537.00,2615.95 1550.57,2608.40 1598.42,2581.71 1655.72,2549.99 1713.77,2517.83 1740.79,2502.40 1761.19,2491.03 1845.74,2441.45 1862.02,2432.37 1863.54,2431.49 1872.76,2425.91 1881.55,2421.10 1941.99,2387.85 2016.21,2346.94 2020.12,2344.86 2067.10,2319.05 2129.94,2283.38 2137.42,2279.23 2159.13,2267.08 2167.38,2262.38 2280.67,2199.15 2324.51,2175.09 2327.98,2173.12 2359.01,2155.84 2373.34,2147.85 2386.03,2140.85 2401.01,2132.43 2406.11,2129.59 2417.18,2123.46 2478.27,2089.22 2481.64,2087.36 2488.26,2083.86 2497.81,2078.72 2503.56,2075.44 2514.52,2069.09 2520.60,2065.59 2527.00,2062.20 2533.83,2058.71 2543.28,2052.68 2548.70,2049.62 2559.99,2043.94 2557.75,2038.61 2488.75,1869.57 2471.40,1826.31 2344.61,1494.39 2317.81,1424.30 2314.51,1416.09 2339.88,1404.85 2347.47,1401.81 2356.04,1398.21 2369.27,1392.32 2410.04,1374.10 2508.29,1330.25 2542.56,1314.65 2562.84,1305.59 2569.45,1302.65 2586.27,1294.57 2580.62,1281.92 2578.70,1277.04 2562.63,1236.23 2548.28,1197.19 2532.54,1155.72 2522.33,1128.32 2508.40,1092.17 2508.40,1092.17 2494.78,1056.68 2484.14,1029.51 2448.27,938.89 2428.90,889.76 2402.20,820.45 2378.37,757.68 2358.64,765.63 2382.04,827.51 2390.23,849.14 2408.52,897.71 2413.52,910.57 2414.69,913.35 2407.21,916.18 2390.30,922.71 2373.61,929.13 2368.08,932.19 2365.90,934.39 2365.34,937.26 2366.62,940.48 2369.52,942.71 2374.92,944.62 2381.09,943.00 2387.49,940.50"/>
+    <poi id="start" type="start" color="29,63,191" layer="20" x="1031.47" y="3511.65">
+        <param key="label" value="A · start · Bang Krabue junction (Samsen x Amnuai Songkhram)"/>
+        <param key="gui_label" value="A · start"/>
+    </poi>
+    <poi id="hospital" type="hospital" color="26,150,65" layer="20" x="2347.69" y="1094.91">
+        <param key="label" value="H · Ramathibodi Hospital · โรงพยาบาลรามาธิบดี"/>
+        <param key="gui_label" value="H · Ramathibodi Hospital"/>
+    </poi>
+    <poi id="cam_1531" type="camera" color="245,159,0" layer="20" x="1043.41" y="3522.79">
+        <param key="label" value="1 · 1531 · แยกบางกระบือ"/>
+        <param key="gui_label" value="1 · 1531"/>
+        <param key="n" value="1"/>
+        <param key="id" value="1531"/>
+        <param key="name_th" value="แยกบางกระบือ"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="0"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1426" type="camera" color="245,159,0" layer="20" x="823.68" y="3216.06">
+        <param key="label" value="2 · 1426 · หน้ากรมชลประทาน ถนนสามเสน"/>
+        <param key="gui_label" value="2 · 1426"/>
+        <param key="n" value="2"/>
+        <param key="id" value="1426"/>
+        <param key="name_th" value="หน้ากรมชลประทาน ถนนสามเสน"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="361"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1081" type="camera" color="245,159,0" layer="20" x="738.10" y="3069.49">
+        <param key="label" value="3 · 1081 · แยกศรีย่าน"/>
+        <param key="gui_label" value="3 · 1081"/>
+        <param key="n" value="3"/>
+        <param key="id" value="1081"/>
+        <param key="name_th" value="แยกศรีย่าน"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="530"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1429" type="camera" color="245,159,0" layer="20" x="970.35" y="2932.66">
+        <param key="label" value="4 · 1429 · เสาป้ายหน้าศรีย่านทันตแพทย์ เยื้องซอยศรีย่าน"/>
+        <param key="gui_label" value="4 · 1429"/>
+        <param key="n" value="4"/>
+        <param key="id" value="1429"/>
+        <param key="name_th" value="เสาป้ายหน้าศรีย่านทันตแพทย์ เยื้องซอยศรีย่าน"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="815"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1358" type="camera" color="245,159,0" layer="20" x="1196.09" y="2801.32">
+        <param key="label" value="5 · 1358 · ตรงข้ามบริษัท กันกุล เอ็นจิเนียริ่ง จำกัด"/>
+        <param key="gui_label" value="5 · 1358"/>
+        <param key="n" value="5"/>
+        <param key="id" value="1358"/>
+        <param key="name_th" value="ตรงข้ามบริษัท กันกุล เอ็นจิเนียริ่ง จำกัด"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="1076"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1460" type="camera" color="245,159,0" layer="20" x="1405.50" y="2687.59">
+        <param key="label" value="6 · 1460 · แยกพิชัย"/>
+        <param key="gui_label" value="6 · 1460"/>
+        <param key="n" value="6"/>
+        <param key="id" value="1460"/>
+        <param key="name_th" value="แยกพิชัย"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="1314"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1534" type="camera" color="245,159,0" layer="20" x="1871.05" y="2422.80">
+        <param key="label" value="7 · 1534 · แยกราชวัตร"/>
+        <param key="gui_label" value="7 · 1534"/>
+        <param key="n" value="7"/>
+        <param key="id" value="1534"/>
+        <param key="name_th" value="แยกราชวัตร"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="1850"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_354" type="camera" color="245,159,0" layer="20" x="2506.93" y="2072.81">
+        <param key="label" value="8 · 354 · แยกนครไชยศรี"/>
+        <param key="gui_label" value="8 · 354"/>
+        <param key="n" value="8"/>
+        <param key="id" value="354"/>
+        <param key="name_th" value="แยกนครไชยศรี"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="2576"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1228" type="camera" color="245,159,0" layer="20" x="2310.03" y="1405.55">
+        <param key="label" value="9 · 1228 · แยกอุภัย"/>
+        <param key="gui_label" value="9 · 1228"/>
+        <param key="n" value="9"/>
+        <param key="id" value="1228"/>
+        <param key="name_th" value="แยกอุภัย"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="3310"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_947" type="camera" color="245,159,0" layer="20" x="2561.46" y="1318.64">
+        <param key="label" value="10 · 947 · แยกตึกชัย"/>
+        <param key="gui_label" value="10 · 947"/>
+        <param key="n" value="10"/>
+        <param key="id" value="947"/>
+        <param key="name_th" value="แยกตึกชัย"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="3575"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1437" type="camera" color="245,159,0" layer="20" x="2479.01" y="1019.41">
+        <param key="label" value="11 · 1437 · สะพานลอยหน้าโรงพยาบาลรามาธิบดี"/>
+        <param key="gui_label" value="11 · 1437"/>
+        <param key="n" value="11"/>
+        <param key="id" value="1437"/>
+        <param key="name_th" value="สะพานลอยหน้าโรงพยาบาลรามาธิบดี"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="3903"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1438" type="camera" color="245,159,0" layer="20" x="2440.33" y="980.44">
+        <param key="label" value="12 · 1438 · สะพานลอยหน้าโรงพยาบาลรามาธิบดี"/>
+        <param key="gui_label" value="12 · 1438"/>
+        <param key="n" value="12"/>
+        <param key="id" value="1438"/>
+        <param key="name_th" value="สะพานลอยหน้าโรงพยาบาลรามาธิบดี"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="3953"/>
+        <param key="status" value="ready"/>
+    </poi>
+</additional>

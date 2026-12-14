@@ -1,0 +1,8 @@
+# The BMA archive cameras inside the Hua Chiew net are BMA web cameras (the city's public traffic-camera site): matched 2026-11-27 by the
+# view and the on-screen camera code (PP-3-14, DS-33 CAM11/CAM12, PN-10 Channel 1) against the web cameras' frames.
+# lat/lon: BMA's published camera position, the junction point, not the pole.
+PP-03_17: {web: 1782, lat: 13.75642, lon: 100.50965}
+PN-10_30: {web: 1768, lat: 13.75739, lon: 100.49493}
+PN-10_32: {web: 1486, lat: 13.75695, lon: 100.49477}
+DS-33_58: {web: 1369, lat: 13.75709, lon: 100.52063}
+DS-33_59: {web: 1518, lat: 13.75741, lon: 100.52063}

@@ -1,0 +1,29 @@
+# MOCK-UP of site 9001 (2026-12-11): plain SUMO traffic, no camera alignment, a scripted train and barriers at the
+# Chalong Krung Rd level crossing (signals on both sides of the crossing, tls_set). Copied from config/site_9001.yaml.
+# Field camera site 9001 (python -m twin.site, 2026-12-07): car roads within about 1500 m of the first, placeholder point;
+# the camera position below is the real pin. Background traffic only. No `camera_lanes`: twin/server.py aligns by position
+# inside the footprint of calib/9001.yaml.
+net: data/net/site_9001_mock.net.xml
+data: data/site_9001
+coords: latlon
+camera: 9001
+camera_latlon: [13.728364, 100.778308]
+background: true
+background_period: {low: 6.0, mid: 3.0, high: 3.0}   # s between trips
+build:
+  box: [13.71503, 100.76413, 13.74197, 100.79187]   # s, w, n, e
+  osm: net/site_9001.osm.xml.gz
+  impute_lanes: true
+  tls_set_net: [cluster_2013197369_2014656551, cluster_2712362848_8075141963]   # both sides of the level crossing (barriers)
+rail: net/site_9001_rail.json
+crossing:   # twin.mock: the Chalong Krung Rd level crossing (made-up traffic and trains)
+  edges: ["-120144865#8", "120144865#6"]   # the two road edges over the tracks
+  latlon: [13.728396, 100.778074]          # where the road crosses the tracks
+  flow_vps: 0.15          # extra vehicles a second each way along Chalong Krung Rd (made up)
+  train_every_s: [180, 300]
+  warn_s: 25              # barriers start closing this long before the train reaches the road
+  after_s: 6              # and open this long after its last car has passed
+  train_speed_ms: 10      # 36 km/h
+  train_cars: 6
+  approach_m: 700         # where a train appears before the crossing
+  past_m: 300             # and how far past it before it disappears

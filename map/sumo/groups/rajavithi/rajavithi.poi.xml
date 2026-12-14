@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- rajavithi: route to Rajavithi Hospital, 9 cameras, ready. Built by scripts/group_maps.py from
+     perception/docs/camera_groups.yaml. Road network © OpenStreetMap contributors (ODbL). -->
+<additional>
+    <poly id="route" type="route" color="245,159,0" fill="0" lineWidth="5" layer="10" shape="510.32,2041.11 549.43,2064.15 587.89,2086.85 604.59,2096.58 614.39,2102.50 640.47,2117.93 653.38,2127.20 897.39,1913.89 962.63,1857.76 965.02,1855.68 985.90,1837.44 1046.69,1784.06 1090.71,1748.16 1117.91,1723.11 1160.00,1684.54 1184.99,1665.56 1206.82,1651.21 1232.76,1636.10 1234.17,1635.45 1237.10,1633.92 1241.44,1631.73 1244.26,1630.42 1246.10,1629.66 1248.70,1628.46 1268.02,1618.51 1281.24,1613.84 1316.91,1599.24 1343.36,1589.01 1396.37,1568.99 1420.43,1560.40 1483.97,1533.92 1504.77,1527.85 1513.89,1521.71 1537.41,1513.46 1545.98,1510.30 1569.50,1501.82 1612.85,1486.16 1660.44,1468.76 1668.13,1466.05 1694.36,1456.48 1725.58,1445.94 1739.34,1441.50 1742.05,1440.63 1767.30,1431.72 1775.97,1428.56 1823.12,1411.60 1861.17,1397.57 1873.85,1392.78 1885.12,1388.76 1897.98,1390.06 1904.27,1387.89 1919.44,1382.67 2045.06,1339.00 2100.55,1319.77 2127.43,1310.09 2207.85,1282.83 2356.56,1229.01 2386.80,1217.81 2390.90,1219.50 2392.85,1220.06 2399.75,1222.98 2401.15,1223.65 2421.32,1232.08 2435.43,1258.39 2467.70,1318.56 2485.76,1353.74 2499.54,1379.28 2505.00,1389.27 2518.36,1413.69 2520.07,1416.80 2539.09,1452.32 2561.01,1492.51 2561.22,1492.96 2569.99,1508.83 2581.96,1530.93 2587.84,1541.14 2620.53,1604.19 2621.49,1606.08 2622.99,1609.07 2627.47,1617.62 2647.88,1657.02 2663.37,1686.44 2678.01,1713.53 2689.24,1734.40 2692.02,1739.39 2705.70,1763.60 2719.60,1789.36 2729.11,1806.90 2750.92,1847.08 2755.83,1855.97 2759.47,1862.85 2809.49,1954.99 2863.04,2053.80 2890.94,2105.20 2903.01,2127.62 2917.01,2154.49 2919.14,2158.48 2945.00,2206.99 3032.00,2369.07 3042.00,2393.59"/>
+    <poi id="start" type="start" color="29,63,191" layer="20" x="510.32" y="2041.11">
+        <param key="label" value="A · start · Nakhon Sawan Rd footbridge west of Nang Loeng"/>
+        <param key="gui_label" value="A · start"/>
+    </poi>
+    <poi id="hospital" type="hospital" color="26,150,65" layer="20" x="2858.98" y="2401.27">
+        <param key="label" value="H · Rajavithi Hospital · โรงพยาบาลราชวิถี"/>
+        <param key="gui_label" value="H · Rajavithi Hospital"/>
+    </poi>
+    <poi id="cam_248" type="camera" color="245,159,0" layer="20" x="526.51" y="2045.75">
+        <param key="label" value="1 · 248 · TF2-DS-V44 สะพานลอยหน้า มหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร ปากซอยนครสวรรค์ 12 ถนนนครสวรรค์"/>
+        <param key="gui_label" value="1 · 248"/>
+        <param key="n" value="1"/>
+        <param key="id" value="248"/>
+        <param key="name_th" value="TF2-DS-V44 สะพานลอยหน้า มหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร ปากซอยนครสวรรค์ 12 ถนนนครสวรรค์"/>
+        <param key="name_en" value="Footbridge in front of Rajamangala University of Technology Phra Nakhon Entrance to Soi Nakhon Sawan on Nakhon Sawan Road"/>
+        <param key="m_along" value="16"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1530" type="camera" color="245,159,0" layer="20" x="648.17" y="2130.59">
+        <param key="label" value="2 · 1530 · แยกนางเลิ้ง"/>
+        <param key="gui_label" value="2 · 1530"/>
+        <param key="n" value="2"/>
+        <param key="id" value="1530"/>
+        <param key="name_th" value="แยกนางเลิ้ง"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="165"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_997" type="camera" color="245,159,0" layer="20" x="791.71" y="2004.27">
+        <param key="label" value="3 · 997 · สะพานลอยใกล้ห้องอาหารราชตฤณมัยสมาคม ปากซอยพิษณุโลก 1 ถนนพิษณุโลก"/>
+        <param key="gui_label" value="3 · 997"/>
+        <param key="n" value="3"/>
+        <param key="id" value="997"/>
+        <param key="name_th" value="สะพานลอยใกล้ห้องอาหารราชตฤณมัยสมาคม ปากซอยพิษณุโลก 1 ถนนพิษณุโลก"/>
+        <param key="name_en" value="Footbridge near Royal Turf Club of Thailand under the Royal Patronage on Phitsanulok Road"/>
+        <param key="m_along" value="352"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1369" type="camera" color="245,159,0" layer="20" x="1206.16" y="1618.56">
+        <param key="label" value="4 · 1369 · แยกยมราช"/>
+        <param key="gui_label" value="4 · 1369"/>
+        <param key="n" value="4"/>
+        <param key="id" value="1369"/>
+        <param key="name_th" value="แยกยมราช"/>
+        <param key="name_en" value="Yommarat Intersection"/>
+        <param key="m_along" value="913"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1194" type="camera" color="245,159,0" layer="20" x="1474.89" y="1533.97">
+        <param key="label" value="5 · 1194 · แยกอุรุพงษ์ ถนนเพชรบุรี ขาเข้า"/>
+        <param key="gui_label" value="5 · 1194"/>
+        <param key="n" value="5"/>
+        <param key="id" value="1194"/>
+        <param key="name_th" value="แยกอุรุพงษ์ ถนนเพชรบุรี ขาเข้า"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="1190"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1446" type="camera" color="245,159,0" layer="20" x="2011.37" y="1347.08">
+        <param key="label" value="6 · 1446 · สะพานลอยหน้า ม.ราชภัฏวไลยอลงกรณ์ ใกล้ซอยเพชรบุรี 5 ถนนเพชรบุรี"/>
+        <param key="gui_label" value="6 · 1446"/>
+        <param key="n" value="6"/>
+        <param key="id" value="1446"/>
+        <param key="name_th" value="สะพานลอยหน้า ม.ราชภัฏวไลยอลงกรณ์ ใกล้ซอยเพชรบุรี 5 ถนนเพชรบุรี"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="1760"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1602" type="camera" color="245,159,0" layer="20" x="2413.45" y="1211.34">
+        <param key="label" value="7 · 1602 · ทางแยกราชเทวี"/>
+        <param key="gui_label" value="7 · 1602"/>
+        <param key="n" value="7"/>
+        <param key="id" value="1602"/>
+        <param key="name_th" value="ทางแยกราชเทวี"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="2179"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1598" type="camera" color="245,159,0" layer="20" x="2715.13" y="1727.70">
+        <param key="label" value="8 · 1598 · ทางแยกพญาไท"/>
+        <param key="gui_label" value="8 · 1598"/>
+        <param key="n" value="8"/>
+        <param key="id" value="1598"/>
+        <param key="name_th" value="ทางแยกพญาไท"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="2770"/>
+        <param key="status" value="ready"/>
+    </poi>
+    <poi id="cam_1434" type="camera" color="245,159,0" layer="20" x="2910.38" y="2141.61">
+        <param key="label" value="9 · 1434 · สะพานลอยใกล้ซอยรางน้ำ ถนนพญาไท"/>
+        <param key="gui_label" value="9 · 1434"/>
+        <param key="n" value="9"/>
+        <param key="id" value="1434"/>
+        <param key="name_th" value="สะพานลอยใกล้ซอยรางน้ำ ถนนพญาไท"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="3226"/>
+        <param key="status" value="ready"/>
+    </poi>
+</additional>

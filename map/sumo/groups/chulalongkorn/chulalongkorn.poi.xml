@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- chulalongkorn: route to King Chulalongkorn Memorial Hospital, 6 cameras, recording. Built by scripts/group_maps.py from
+     perception/docs/camera_groups.yaml. Road network © OpenStreetMap contributors (ODbL). -->
+<additional>
+    <poly id="route" type="route" color="227,38,47" fill="0" lineWidth="5" layer="10" shape="395.55,1703.41 400.64,1701.45 411.70,1696.76 423.09,1691.97 433.18,1687.71 552.56,1638.24 584.87,1625.06 621.85,1608.92 670.77,1586.88 682.81,1581.53 696.15,1575.53 703.52,1572.26 718.49,1565.49 724.45,1562.76 728.14,1561.13 744.08,1553.93 809.78,1528.56 823.56,1522.57 848.07,1511.88 862.27,1505.99 903.26,1489.10 951.18,1470.38 954.87,1468.96 967.77,1463.29 984.36,1456.98 992.38,1453.71 1049.52,1430.95 1099.40,1411.24 1118.48,1403.73 1218.67,1362.98 1277.21,1340.45 1310.28,1326.94 1337.28,1316.82 1344.00,1314.21 1373.06,1303.11 1393.33,1295.38 1438.22,1277.63 1462.61,1268.16 1481.69,1260.76 1483.21,1260.22 1548.70,1234.52 1560.84,1229.73 1610.06,1210.24 1632.40,1201.31 1635.44,1200.11 1680.22,1181.59 1683.47,1180.17 1721.86,1164.26 1738.77,1157.73 1751.35,1152.83 1774.34,1143.91 1806.97,1131.17 1815.21,1127.57 1897.73,1093.58 2040.54,1034.74 2043.91,1033.21 2146.38,990.72 2164.60,983.31 2250.39,946.02 2252.66,945.04 2268.39,938.28 2268.79,942.93 2269.51,949.13 2282.96,1044.91 2285.03,1059.75 2286.89,1072.70 2299.08,1162.61 2301.24,1181.44 2315.42,1178.87 2317.91,1179.00 2322.67,1179.03 2326.23,1179.05 2329.05,1178.74 2353.73,1175.80 2395.29,1170.75 2400.99,1175.99 2453.70,1170.13 2487.47,1165.36 2525.14,1160.95 2523.81,1148.89"/>
+    <poi id="start" type="start" color="29,63,191" layer="20" x="395.55" y="1703.41">
+        <param key="label" value="A · start · Hua Lamphong junction"/>
+        <param key="gui_label" value="A · start"/>
+    </poi>
+    <poi id="hospital" type="hospital" color="26,150,65" layer="20" x="2535.44" y="1139.00">
+        <param key="label" value="H · King Chulalongkorn Memorial Hospital · โรงพยาบาลจุฬาลงกรณ์"/>
+        <param key="gui_label" value="H · King Chulalongkorn Memorial Hospital"/>
+    </poi>
+    <poi id="cam_1658" type="camera" color="227,38,47" layer="20" x="391.61" y="1692.99">
+        <param key="label" value="1 · 1658 · TF-PT-04 แยกหัวลำโพง"/>
+        <param key="gui_label" value="1 · 1658"/>
+        <param key="n" value="1"/>
+        <param key="id" value="1658"/>
+        <param key="name_th" value="TF-PT-04 แยกหัวลำโพง"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="0"/>
+        <param key="status" value="recording"/>
+    </poi>
+    <poi id="cam_1436" type="camera" color="227,38,47" layer="20" x="713.57" y="1574.42">
+        <param key="label" value="2 · 1436 · ใกล้ ธ.ทหารไทย สาขาสะพานเหลือง"/>
+        <param key="gui_label" value="2 · 1436"/>
+        <param key="n" value="2"/>
+        <param key="id" value="1436"/>
+        <param key="name_th" value="ใกล้ ธ.ทหารไทย สาขาสะพานเหลือง"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="343"/>
+        <param key="status" value="recording"/>
+    </poi>
+    <poi id="cam_1131" type="camera" color="227,38,47" layer="20" x="941.42" y="1457.48">
+        <param key="label" value="3 · 1131 · แยกสะพานเหลือง ด้านถนนพระรามที่ 4"/>
+        <param key="gui_label" value="3 · 1131"/>
+        <param key="n" value="3"/>
+        <param key="id" value="1131"/>
+        <param key="name_th" value="แยกสะพานเหลือง ด้านถนนพระรามที่ 4"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="598"/>
+        <param key="status" value="recording"/>
+    </poi>
+    <poi id="cam_1794" type="camera" color="227,38,47" layer="20" x="1329.46" y="1321.64">
+        <param key="label" value="4 · 1794 · แถวถนนพระรามที่ 4/5"/>
+        <param key="gui_label" value="4 · 1794"/>
+        <param key="n" value="4"/>
+        <param key="id" value="1794"/>
+        <param key="name_th" value="แถวถนนพระรามที่ 4/5"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="1009"/>
+        <param key="status" value="recording"/>
+    </poi>
+    <poi id="cam_432" type="camera" color="227,38,47" layer="20" x="1765.54" y="1115.31">
+        <param key="label" value="5 · 432 · ทางแยกสามย่าน"/>
+        <param key="gui_label" value="5 · 432"/>
+        <param key="n" value="5"/>
+        <param key="id" value="432"/>
+        <param key="name_th" value="ทางแยกสามย่าน"/>
+        <param key="name_en" value="Pathum Wan Intersection"/>
+        <param key="m_along" value="1490"/>
+        <param key="status" value="recording"/>
+    </poi>
+    <poi id="cam_1582" type="camera" color="227,38,47" layer="20" x="2269.48" y="953.66">
+        <param key="label" value="6 · 1582 · ทางแยกอังรีดูนังค์"/>
+        <param key="gui_label" value="6 · 1582"/>
+        <param key="n" value="6"/>
+        <param key="id" value="1582"/>
+        <param key="name_th" value="ทางแยกอังรีดูนังค์"/>
+        <param key="name_en" value=""/>
+        <param key="m_along" value="2038"/>
+        <param key="status" value="recording"/>
+    </poi>
+</additional>

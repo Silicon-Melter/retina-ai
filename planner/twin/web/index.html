@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RETINA digital twin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+<div id="banner">SIMULATION (SUMO) — vehicles are simulated stand-ins; camera data enters as anonymous positions</div>
+<div id="clock"><b id="simclock">sim --:--:--</b><span id="status">connecting…</span></div>
+<div id="legend">
+  <div id="legendveh">vehicles: simulated (SUMO)</div>
+  <div>ambulance: white van with red stripe</div>
+  <div>red block: stopped</div>
+  <div><i class="dot" style="background:#ff3b30"></i><i class="dot" style="background:#ffd60a"></i><i class="dot" style="background:#30d158"></i>signal</div>
+  <div><i style="background:#6a7a90"></i>elevated road</div>
+  <div id="legendrail" hidden><i style="background:#b0b4bc"></i>railway</div>
+</div>
+<div id="side">
+  <div id="card"><h3 id="cardtitle">Camera 1654 · measured</h3><div id="cardbody">no camera data</div></div>
+  <div id="plan" hidden><h3>Plan</h3><div id="planbody"></div></div>
+</div>
+<button id="camtoggle" type="button">Show camera panel</button>
+<div id="campanel" hidden><iframe id="camframe" title="camera panel" allow="autoplay; fullscreen"></iframe></div>
+<button id="follow" type="button" hidden>Follow ambulance</button>
+<div id="err" hidden></div>
+<div id="attrib">© OpenStreetMap contributors</div>
+<script src="vendor/deck.gl-9.1.14.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

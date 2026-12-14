@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# runtime data (PDPA: frames and recordings never leave the laptop/hub)
+logs/
+spool/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.mp4
+*.mkv
+*.avi
+*.ts
+*.h264
+*.h265
+
+# model weights
+models/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+*.bin
+
+__pycache__/
+*.pyc

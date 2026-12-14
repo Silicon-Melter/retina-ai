@@ -1,0 +1,5 @@
+# Frames, packed days and reports live on the SSD (/srv/retina) and never enter git (PDPA)
+data/
+*.jpg
+*.parquet
+__pycache__/

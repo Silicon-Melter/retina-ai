@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Camera calibration review</title>
+<style>
+body{font:13px system-ui,sans-serif;margin:8px;background:#1b1d21;color:#ddd}
+#top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+button,select{font:inherit}button.on{background:#2a7;color:#fff}
+#canv{display:flex;gap:8px}canvas{background:#000;cursor:crosshair}
+#status{color:#9c9}#dirty{color:#fc4;font-weight:bold}
+table{border-collapse:collapse;margin-top:8px}td,th{border:1px solid #444;padding:2px 6px;text-align:left}
+tr.sel{background:#345}.sw.l{border-radius:2px;width:14px;height:4px}td.bad{color:#f55;font-weight:bold}input.note{width:340px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:4px}
+#help{color:#999;margin:2px 0 6px}
+</style></head><body>
+<div id="top">
+ <label>Camera <select id="cam"></select></label>
+ <label>Satellite <select id="sat"></select></label>
+ <button id="save">Save</button><span id="dirty"></span>
+ <label><input type="checkbox" id="rev"> Reviewed</label>
+ <span>mean LOO: <b id="loo">-</b> m</span>
+ <label><input type="checkbox" id="showLanes" checked> lanes</label>
+ <label><input type="checkbox" id="showGrid" checked> 5 m grid</label>
+ <label><input type="checkbox" id="showView" checked> camera view</label>
+ <label><input type="checkbox" id="showHeat" checked> traffic</label>
+ <label><input type="checkbox" id="showNames" checked> road names</label>
+ <label><input type="checkbox" id="showPois"> landmarks</label>
+ <button id="addl">Add line</button><button id="add">Add point</button><button id="del">Delete</button>
+ <span id="status"></span>
+</div>
+<div id="help">Draw lines: "Add line", click along a lane line, kerb, stop line or crosswalk edge on the camera, double-click,
+then trace the same line on the satellite and double-click. The two traces need not start or end at the same place. Use
+lines along the road and at least one across it (stop line / crosswalk). Points ("Add point") still work and can be mixed
+in: click a spot on the camera image, then the same ground spot on the satellite. Hover either image to see the same spot
+on the other. The cyan SUMO lanes come from OpenStreetMap and can be a few m off.</div>
+<div id="canv"><canvas id="cc" width="1024" height="576"></canvas><canvas id="sc" width="704" height="576"></canvas></div>
+<table id="tbl"></table>
+<table id="ltbl"></table>
+<script>
+const $ = id => document.getElementById(id);
+// BMA sends 352x288, squeezed from a 16:9 camera (2026-11-03, user): the camera canvas shows it at 16:9;
+// points stay in the frame's own pixels
+// (a site camera's own 1280x720 frame is 16:9 already). FW x FH is the calibration's frame size, set in open().
+const CW = 1024; let FW = 352, FH = 288, SX = CW / FW, SY = 576 / FH;
+const cc = $('cc'), sc = $('sc'), cx = cc.getContext('2d'), sx = sc.getContext('2d');
+let cam, calib, meta, lanes = [], fit = null, sel = -1, lsel = -1, mode = null, pend = null, dirty = false;
+let ln = null, rub = null;  // line being traced (mode 'lcam' then 'lsat'): {px: frame px vertices, ll: [lat, lon] vertices}; rubber-band end (canvas px)
+const BAD_M = 2;  // a point or line whose error is above this is flagged in the tables
+let frameImg = new Image(), satImg = new Image(), heatImg = new Image(), view = {x: 0, y: 0, s: 1}, drag = null, timer = null;
+let pois = [], hover = null;
+const R_EARTH = 6378137.0;  // cam2map.geo: equirectangular metres around calib.origin
+const llToM = (lat, lon) => [(lon - calib.origin[1]) * Math.PI / 180 * R_EARTH * Math.cos(calib.origin[0] * Math.PI / 180),
+  (lat - calib.origin[0]) * Math.PI / 180 * R_EARTH];
+const mToLl = (x, y) => [calib.origin[0] + y / R_EARTH * 180 / Math.PI,
+  calib.origin[1] + x / (R_EARTH * Math.cos(calib.origin[0] * Math.PI / 180)) * 180 / Math.PI];
+const mul = (H, a, b) => [0, 1, 2].map(r => H[r][0] * a + H[r][1] * b + H[r][2]);
+function inv3(m) {
+  const [a, b, c] = m[0], [d, e, f] = m[1], [g, h, i] = m[2], A = e * i - f * h, B = f * g - d * i, C = d * h - e * g;
+  const det = a * A + b * B + c * C;
+  return [[A, c * h - b * i, b * f - c * e], [B, a * i - c * g, c * d - a * f], [C, b * g - a * h, a * e - b * d]].map(r => r.map(v => v / det));
+}
+function imgToLl(u, v) {const p = mul(fit.H, u, v); return p[2] > 0 ? mToLl(p[0] / p[2], p[1] / p[2]) : null;}
+function llToImg(lat, lon) {const p = mul(fit.Hi, ...llToM(lat, lon)); return p[2] > 1e-9 ? [p[0] / p[2], p[1] / p[2]] : null;}
+const camPos = () => meta.center;  // BMA's GPS
+const color = i => `hsl(${(i * 67) % 360},90%,60%)`;
+const lcolor = i => color(i + 7);  // lines and points do not share colours
+const status = t => $('status').textContent = t;
+
+// Web-Mercator, same as cam2map.geo.latlon_to_px / px_to_latlon plus the sat image offset
+function llToSat(lat, lon) {
+  const n = 256 * 2 ** meta.zoom, r = lat * Math.PI / 180;
+  return [(lon + 180) / 360 * n - meta.x0, (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n - meta.y0];
+}
+function satToLl(x, y) {
+  const n = 256 * 2 ** meta.zoom;
+  return [Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + meta.y0) / n))) * 180 / Math.PI, (x + meta.x0) / n * 360 - 180];
+}
+const toCanvas = (x, y) => [(x - view.x) * view.s + 352, (y - view.y) * view.s + 288];
+const fromCanvas = (u, v) => [(u - 352) / view.s + view.x, (v - 288) / view.s + view.y];
+const mouse = (e, c) => {const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top];};
+
+function setDirty(d) {dirty = d; $('dirty').textContent = d ? ' * unsaved' : '';}
+function changed() {setDirty(true); draw(); table(); clearTimeout(timer); timer = setTimeout(doFit, 300);}
+
+async function doFit() {
+  const r = await (await fetch('/api/fit/' + cam, {method: 'POST', body: JSON.stringify({points: calib.points, lines: calib.lines, origin: calib.origin, pose: null})})).json();
+  fit = r.ok ? r : null; if (fit) fit.Hi = inv3(fit.H);
+  $('loo').textContent = r.ok && r.mean_loo_m != null ? r.mean_loo_m.toFixed(2) : '-';
+  status(r.ok ? (r.mean_loo_m == null ? 'fit ok (LOO needs 5 points and lines in all)' : 'fit ok') : r.reason || r.error);
+  draw(); table();
+}
+
+function poly(ctx, pts, f) {  // draw polyline, break at nulls
+  ctx.beginPath(); let pen = false;
+  for (const p of pts) {
+    if (!p || Math.abs(p[0]) > 1e5 || Math.abs(p[1]) > 1e5) {pen = false; continue;}
+    const [a, b] = f(p); pen ? ctx.lineTo(a, b) : ctx.moveTo(a, b); pen = true;
+  }
+  ctx.stroke();
+}
+function marker(ctx, x, y, i, on) {
+  ctx.fillStyle = color(i); ctx.strokeStyle = on ? '#fff' : '#000'; ctx.lineWidth = on ? 3 : 1.5;
+  ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#000'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(i + 1, x, y + 3.5);
+}
+function draw() {
+  if (!calib) return;
+  cx.clearRect(0, 0, CW, 576); cx.drawImage(frameImg, 0, 0, CW, 576);
+  if (fit && $('showGrid').checked) {cx.strokeStyle = 'rgba(255,255,255,.3)'; cx.lineWidth = 1; for (const g of fit.grid_px) poly(cx, g, p => [p[0] * SX, p[1] * SY]);}
+  if ($('showHeat').checked) cx.drawImage(heatImg, 0, 0, CW, 576);
+  if (fit && $('showLanes').checked) {cx.strokeStyle = 'cyan'; cx.lineWidth = 1; for (const k in fit.lanes_px) poly(cx, fit.lanes_px[k], p => [p[0] * SX, p[1] * SY]);}
+  if (fit && $('showNames').checked) names(cx, lanes.map(l => [l.name, (fit.lanes_px[l.id] || []).map(p => p && p[0] >= 0 && p[0] <= FW && p[1] >= 0 && p[1] <= FH ? [p[0] * SX, p[1] * SY] : null)]));
+  if (fit && $('showPois').checked) for (const q of pois) {  // only near ones: far ones pile up at the horizon
+    const [cx0, cy0] = llToM(...camPos()), [qx, qy] = llToM(...q.latlon);
+    if (Math.hypot(qx - cx0, qy - cy0) > 80) continue;
+    const p = llToImg(...q.latlon);
+    if (p && p[0] >= 0 && p[0] <= FW && p[1] >= 0 && p[1] <= FH) label(cx, p[0] * SX, p[1] * SY, q.name, '#fd8', true);
+  }
+  sx.fillStyle = '#000'; sx.fillRect(0, 0, 704, 576);
+  sx.drawImage(satImg, ...toCanvas(0, 0), satImg.width * view.s, satImg.height * view.s);
+  if ($('showLanes').checked) {
+    sx.strokeStyle = 'cyan'; sx.lineWidth = 1;
+    for (const l of lanes) poly(sx, l.latlon, p => toCanvas(...llToSat(p[0], p[1])));
+  }
+  if ($('showNames').checked) names(sx, lanes.map(l => [l.name, l.latlon.map(p => toCanvas(...llToSat(p[0], p[1])))]));
+  if ($('showPois').checked) for (const q of pois) label(sx, ...toCanvas(...llToSat(...q.latlon)), q.name, '#fd8', true);
+  if ($('showView').checked) viewOnSat();
+  drawLines();
+  calib.points.forEach((p, i) => {
+    marker(cx, p.px[0] * SX, p.px[1] * SY, i, i == sel);
+    marker(sx, ...toCanvas(...llToSat(...p.latlon)), i, i == sel);
+  });
+  if (hover && fit) {  // the same ground spot in both views
+    const ll = hover.ll || imgToLl(...hover.px), px = hover.px || llToImg(...hover.ll);
+    if (ll) cross(sx, ...toCanvas(...llToSat(...ll)));
+    if (px) cross(cx, px[0] * SX, px[1] * SY);
+  }
+  drawPending();
+  if (pend) {cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.strokeRect(pend[0] * SX - 6, pend[1] * SY - 6, 12, 12);}
+}
+function drawLines() {
+  calib.lines.forEach((l, i) => {
+    const on = i == lsel, c = lcolor(i), pc = l.px.map(p => [p[0] * SX, p[1] * SY]), ps = l.latlon.map(p => toCanvas(...llToSat(p[0], p[1])));
+    for (const [ctx, pts] of [[cx, pc], [sx, ps]]) {
+      ctx.strokeStyle = c; ctx.lineWidth = on ? 4 : 2; ctx.setLineDash([]); poly(ctx, pts, p => p);
+      label(ctx, pts[0][0], pts[0][1], 'L' + (i + 1), c, true);
+    }
+    if (fit) {  // the satellite trace as the fit sees it in the image: the closer to the camera trace, the better
+      cx.strokeStyle = c; cx.lineWidth = on ? 3 : 1.5; cx.setLineDash([6, 4]);
+      poly(cx, l.latlon.map(p => llToImg(p[0], p[1])), p => [p[0] * SX, p[1] * SY]); cx.setLineDash([]);
+    }
+  });
+}
+function drawPending() {  // the line being traced: white, vertices as dots, a rubber band to the mouse
+  if (!ln) return;
+  for (const [ctx, pts, active] of [[cx, ln.px.map(p => [p[0] * SX, p[1] * SY]), mode == 'lcam'],
+                                    [sx, ln.ll.map(p => toCanvas(...llToSat(p[0], p[1]))), mode == 'lsat']]) {
+    if (!pts.length) continue;
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.setLineDash([]); poly(ctx, pts, p => p);
+    ctx.fillStyle = '#fff'; for (const [a, b] of pts) {ctx.beginPath(); ctx.arc(a, b, 3.5, 0, 7); ctx.fill();}
+    if (active && rub) {
+      const [a, b] = pts[pts.length - 1]; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(rub[0], rub[1]); ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+}
+function cross(ctx, x, y) {
+  ctx.strokeStyle = '#0f0'; ctx.lineWidth = 1.5; ctx.beginPath();
+  ctx.moveTo(x - 12, y); ctx.lineTo(x + 12, y); ctx.moveTo(x, y - 12); ctx.lineTo(x, y + 12); ctx.stroke();
+}
+function label(ctx, x, y, t, col, dot) {
+  ctx.font = '11px sans-serif'; ctx.textAlign = 'left'; ctx.lineWidth = 3; ctx.strokeStyle = '#000';
+  if (dot) {ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 7); ctx.fill();}
+  ctx.strokeText(t, x + 4, y - 3); ctx.fillStyle = col; ctx.fillText(t, x + 4, y - 3);
+}
+function names(ctx, items) {  // one label per road name per ~150 canvas px, at a visible vertex in the middle of a lane
+  const done = [];
+  for (const [name, pts] of items) {
+    if (!name) continue;
+    const vis = pts.filter(p => p && p[0] >= 0 && p[0] <= ctx.canvas.width && p[1] >= 0 && p[1] <= 576);
+    if (!vis.length) continue;
+    const [x, y] = vis[Math.floor(vis.length / 2)];
+    if (done.some(d => d[0] == name && Math.hypot(d[1] - x, d[2] - y) < 150)) continue;
+    done.push([name, x, y]); label(ctx, x, y, name, '#7ff', false);
+  }
+}
+function viewOnSat() {  // camera pin (BMA's GPS), the frame's ground footprint, N arrow
+  const [px, py] = toCanvas(...llToSat(...camPos()));
+  if (fit && fit.footprint.length > 2) {
+    const ring = fit.footprint.map(p => toCanvas(...llToSat(p[0], p[1])));
+    sx.beginPath(); ring.forEach(([a, b], k) => k ? sx.lineTo(a, b) : sx.moveTo(a, b)); sx.closePath();
+    sx.fillStyle = 'rgba(255,220,0,.15)'; sx.fill(); sx.strokeStyle = '#fd0'; sx.lineWidth = 1.5; sx.stroke();
+    const n = ring.length / 2, [ax, ay] = ring[Math.floor(n / 2)], [bx, by] = ring[ring.length - 1 - Math.floor(n / 2)];
+    sx.setLineDash([6, 4]); sx.beginPath(); sx.moveTo(px, py); sx.lineTo((ax + bx) / 2, (ay + by) / 2); sx.stroke(); sx.setLineDash([]);
+  }
+  sx.fillStyle = '#f33'; sx.strokeStyle = '#fff'; sx.lineWidth = 2;
+  sx.beginPath(); sx.arc(px, py, 8, 0, 7); sx.fill(); sx.stroke();
+  sx.font = 'bold 12px sans-serif'; sx.textAlign = 'left'; sx.lineWidth = 3; sx.strokeStyle = '#000';
+  const tag = 'camera (BMA GPS)';
+  sx.strokeText(tag, px + 11, py + 4); sx.fillStyle = '#fff'; sx.fillText(tag, px + 11, py + 4);
+  sx.fillStyle = '#fff'; sx.textAlign = 'center'; sx.font = 'bold 14px sans-serif';
+  sx.strokeText('N', 684, 24); sx.fillText('N', 684, 24);
+  sx.beginPath(); sx.moveTo(684, 30); sx.lineTo(678, 46); sx.lineTo(690, 46); sx.closePath(); sx.fill();
+}
+function table() {
+  const t = $('tbl'); t.innerHTML = '<tr><th>#<th>px (u, v)<th>lat, lon<th>error (m)<th>note</tr>';
+  calib.points.forEach((p, i) => {
+    const e = fit ? (fit.loo_m[i] != null ? fit.loo_m[i] : fit.err_m[i]) : null, tr = t.insertRow();
+    tr.className = i == sel ? 'sel' : '';
+    tr.innerHTML = `<td><span class="sw" style="background:${color(i)}"></span>${i + 1}<td>${p.px.map(v => v.toFixed(1))}<td>${p.latlon.map(v => v.toFixed(6))}` +
+      `<td class="${e > BAD_M ? 'bad' : ''}">${e == null ? '-' : e.toFixed(2)}<td><input class="note">`;
+    const inp = tr.querySelector('input'); inp.value = p.note || '';
+    inp.oninput = () => {p.note = inp.value; setDirty(true);};
+    tr.onclick = ev => {if (ev.target != inp) {sel = i; lsel = -1; draw(); table();}};
+  });
+  const lt = $('ltbl'); lt.innerHTML = calib.lines.length ? '<tr><th>line<th>vertices<th>error (m)<th>LOO (m)<th>note</tr>' : '';
+  calib.lines.forEach((l, i) => {
+    const e = fit && fit.line_err_m ? fit.line_err_m[i] : null, o = fit && fit.line_loo_m ? fit.line_loo_m[i] : null, tr = lt.insertRow();
+    const f = v => v == null ? '-' : v.toFixed(2);
+    tr.className = i == lsel ? 'sel' : '';
+    tr.innerHTML = `<td><span class="sw l" style="background:${lcolor(i)}"></span>L${i + 1}<td>cam ${l.px.length} / sat ${l.latlon.length}` +
+      `<td class="${e > BAD_M ? 'bad' : ''}">${f(e)}<td>${f(o)}<td><input class="note">`;
+    const inp = tr.querySelector('input'); inp.value = l.note || '';
+    inp.oninput = () => {l.note = inp.value; setDirty(true);};
+    tr.onclick = ev => {if (ev.target != inp) {lsel = i; sel = -1; draw(); table();}};
+  });
+}
+function hit(pts, u, v) {  // nearest marker within 10 px
+  let best = -1, bd = 100;
+  pts.forEach((p, i) => {const d = (p[0] - u) ** 2 + (p[1] - v) ** 2; if (d < bd) {bd = d; best = i;}});
+  return best;
+}
+function setMode(m) {mode = m; ln = m == 'lcam' ? {px: [], ll: []} : m == 'lsat' ? ln : null; rub = null;
+  $('add').classList.toggle('on', m == 'cam' || m == 'sat'); $('addl').classList.toggle('on', m == 'lcam' || m == 'lsat');
+  if (!m) pend = null;
+  status(m == 'cam' ? 'click the camera image' : m == 'sat' ? 'now click the same ground spot on the satellite' :
+    m == 'lcam' ? 'trace the line on the camera: click along it, double-click (or Enter) to finish' :
+    m == 'lsat' ? 'now trace the same line on the satellite, double-click (or Enter) to finish' : '');
+  draw();}
+const NEAR = 4;  // canvas px: a click this close to the last vertex is the second click of a double-click
+function addCam(u, v) {
+  const l = ln.px[ln.px.length - 1];
+  if (l && Math.hypot(l[0] * SX - u, l[1] * SY - v) < NEAR) return;
+  ln.px.push([u / SX, v / SY]); draw();
+}
+function addSat(u, v) {
+  const l = ln.ll[ln.ll.length - 1];
+  if (l) {const [a, b] = toCanvas(...llToSat(...l)); if (Math.hypot(a - u, b - v) < NEAR) return;}
+  ln.ll.push(satToLl(...fromCanvas(u, v))); draw();
+}
+function finishLine() {
+  const v = mode == 'lcam' ? ln.px : ln.ll;
+  if (v.length < 2) {status('a line needs at least 2 vertices: keep tracing, double-click (or Enter) to finish'); return;}
+  if (mode == 'lcam') {setMode('lsat'); return;}
+  calib.lines.push({px: ln.px, latlon: ln.ll, note: ''}); lsel = calib.lines.length - 1; sel = -1;
+  setMode(null); changed();
+}
+
+cc.onmousedown = e => {
+  const [u, v] = mouse(e, cc);
+  if (mode == 'lcam') {addCam(u, v); return;}
+  if (mode == 'lsat') return;
+  if (mode == 'cam') {pend = [u / SX, v / SY]; setMode('sat'); pend = [u / SX, v / SY]; draw(); return;}
+  const i = hit(calib.points.map(p => [p.px[0] * SX, p.px[1] * SY]), u, v);
+  if (i >= 0) {sel = i; lsel = -1; drag = {c: 'cam', i}; draw(); table();}
+};
+sc.onmousedown = e => {
+  const [u, v] = mouse(e, sc);
+  if (mode == 'lcam' || mode == 'lsat') {drag = {c: 'pan', u, v, x: view.x, y: view.y, add: mode == 'lsat'}; return;}  // a plain click traces, a drag pans
+  if (mode == 'sat') {
+    const [x, y] = fromCanvas(u, v), ll = satToLl(x, y);
+    calib.points.push({px: pend, latlon: ll, note: ''}); sel = calib.points.length - 1; lsel = -1; setMode(null); changed(); return;
+  }
+  const i = hit(calib.points.map(p => toCanvas(...llToSat(...p.latlon))), u, v);
+  if (i >= 0) {sel = i; lsel = -1; drag = {c: 'sat', i}; draw(); table();}
+  else drag = {c: 'pan', u, v, x: view.x, y: view.y};
+};
+window.onmousemove = e => {
+  if (!drag) {
+    const old = hover, oldRub = rub;
+    if (e.target == cc) {const [u, v] = mouse(e, cc); hover = {px: [u / SX, v / SY]};}
+    else if (e.target == sc) {const [u, v] = mouse(e, sc); hover = {ll: satToLl(...fromCanvas(u, v))};}
+    else hover = null;
+    rub = (mode == 'lcam' && e.target == cc) ? mouse(e, cc) : (mode == 'lsat' && e.target == sc) ? mouse(e, sc) : null;
+    if (hover || old || rub || oldRub) draw();
+    return;
+  }
+  if (drag.c == 'cam') {
+    const [u, v] = mouse(e, cc); calib.points[drag.i].px = [Math.min(FW, Math.max(0, u / SX)), Math.min(FH, Math.max(0, v / SY))];
+  } else if (drag.c == 'sat') {
+    const [u, v] = mouse(e, sc); calib.points[drag.i].latlon = satToLl(...fromCanvas(u, v));
+  } else {
+    const [u, v] = mouse(e, sc);
+    if (drag.add && !drag.panned && Math.hypot(u - drag.u, v - drag.v) < NEAR) return;  // still a click
+    drag.panned = true; view.x = drag.x - (u - drag.u) / view.s; view.y = drag.y - (v - drag.v) / view.s;
+    draw(); return;
+  }
+  drag.moved = true; draw();
+};
+window.onmouseup = () => {
+  if (drag && drag.moved) changed();
+  if (drag && drag.add && !drag.panned && mode == 'lsat') addSat(drag.u, drag.v);
+  drag = null;
+};
+cc.ondblclick = () => {if (mode == 'lcam') finishLine();};
+sc.ondblclick = () => {if (mode == 'lsat') finishLine();};
+sc.onwheel = e => {
+  e.preventDefault();
+  const [u, v] = mouse(e, sc), [x, y] = fromCanvas(u, v), f = e.deltaY < 0 ? 1.2 : 1 / 1.2;
+  view.s = Math.min(8, Math.max(0.1, view.s * f));
+  view.x = x - (u - 352) / view.s; view.y = y - (v - 288) / view.s; draw();
+};
+function del() {
+  if (lsel >= 0) {calib.lines.splice(lsel, 1); lsel = -1; changed();}
+  else if (sel >= 0) {calib.points.splice(sel, 1); sel = -1; changed();}
+}
+$('del').onclick = del;
+window.onkeydown = e => {if (e.key == 'Delete' && !/INPUT|SELECT/.test(document.activeElement.tagName)) del(); if (e.key == 'Escape') setMode(null);
+  if (e.key == 'Enter' && (mode == 'lcam' || mode == 'lsat') && !/INPUT|SELECT/.test(document.activeElement.tagName)) finishLine();};
+$('add').onclick = () => setMode(mode ? null : 'cam');
+$('addl').onclick = () => setMode(mode ? null : 'lcam');
+$('showLanes').onchange = $('showGrid').onchange = $('showView').onchange = $('showHeat').onchange = $('showNames').onchange = $('showPois').onchange = draw;
+$('rev').onchange = () => {calib.reviewed = $('rev').checked; setDirty(true);};
+$('save').onclick = async () => {
+  const r = await fetch('/api/save/' + cam, {method: 'POST', body: JSON.stringify(calib)}), j = await r.json();
+  if (r.ok) {setDirty(false); status('saved'); cams();} else status('save failed: ' + j.error);
+};
+window.onbeforeunload = e => {if (dirty) {e.preventDefault(); e.returnValue = '';}};
+
+const loadImg = (img, src) => new Promise(res => {img.onload = res; img.onerror = res; img.src = src;});
+async function open(id) {
+  cam = id; sel = -1; lsel = -1; fit = null; pend = null; setMode(null); status('loading...');
+  const [c, l, q] = await Promise.all([fetch('/api/calib/' + id).then(r => r.json()), fetch('/api/lanes/' + id).then(r => r.json()),
+    fetch('/api/pois/' + id).then(r => r.json()), loadImg(frameImg, '/frame/' + id), loadImg(heatImg, '/heat/' + id)]);
+  const dates = await (await fetch('/api/sats/' + id)).json(), date = (/_(\d{4}-\d\d-\d\d)\.json$/.exec(c.satellite || '') || [])[1] || '';
+  $('sat').innerHTML = '<option value="">default</option>' + dates.map(d => `<option>${d}</option>`).join('');
+  $('sat').value = dates.includes(date) ? date : ''; await loadImg(satImg, '/sat/' + id + '?date=' + $('sat').value);
+  meta = c.sat_meta; delete c.sat_meta; delete c.pose; c.lines = c.lines || []; calib = c; lanes = l; pois = q; [FW, FH] = c.frame || [352, 288]; SX = CW / FW; SY = 576 / FH;  // an old pose is dropped on save
+  const [ox, oy] = llToSat(...c.origin); view = {x: ox, y: oy, s: 576 / (120 / meta.m_per_px)};
+  $('rev').checked = !!c.reviewed; setDirty(false); $('loo').textContent = '-';
+  draw(); table(); status(''); if (c.points.length >= 4 || c.lines.length) doFit();
+}
+async function cams() {
+  const list = await (await fetch('/api/cams')).json(), s = $('cam');
+  s.innerHTML = list.map(c => `<option value="${c.id}">${c.id}${c.label ? ' ' + c.label : ''} (${c.n_points} pts)${c.reviewed ? ' ✓' : ''}</option>`).join('');
+  if (cam) s.value = cam;
+}
+// Dated copies of the same crop. Each date is registered a little differently (a few metres), so the points' lat/lon
+// belong to the date they were clicked on: switching asks first, and the date is saved with the calibration.
+$('sat').onchange = async () => {
+  const d = $('sat').value;
+  if ((calib.points.length || calib.lines.length) && !confirm('Points and lines were clicked on another satellite date; dates can be offset by a few metres, ' +
+      'so re-check the satellite side of each point and line. Switch?')) {$('sat').value = (/_(\d{4}-\d\d-\d\d)\.json$/.exec(calib.satellite || '') || [])[1] || ''; return;}
+  calib.satellite = `data/sat/${cam}${d ? '_' + d : ''}.json`; setDirty(true);
+  await loadImg(satImg, '/sat/' + cam + '?date=' + d); draw();
+};
+$('cam').onchange = () => {
+  if (dirty && !confirm('Unsaved changes will be lost. Switch camera?')) {$('cam').value = cam; return;}
+  open(+$('cam').value);
+};
+cams().then(() => open(+$('cam').value));
+</script></body></html>

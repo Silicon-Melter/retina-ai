@@ -1,0 +1,328 @@
+# Ambulance-demo camera groups. huachiew and chulalongkorn were recorded from 2026-10-18 21:35 to 2026-10-19 18:41 (+07).
+# Each group: one camera per junction along a driving route that ends at a hospital.
+# m_along = metres from the route start; off_m = distance from the route line.
+# Route lines: OSM roads (ODbL, (c) OpenStreetMap contributors) from a 2-4 km route search, then fixed by review.
+# status: recording = recorded (dates above); ready = reviewed, not recorded.
+# Camera 1794 uses 1710's position (same pole; BMA lists it 160 m off).
+- group: rajavithi
+  hospital: Rajavithi Hospital
+  hospital_th: โรงพยาบาลราชวิถี
+  hospital_latlon:
+  - 13.76407
+  - 100.53596
+  start: Nakhon Sawan Rd footbridge west of Nang Loeng
+  via: Phitsanulok, Yommarat, Phetchaburi (Urupong), Phaya Thai
+  length_m: 3511
+  max_gap_m: 591
+  cameras:
+  - id: 248
+    name_th: TF2-DS-V44 สะพานลอยหน้า มหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร ปากซอยนครสวรรค์
+      12 ถนนนครสวรรค์
+    lat: 13.76099
+    lon: 100.51437
+    m_along: 16
+    off_m: 4
+  - id: 1530
+    name_th: แยกนางเลิ้ง
+    lat: 13.76175
+    lon: 100.5155
+    m_along: 165
+    off_m: 6
+  - id: 997
+    name_th: สะพานลอยใกล้ห้องอาหารราชตฤณมัยสมาคม ปากซอยพิษณุโลก 1 ถนนพิษณุโลก
+    lat: 13.7606
+    lon: 100.51682
+    m_along: 352
+    off_m: 2
+  - id: 1369
+    name_th: แยกยมราช
+    lat: 13.75709
+    lon: 100.52063
+    m_along: 913
+    off_m: 29
+  - id: 1194
+    name_th: แยกอุรุพงษ์ ถนนเพชรบุรี ขาเข้า
+    lat: 13.75631
+    lon: 100.52311
+    m_along: 1190
+    off_m: 3
+  - id: 1446
+    name_th: สะพานลอยหน้า ม.ราชภัฏวไลยอลงกรณ์ ใกล้ซอยเพชรบุรี 5 ถนนเพชรบุรี
+    lat: 13.75459
+    lon: 100.52806
+    m_along: 1760
+    off_m: 3
+  - id: 1602
+    name_th: ทางแยกราชเทวี
+    lat: 13.75334
+    lon: 100.53177
+    m_along: 2179
+    off_m: 16
+  - id: 1598
+    name_th: ทางแยกพญาไท
+    lat: 13.75799
+    lon: 100.53459
+    m_along: 2770
+    off_m: 26
+  - id: 1434
+    name_th: สะพานลอยใกล้ซอยรางน้ำ ถนนพญาไท
+    lat: 13.76172
+    lon: 100.53642
+    m_along: 3226
+    off_m: 0
+  status: ready
+- group: huachiew
+  hospital: Hua Chiew Hospital
+  hospital_th: โรงพยาบาลหัวเฉียว
+  hospital_latlon:
+  - 13.75001
+  - 100.51551
+  start: Phan Phiphop Lila bridge junction (Sanam Luang NE corner)
+  via: Ratchadamnoen Klang, Phan Fa, Nakhon Sawan, Chakkraphatdi Phong (Lan Luang,
+    Narit Damrat bridge), Maen Si, Bamrung Mueang
+  length_m: 3220
+  max_gap_m: 708
+  cameras:
+  - id: 1768
+    name_th: แยกผ่านพิภพ
+    lat: 13.75739
+    lon: 100.49493
+    m_along: 38
+    off_m: 3
+  - id: 1506
+    name_th: แยกคอกวัว
+    lat: 13.75736
+    lon: 100.49906
+    m_along: 505
+    off_m: 2
+  - id: 1650
+    name_th: TF-PN-03 ป้อมมหากาฬ
+    lat: 13.75604
+    lon: 100.50526
+    m_along: 1213
+    off_m: 10
+  - id: 1159
+    name_th: ทางแยกผ่านฟ้า
+    lat: 13.75676
+    lon: 100.50648
+    m_along: 1363
+    off_m: 8
+  - id: 1782
+    name_th: ทางแยกหลานหลวง
+    lat: 13.75642
+    lon: 100.50965
+    m_along: 1941
+    off_m: 2
+  - id: 1039
+    name_th: ใกล้สะพานนริศดำรัส คลองมหานาค ถนนจักรพรรดิพงษ์
+    lat: 13.75485
+    lon: 100.50949
+    m_along: 2115
+    off_m: 5
+  - id: 1589
+    name_th: แยกแม้นศรี
+    lat: 13.75196
+    lon: 100.50886
+    m_along: 2442
+    off_m: 9
+  - id: 1439
+    name_th: หน้าปากซอยแม้นศรี 2
+    lat: 13.75118
+    lon: 100.51078
+    m_along: 2688
+    off_m: 1
+  status: recording
+- group: chulalongkorn
+  hospital: King Chulalongkorn Memorial Hospital
+  hospital_th: โรงพยาบาลจุฬาลงกรณ์
+  hospital_latlon:
+  - 13.73275
+  - 100.53608
+  start: Hua Lamphong junction
+  via: at-grade Rama IV (Mahanakhon, Saphan Lueang, Sam Yan), Henri Dunant
+  length_m: 2508
+  max_gap_m: 548
+  cameras:
+  - id: 1658
+    name_th: TF-PT-04 แยกหัวลำโพง
+    lat: 13.73788
+    lon: 100.51629
+    m_along: 0
+    off_m: 11
+  - id: 1436
+    name_th: ใกล้ ธ.ทหารไทย สาขาสะพานเหลือง
+    lat: 13.73679
+    lon: 100.51926
+    m_along: 343
+    off_m: 6
+  - id: 1131
+    name_th: แยกสะพานเหลือง ด้านถนนพระรามที่ 4
+    lat: 13.73572
+    lon: 100.52136
+    m_along: 598
+    off_m: 16
+  - id: 1794
+    name_th: แถวถนนพระรามที่ 4/5
+    lat: 13.73447
+    lon: 100.52494
+    m_along: 1009
+    off_m: 2
+  - id: 432
+    name_th: ทางแยกสามย่าน
+    lat: 13.73258
+    lon: 100.52896
+    m_along: 1490
+    off_m: 30
+  - id: 1582
+    name_th: ทางแยกอังรีดูนังค์
+    lat: 13.73109
+    lon: 100.53361
+    m_along: 2038
+    off_m: 1
+  status: recording
+- group: charoenkrung
+  hospital: Charoenkrung Pracharak Hospital
+  hospital_th: โรงพยาบาลเจริญกรุงประชารักษ์
+  hospital_latlon:
+  - 13.69356
+  - 100.49472
+  start: Chan Rd under the Chan Expressway (Chan x Charoen Rat)
+  via: 'Chan Rd, Trok Chan (use the slip lane: the drawn left turn is banned in OSM),
+    Charoen Krung, Thanon Tok, Soi Charoen Krung 109'
+  length_m: 3569
+  max_gap_m: 677
+  cameras:
+  - id: 94
+    name_th: แยกใต้ทางด่วนจันทน์ ด้านถนนจันทน์
+    lat: 13.70779
+    lon: 100.51856
+    m_along: 51
+    off_m: 9
+  - id: 208
+    name_th: ใกล้ซอยจันทน์ 55 ถนนจันทน์
+    lat: 13.70884
+    lon: 100.51455
+    m_along: 499
+    off_m: 10
+  - id: 99
+    name_th: แยกตรอกจันทน์ ด้านถนนจันทน์
+    lat: 13.70997
+    lon: 100.51147
+    m_along: 855
+    off_m: 2
+  - id: 108
+    name_th: ปากซอยเจริญกรุง 72/1 ถนนเจริญกรุง
+    lat: 13.70704
+    lon: 100.50791
+    m_along: 1372
+    off_m: 2
+  - id: 109
+    name_th: ปากซอยเจริญกรุง 85 ถนนเจริญกรุง
+    lat: 13.7049
+    lon: 100.50568
+    m_along: 1709
+    off_m: 7
+  - id: 1635
+    name_th: ปากซอยเจริญกรุง 76 ถนนเจริญกรุง
+    lat: 13.70147
+    lon: 100.5018
+    m_along: 2275
+    off_m: 1
+  - id: 1088
+    name_th: ปากซอยเจริญกรุง 76 ถนนเจริญกรุง
+    lat: 13.70142
+    lon: 100.5018
+    m_along: 2279
+    off_m: 5
+  - id: 100
+    name_th: แยกถนนตก ด้านถนนเจริญกรุง
+    lat: 13.69726
+    lon: 100.4972
+    m_along: 2956
+    off_m: 4
+  status: ready
+- group: ramathibodi
+  hospital: Ramathibodi Hospital
+  hospital_th: โรงพยาบาลรามาธิบดี
+  hospital_latlon:
+  - 13.76744
+  - 100.52665
+  start: Bang Krabue junction (Samsen x Amnuai Songkhram)
+  via: Samsen, Nakhon Chai Si (Si Yan, Phichai, Ratchawat, Samsen-station level crossing),
+    Kamphaeng Phet 5, Ratchawithi, Rama 6, U-turn, ER loop
+  length_m: 4445
+  max_gap_m: 734
+  cameras:
+  - id: 1531
+    name_th: แยกบางกระบือ
+    lat: 13.78946
+    lon: 100.51473
+    m_along: 0
+    off_m: 16
+  - id: 1426
+    name_th: หน้ากรมชลประทาน ถนนสามเสน
+    lat: 13.7867
+    lon: 100.51268
+    m_along: 361
+    off_m: 6
+  - id: 1081
+    name_th: แยกศรีย่าน
+    lat: 13.78538
+    lon: 100.51188
+    m_along: 530
+    off_m: 6
+  - id: 1429
+    name_th: เสาป้ายหน้าศรีย่านทันตแพทย์ เยื้องซอยศรีย่าน
+    lat: 13.78413
+    lon: 100.51402
+    m_along: 815
+    off_m: 1
+  - id: 1358
+    name_th: ตรงข้ามบริษัท กันกุล เอ็นจิเนียริ่ง จำกัด
+    lat: 13.78293
+    lon: 100.5161
+    m_along: 1076
+    off_m: 4
+  - id: 1460
+    name_th: แยกพิชัย
+    lat: 13.78189
+    lon: 100.51803
+    m_along: 1314
+    off_m: 1
+  - id: 1534
+    name_th: แยกราชวัตร
+    lat: 13.77947
+    lon: 100.52232
+    m_along: 1850
+    off_m: 4
+  - id: 354
+    name_th: แยกนครไชยศรี
+    lat: 13.77627
+    lon: 100.52818
+    m_along: 2576
+    off_m: 1
+  - id: 1228
+    name_th: แยกอุภัย
+    lat: 13.77025
+    lon: 100.52632
+    m_along: 3310
+    off_m: 11
+  - id: 947
+    name_th: แยกตึกชัย
+    lat: 13.76945
+    lon: 100.52864
+    m_along: 3575
+    off_m: 11
+  - id: 1437
+    name_th: สะพานลอยหน้าโรงพยาบาลรามาธิบดี
+    lat: 13.76675
+    lon: 100.52786
+    m_along: 3903
+    off_m: 1
+  - id: 1438
+    name_th: สะพานลอยหน้าโรงพยาบาลรามาธิบดี
+    lat: 13.7664
+    lon: 100.5275
+    m_along: 3953
+    off_m: 23
+  status: ready

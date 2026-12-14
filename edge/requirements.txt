@@ -1,0 +1,6 @@
+# torch and torchvision come from the base image (x86 CUDA or Jetson L4T); never install them here.
+ultralytics>=8.3,<9
+lap>=0.5.12
+transformers>=4.45,<5
+requests>=2.31
+tzdata

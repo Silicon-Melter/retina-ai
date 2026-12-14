@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E4 counts</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --ink:#1d2230; --mute:#69708a; --line:#d7dbe4; --acc:#2563eb; --warn:#b42318; --ok:#157347; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:8px 16px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 8px 0 0; }
+  nav button { border:1px solid var(--line); background:var(--bg); padding:6px 14px; border-radius:6px; cursor:pointer; font:inherit; }
+  nav button.on { background:var(--acc); border-color:var(--acc); color:#fff; }
+  #err { display:none; background:#fdecea; color:var(--warn); border:1px solid #f4b4ae; padding:8px 16px; white-space:pre-wrap; }
+  main { padding:12px 16px; }
+  .tab { display:none; } .tab.on { display:block; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+  label { color:var(--mute); }
+  select, input[type=text] { font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  button.btn { font:inherit; padding:6px 14px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  button.btn.primary { background:var(--acc); border-color:var(--acc); color:#fff; }
+  button.btn.danger { color:var(--warn); }
+  .help { color:var(--mute); font-size:13px; margin:6px 0 10px; max-width:900px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .split { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:12px; }
+  @media (max-width: 1000px) { .split { grid-template-columns: 1fr; } }
+  #vwrap, #fwrap { position:relative; width:100%; max-width:1280px; background:#000; line-height:0; }
+  #vid { width:100%; display:block; }
+  #ovl { position:absolute; left:0; top:0; pointer-events:none; }
+  #fimg { width:100%; display:block; user-select:none; -webkit-user-drag:none; }
+  #fsvg { position:absolute; left:0; top:0; width:100%; height:100%; touch-action:none; cursor:crosshair; }
+  .big { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0; }
+  .big button { font:inherit; font-size:18px; padding:14px 22px; border-radius:10px; border:2px solid var(--line); background:#fff; cursor:pointer; min-width:210px; }
+  .big button b { font-size:26px; display:block; }
+  .big button small { color:var(--mute); }
+  .big button:active { background:#e8efff; }
+  #events { font-family:ui-monospace, Menlo, monospace; font-size:13px; margin:0; padding-left:18px; }
+  .status { color:var(--mute); }
+  .lineitem { border:1px solid var(--line); border-radius:6px; padding:8px; margin:6px 0; }
+  .lineitem.sel { border-color:var(--acc); background:#eef3ff; }
+  .dirrow { display:flex; gap:8px; align-items:center; margin-top:4px; flex-wrap:wrap; }
+  .dirrow code { background:#eef0f4; padding:1px 6px; border-radius:4px; }
+  .dirrow.sel { outline:2px solid #f59e0b; border-radius:4px; }
+  #map, #map3 { height:560px; border-radius:8px; border:1px solid var(--line); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:8px; max-height:360px; overflow:auto; }
+  .grid .th { border:2px solid transparent; border-radius:6px; background:#fff; cursor:pointer; padding:3px; font-size:12px; word-break:break-all; position:relative; }
+  .grid .th.sel { border-color:var(--acc); }
+  .grid .th.done::after { content:"placed"; position:absolute; right:4px; top:4px; background:var(--ok); color:#fff; border-radius:4px; padding:0 5px; font-size:11px; }
+  .grid img { width:100%; display:block; border-radius:4px; }
+  .arrow { color:#111; font-size:14px; line-height:14px; text-align:center; text-shadow:0 0 3px #fff, 0 0 3px #fff; }
+  .arrow.asg { color:#b45309; }
+  kbd { background:#eef0f4; border:1px solid var(--line); border-radius:4px; padding:0 5px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>E4 counts</h1>
+  <nav>
+    <button data-tab="hand" class="on">Hand count</button>
+    <button data-tab="lines">Lines &amp; SUMO roads</button>
+    <button data-tab="locate">Locate cameras</button>
+  </nav>
+</header>
+<div id="err"></div>
+<main>
+
+<!-- Tab 1 -->
+<section id="tab-hand" class="tab on">
+  <div class="row">
+    <label>Camera <select id="h-cam"></select></label>
+    <label>Window <select id="h-win"></select></label>
+    <label>Line <select id="h-line"></select></label>
+    <label>Your name <input type="text" id="h-person" size="14"></label>
+    <button class="btn primary" id="h-save">Save</button>
+    <span class="status" id="h-status">not saved</span>
+  </div>
+  <div class="help">Count a vehicle when the bottom centre of its wheels crosses the yellow line. Motorcycles are counted separately from everything else (cars, trucks, buses, tuk-tuks, bicycles).
+    The +1 / -1 labels show which side of the line the vehicle ends up on. Keys: <kbd>A</kbd>/<kbd>S</kbd> = motorcycle/other at -1, <kbd>K</kbd>/<kbd>L</kbd> = motorcycle/other at +1,
+    <kbd>Backspace</kbd> undo, <kbd>Space</kbd> play/pause, <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> seek 2 s, <kbd>[</kbd> <kbd>]</kbd> speed.</div>
+  <div class="split" style="grid-template-columns: minmax(0,1.6fr) minmax(0,1fr)">
+    <div>
+      <div id="vwrap"><video id="vid" controls muted preload="auto"></video><canvas id="ovl"></canvas></div>
+      <div class="status" id="h-vinfo"></div>
+    </div>
+    <div>
+      <div class="card">
+        <div id="h-notes-line" class="status"></div>
+        <div class="big" id="h-btns"></div>
+        <label>Notes <input type="text" id="h-notes" size="40"></label>
+        <h4 style="margin:12px 0 4px">Last 10 events</h4>
+        <ol id="events" reversed></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tab 2 -->
+<section id="tab-lines" class="tab">
+  <div class="row">
+    <label>Camera <select id="l-cam"></select></label>
+    <button class="btn primary" id="l-save">Save lines</button>
+    <span class="status" id="l-status"></span>
+  </div>
+  <div class="help">Drag on empty space in the frame to draw a line; drag an endpoint to move it; click a line to select it. Pick one of its directions, then click a road on the map to assign that direction's SUMO edge (click the assigned edge again to clear). Arrows show each edge's direction of travel; two-way roads are drawn as two offset lines.</div>
+  <div class="split">
+    <div>
+      <div id="fwrap"><img id="fimg" alt="reference frame"><svg id="fsvg" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg></div>
+      <div id="l-list"></div>
+    </div>
+    <div><div id="map"></div><div class="status" id="l-mapinfo"></div></div>
+  </div>
+</section>
+
+<!-- Tab 3 -->
+<section id="tab-locate" class="tab">
+  <div class="help">Select a camera frame, then click the map where that camera is. The rectangle is the extent of the SUMO net. Save writes coordinates only (no footage) to docs/e4/archive_cameras.yaml.</div>
+  <div class="split">
+    <div>
+      <div class="grid" id="p-grid"></div>
+      <div class="card" style="margin-top:10px">
+        <div><b id="p-name">no camera selected</b> <span class="status" id="p-pos"></span></div>
+        <img id="p-big" alt="" style="width:100%;max-width:560px;display:none;margin:6px 0;border-radius:6px">
+        <div class="row" style="margin:6px 0">
+          <label>Inside the SUMO net?</label>
+          <label><input type="radio" name="p-in" value="yes"> yes</label>
+          <label><input type="radio" name="p-in" value="no"> no</label>
+          <label><input type="radio" name="p-in" value="unknown" checked> unknown</label>
+        </div>
+        <label>Note <input type="text" id="p-note" size="40"></label>
+        <div class="row" style="margin-top:8px"><button class="btn primary" id="p-save">Save</button><span class="status" id="p-status"></span></div>
+      </div>
+    </div>
+    <div><div id="map3"></div></div>
+  </div>
+</section>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let cfg = null;
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+const OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+
+function showErr(msg) { const e = $("err"); e.textContent = String(msg); e.style.display = "block"; console.error(msg); }
+function clearErr() { $("err").style.display = "none"; }
+window.addEventListener("error", e => showErr("Script error: " + e.message));
+window.addEventListener("unhandledrejection", e => showErr("Error: " + (e.reason && e.reason.message || e.reason)));
+
+async function api(url, opts) {
+  let r;
+  try { r = await fetch(url, opts); } catch (e) { throw new Error(`${url}: network error (${e.message})`); }
+  if (!r.ok) {
+    let d = ""; try { const j = await r.json(); d = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail); } catch (_) {}
+    throw new Error(`${opts && opts.method || "GET"} ${url} -> ${r.status} ${d}`);
+  }
+  return r.json();
+}
+const putJSON = (url, body) => api(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const camKey = c => `${c.site}_${c.channel}`;
+const hhmm = w => w.replace(":", "");
+const now = () => new Date().toLocaleTimeString("en-GB");
+function fillSelect(sel, items, keep) {
+  const old = keep ? sel.value : null;
+  sel.innerHTML = "";
+  for (const [v, t] of items) { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.appendChild(o); }
+  if (old && items.some(i => i[0] === old)) sel.value = old;
+}
+function tilesLayers(map) {
+  const sat = L.tileLayer(ESRI, { maxZoom: 19, attribution: "Esri World Imagery" }).addTo(map);
+  const osm = L.tileLayer(OSM, { maxZoom: 19, attribution: "&copy; OpenStreetMap" });
+  L.control.layers({ "Satellite": sat, "Streets": osm }).addTo(map);
+}
+// +1 side of a line a->b is the side with cross (b-a)x(p-a) > 0, i.e. offset (-dy, dx).
+function sideLabels(a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1;
+  return { mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], nx: -dy / n, ny: dx / n };
+}
+
+/* ---------------- tabs ---------------- */
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id === "tab-" + b.dataset.tab));
+  if (b.dataset.tab === "lines") initLines();
+  if (b.dataset.tab === "locate") initLocate();
+  if (b.dataset.tab === "hand") drawOverlay();
+});
+
+/* ---------------- tab 1: hand count ---------------- */
+const H = { events: [], line: null, win: null, timer: null, dirty: false, loaded: false };
+const SPEEDS = [0.25, 0.5, 1, 1.5, 2];
+const KEYS = { a: [-1, "motorcycle"], s: [-1, "other"], k: [1, "motorcycle"], l: [1, "other"] };
+
+function hCam() { return cfg.cameras.find(c => camKey(c) === $("h-cam").value); }
+function hLines() { const c = hCam(); return Object.entries(cfg.lines).filter(([, l]) => l.site === c.site && l.channel === c.channel); }
+
+function hFillCam() {
+  fillSelect($("h-cam"), cfg.cameras.map(c => [camKey(c), `${c.site} ch ${c.channel}`]), true);
+  hFillWin();
+}
+function hFillWin() {
+  const c = hCam();
+  fillSelect($("h-win"), cfg.hand_windows.map(w => [w, w + (c.clips[hhmm(w)] ? "" : " (no clip)")]), true);
+  fillSelect($("h-line"), hLines().map(([id]) => [id, id]), true);
+  hLoad();
+}
+async function hLoad() {
+  if (H.dirty) await hSave();
+  const c = hCam(), w = $("h-win").value, lid = $("h-line").value;
+  H.line = lid; H.win = w; H.events = []; H.loaded = false;
+  const vid = $("vid"), src = c.clips[hhmm(w)];
+  $("h-vinfo").textContent = src ? "" : "No clip for this camera and window.";
+  if (src) { if (!vid.src.endsWith(src)) vid.src = src; } else { vid.removeAttribute("src"); vid.load(); }
+  if (!lid) { hRender(); drawOverlay(); return; }
+  try {
+    const j = await api(`/api/hand?line=${encodeURIComponent(lid)}&window=${encodeURIComponent(w)}`);
+    if (H.line !== lid || H.win !== w) return;
+    H.events = j.events;
+    if (j.person) $("h-person").value = j.person;
+    $("h-notes").value = j.notes || "";
+    H.loaded = true;
+    $("h-status").textContent = j.events.length ? `restored ${j.events.length} events` : "no saved events";
+  } catch (e) { showErr(e.message); }
+  hRender(); drawOverlay();
+}
+function hDirs() { const l = cfg.lines[H.line]; return l ? Object.keys(l.directions).map(Number).sort((a, b) => a - b) : []; }
+function hRender() {
+  const box = $("h-btns"); box.innerHTML = "";
+  const l = cfg.lines[H.line];
+  $("h-notes-line").textContent = l ? "" : "This camera has no lines yet. Draw one in the Lines tab.";
+  for (const d of hDirs()) {
+    const keys = d === -1 ? ["A", "S"] : ["K", "L"];
+    [["motorcycle", "Motorcycle", keys[0]], ["other", "Other vehicle", keys[1]]].forEach(([cls, label, key]) => {
+      const n = H.events.filter(e => e.direction === d && e.cls === cls).length;
+      const b = document.createElement("button");
+      b.innerHTML = `${label} (${d > 0 ? "+1" : "-1"}) <small>[${key}]</small><b>${n}</b><small>${(l.directions[d].note || "")}</small>`;
+      b.onclick = () => hAdd(d, cls);
+      box.appendChild(b);
+    });
+  }
+  const ol = $("events"); ol.innerHTML = "";
+  H.events.slice(-10).forEach((e, i, arr) => {
+    const li = document.createElement("li");
+    li.textContent = `${e.direction > 0 ? "+1" : "-1"} ${e.cls.padEnd(10)} at ${e.video_s.toFixed(1)} s`;
+    ol.prepend(li);
+  });
+  ol.removeAttribute("reversed");
+}
+function hAdd(d, cls) {
+  if (!H.line || !H.loaded) return;
+  H.events.push({ direction: d, cls, video_s: Math.round($("vid").currentTime * 1000) / 1000 });
+  hChanged();
+}
+function hUndo() { if (H.events.length) { H.events.pop(); hChanged(); } }
+function hChanged() { H.dirty = true; hRender(); $("h-status").textContent = "unsaved changes"; clearTimeout(H.timer); H.timer = setTimeout(hSave, 1000); }
+async function hSave() {
+  clearTimeout(H.timer);
+  if (!H.line || !H.loaded) return;
+  H.dirty = false;
+  try {
+    await putJSON("/api/hand", { line: H.line, window: H.win, person: $("h-person").value, events: H.events, notes: $("h-notes").value });
+    $("h-status").textContent = "saved " + now();
+  } catch (e) { H.dirty = true; $("h-status").textContent = "SAVE FAILED"; showErr(e.message); }
+}
+$("h-cam").onchange = hFillWin;
+$("h-win").onchange = hLoad;
+$("h-line").onchange = hLoad;
+$("h-save").onclick = hSave;
+$("h-person").oninput = $("h-notes").oninput = () => { if (H.loaded) hChanged(); };
+$("vid").addEventListener("error", () => showErr("Video failed to load: " + $("vid").currentSrc));
+$("vid").addEventListener("loadedmetadata", drawOverlay);
+window.addEventListener("resize", () => { drawOverlay(); lSizeSvg(); });
+
+function drawOverlay() {
+  const v = $("vid"), cv = $("ovl");
+  const w = v.clientWidth, h = v.clientHeight;
+  cv.width = w; cv.height = h; cv.style.width = w + "px"; cv.style.height = h + "px";
+  if (!cfg || !cfg.cameras.length) return;
+  const g = cv.getContext("2d"), s = w / 1920;
+  g.clearRect(0, 0, w, h);
+  g.font = "bold 14px system-ui"; g.textAlign = "center"; g.textBaseline = "middle";
+  for (const [id, l] of hLines()) {
+    const sel = id === H.line;
+    const a = l.line[0], b = l.line[1];
+    g.strokeStyle = sel ? "#ffe600" : "rgba(255,230,0,0.35)"; g.lineWidth = sel ? 3 : 2;
+    g.beginPath(); g.moveTo(a[0] * s, a[1] * s); g.lineTo(b[0] * s, b[1] * s); g.stroke();
+    if (!sel) continue;
+    const sl = sideLabels(a, b);
+    for (const d of Object.keys(l.directions).map(Number)) {
+      const sg = d > 0 ? 1 : -1, off = 34;
+      const x = sl.mid[0] * s + sg * sl.nx * off, y = sl.mid[1] * s + sg * sl.ny * off;
+      const txt = d > 0 ? "+1" : "-1";
+      g.fillStyle = "rgba(0,0,0,0.7)"; g.fillRect(x - 16, y - 11, 32, 22);
+      g.fillStyle = "#ffe600"; g.fillText(txt, x, y);
+      const note = l.directions[d].note;
+      if (note) {
+        g.textAlign = "left"; g.font = "12px system-ui";
+        const tw = g.measureText(note).width;
+        const tx = Math.min(Math.max(x + 22, 4), w - tw - 8), ty = Math.min(Math.max(y, 12), h - 12);
+        g.fillStyle = "rgba(0,0,0,0.7)"; g.fillRect(tx - 3, ty - 9, tw + 6, 18);
+        g.fillStyle = "#fff"; g.fillText(note, tx, ty);
+        g.textAlign = "center"; g.font = "bold 14px system-ui";
+      }
+    }
+  }
+}
+
+document.addEventListener("keydown", ev => {
+  if (!$("tab-hand").classList.contains("on")) return;
+  const t = ev.target.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+  const v = $("vid"), k = ev.key.toLowerCase();
+  if (KEYS[k] && hDirs().includes(KEYS[k][0])) { hAdd(KEYS[k][0], KEYS[k][1]); ev.preventDefault(); }
+  else if (ev.key === "Backspace") { hUndo(); ev.preventDefault(); }
+  else if (ev.key === " ") { v.paused ? v.play() : v.pause(); ev.preventDefault(); }
+  else if (ev.key === "ArrowLeft") { v.currentTime = Math.max(0, v.currentTime - 2); ev.preventDefault(); }
+  else if (ev.key === "ArrowRight") { v.currentTime = v.currentTime + 2; ev.preventDefault(); }
+  else if (ev.key === "[" || ev.key === "]") {
+    let i = SPEEDS.indexOf(v.playbackRate); if (i < 0) i = 2;
+    i = Math.max(0, Math.min(SPEEDS.length - 1, i + (ev.key === "]" ? 1 : -1)));
+    v.playbackRate = SPEEDS[i]; $("h-vinfo").textContent = `speed ${SPEEDS[i]}x`;
+  }
+});
+window.addEventListener("beforeunload", () => { if (H.dirty) hSave(); });
+
+/* ---------------- tab 2: lines & SUMO roads ---------------- */
+const Ln = { inited: false, lines: {}, sel: null, dir: null, map: null, layer: null, edgeFor: null, drag: null, edges: {}, edgeLayers: {} };
+const NS = "http://www.w3.org/2000/svg";
+function lCam() { return cfg.cameras.find(c => camKey(c) === $("l-cam").value); }
+function lMine() { const c = lCam(); return Object.entries(Ln.lines).filter(([, l]) => l.site === c.site && l.channel === c.channel); }
+
+function initLines() {
+  if (!Ln.inited) {
+    Ln.inited = true;
+    Ln.lines = JSON.parse(JSON.stringify(cfg.lines));
+    fillSelect($("l-cam"), cfg.cameras.map(c => [camKey(c), `${c.site} ch ${c.channel}`]));
+    $("l-cam").onchange = lCamChanged;
+    Ln.map = L.map("map");
+    tilesLayers(Ln.map);
+    Ln.layer = L.layerGroup().addTo(Ln.map);
+    $("l-save").onclick = lSave;
+    const svg = $("fsvg");
+    svg.addEventListener("pointerdown", lDown); svg.addEventListener("pointermove", lMove); svg.addEventListener("pointerup", lUp);
+    $("fimg").addEventListener("load", lSizeSvg);
+    lCamChanged();
+  }
+  setTimeout(() => Ln.map.invalidateSize(), 50);
+}
+function lSizeSvg() { /* svg uses a 1920x1080 viewBox and fills the image: nothing to size */ }
+async function lCamChanged() {
+  const c = lCam();
+  $("fimg").src = c.frame_url;
+  $("fimg").onerror = () => showErr("Reference frame missing: " + c.frame_url);
+  Ln.sel = null; Ln.dir = null;
+  const s = cfg.sites[c.site];
+  Ln.map.setView([s.lat, s.lon], 18);
+  lRender();
+  $("l-mapinfo").textContent = "loading roads...";
+  try {
+    if (!Ln.edges[c.site]) Ln.edges[c.site] = await api(`/api/edges?site=${encodeURIComponent(c.site)}&r=250`);
+    $("l-mapinfo").textContent = `${Ln.edges[c.site].features.length} SUMO edges within 250 m`;
+  } catch (e) { showErr(e.message); $("l-mapinfo").textContent = "roads failed to load"; return; }
+  lDrawEdges();
+}
+function svgPt(ev) {
+  const r = $("fsvg").getBoundingClientRect();
+  return [Math.max(0, Math.min(1920, Math.round((ev.clientX - r.left) / r.width * 1920))), Math.max(0, Math.min(1080, Math.round((ev.clientY - r.top) / r.height * 1080)))];
+}
+function lDown(ev) {
+  const p = svgPt(ev), t = ev.target;
+  $("fsvg").setPointerCapture(ev.pointerId);
+  if (t.dataset && t.dataset.ep) { const [id, i] = t.dataset.ep.split("|"); Ln.sel = id; Ln.drag = { kind: "ep", id, i: +i }; lRender(); return; }
+  if (t.dataset && t.dataset.line) { Ln.sel = t.dataset.line; if (!(Ln.dir in Ln.lines[Ln.sel].directions)) Ln.dir = null; Ln.drag = null; lRender(); lDrawEdges(); return; }
+  Ln.drag = { kind: "new", a: p, b: p };
+}
+function lMove(ev) {
+  if (!Ln.drag) return;
+  const p = svgPt(ev);
+  if (Ln.drag.kind === "ep") { Ln.lines[Ln.drag.id].line[Ln.drag.i] = p; lRender(); }
+  else { Ln.drag.b = p; lRender(); }
+}
+function lUp() {
+  const d = Ln.drag; Ln.drag = null;
+  if (d && d.kind === "new" && Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1]) > 20) {
+    const c = lCam(), base = `${c.site}_${c.channel}_`;
+    let id = null;
+    for (const ch of "abcdefghijklmnopqrstuvwxyz") if (!(base + ch in Ln.lines)) { id = base + ch; break; }
+    if (!id) { showErr("No free line letter for this camera."); return; }
+    Ln.lines[id] = { site: c.site, channel: c.channel, line: [d.a, d.b], directions: { "-1": { sumo_edge: null, note: "" } } };
+    Ln.sel = id; Ln.dir = "-1";
+  }
+  lRender(); lDrawEdges();
+}
+function svgEl(tag, attrs, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; }
+function lRender() {
+  const svg = $("fsvg"); svg.innerHTML = "";
+  for (const [id, l] of lMine()) {
+    const sel = id === Ln.sel, [a, b] = l.line;
+    svg.appendChild(svgEl("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "transparent", "stroke-width": 28, "data-line": id, style: "cursor:pointer" }));
+    svg.appendChild(svgEl("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: sel ? "#ffe600" : "rgba(255,230,0,0.5)", "stroke-width": sel ? 5 : 3, "pointer-events": "none" }));
+    svg.appendChild(svgEl("text", { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 - 14, fill: "#fff", "font-size": 28, "paint-order": "stroke", stroke: "#000", "stroke-width": 4, "pointer-events": "none" }, id.split("_").pop()));
+    if (sel) {
+      for (let i = 0; i < 2; i++) svg.appendChild(svgEl("circle", { cx: l.line[i][0], cy: l.line[i][1], r: 14, fill: "#ffe600", stroke: "#000", "stroke-width": 3, "data-ep": `${id}|${i}`, style: "cursor:move" }));
+      const sl = sideLabels(a, b);
+      for (const k of Object.keys(l.directions)) {
+        const sg = +k > 0 ? 1 : -1, x = sl.mid[0] + sg * sl.nx * 60, y = sl.mid[1] + sg * sl.ny * 60;
+        svg.appendChild(svgEl("rect", { x: x - 28, y: y - 22, width: 56, height: 44, fill: "rgba(0,0,0,0.7)", "pointer-events": "none" }));
+        svg.appendChild(svgEl("text", { x: x - 20, y: y + 11, fill: "#ffe600", "font-size": 32, "font-weight": "bold", "pointer-events": "none" }, +k > 0 ? "+1" : "-1"));
+      }
+    }
+  }
+  if (Ln.drag && Ln.drag.kind === "new") svg.appendChild(svgEl("line", { x1: Ln.drag.a[0], y1: Ln.drag.a[1], x2: Ln.drag.b[0], y2: Ln.drag.b[1], stroke: "#fff", "stroke-width": 4, "stroke-dasharray": "12 8", "pointer-events": "none" }));
+  lRenderList();
+}
+function lRenderList() {
+  const box = $("l-list"); box.innerHTML = "";
+  const mine = lMine();
+  if (!mine.length) box.innerHTML = '<div class="status" style="margin:8px 0">No lines on this camera. Drag on the frame to draw one.</div>';
+  for (const [id, l] of mine) {
+    const div = document.createElement("div"); div.className = "lineitem" + (id === Ln.sel ? " sel" : "");
+    div.innerHTML = `<b>${id}</b> <span class="status">(${l.line.map(p => p.join(",")).join(" -> ")})</span> `;
+    div.onclick = ev => { if (ev.target.closest(".dirrow, button")) return; Ln.sel = id; Ln.dir = null; lRender(); lDrawEdges(); };
+    const del = document.createElement("button"); del.className = "btn danger"; del.textContent = "Delete";
+    del.onclick = () => { if (confirm(`Delete line ${id}?`)) { delete Ln.lines[id]; if (Ln.sel === id) { Ln.sel = null; Ln.dir = null; } lRender(); lDrawEdges(); } };
+    div.appendChild(del);
+    for (const d of ["-1", "1"]) {
+      const row = document.createElement("div"); row.className = "dirrow" + (id === Ln.sel && Ln.dir === d ? " sel" : "");
+      const on = d in l.directions;
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = on;
+      cb.onchange = () => {
+        if (cb.checked) l.directions[d] = { sumo_edge: null, note: "" };
+        else { if (Object.keys(l.directions).length <= 1) { cb.checked = true; showErr("A line needs at least one direction."); return; } delete l.directions[d]; if (Ln.dir === d) Ln.dir = null; }
+        lRender(); lDrawEdges();
+      };
+      row.append(cb, document.createTextNode(` count ${d === "1" ? "+1" : "-1"} `));
+      if (on) {
+        const note = document.createElement("input"); note.type = "text"; note.size = 28; note.placeholder = "note"; note.value = l.directions[d].note || "";
+        note.oninput = () => { l.directions[d].note = note.value; };
+        const code = document.createElement("code"); code.textContent = l.directions[d].sumo_edge || "no edge";
+        const pick = document.createElement("button"); pick.className = "btn"; pick.textContent = Ln.sel === id && Ln.dir === d ? "picking: click a road" : "Pick edge";
+        pick.onclick = () => { Ln.sel = id; Ln.dir = d; lRender(); lDrawEdges(); };
+        row.append(note, code, pick);
+      }
+      div.appendChild(row);
+    }
+    box.appendChild(div);
+  }
+}
+function lAssigned() { // edge id -> {line, dir, picked}
+  const m = {};
+  for (const [id, l] of lMine()) for (const [d, v] of Object.entries(l.directions)) if (v.sumo_edge) m[v.sumo_edge] = { id, d, picked: id === Ln.sel && d === Ln.dir };
+  return m;
+}
+function offsetShape(coords, metres) { // coords [[lon,lat]...]; offset to the right of travel
+  const lat0 = coords[0][1] * Math.PI / 180, mx = 111320 * Math.cos(lat0), my = 110574;
+  const xy = coords.map(c => [c[0] * mx, c[1] * my]);
+  return xy.map((p, i) => {
+    const a = xy[Math.max(0, i - 1)], b = xy[Math.min(xy.length - 1, i + 1)];
+    let dx = b[0] - a[0], dy = b[1] - a[1]; const n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n;
+    return [(p[0] + dy * metres) / mx, (p[1] - dx * metres) / my];
+  });
+}
+function lDrawEdges() {
+  Ln.layer.clearLayers();
+  const c = lCam(), fc = Ln.edges[c.site]; if (!fc) return;
+  const asg = lAssigned();
+  for (const f of fc.features) {
+    const p = f.properties, ll = offsetShape(f.geometry.coordinates, 2);
+    const a = asg[p.id];
+    const col = a ? (a.picked ? "#ff3b30" : "#f59e0b") : "#38bdf8";
+    const pl = L.polyline(ll.map(q => [q[1], q[0]]), { color: col, weight: a ? 6 : 4, opacity: 0.9 }).addTo(Ln.layer);
+    const tip = `${p.id} · ${p.name || "(no name)"} · ${p.lanes} lane${p.lanes > 1 ? "s" : ""}` + (a ? ` · ${a.line} ${a.d}` : "");
+    pl.bindTooltip(tip, { sticky: true });
+    const click = () => lPickEdge(p.id);
+    pl.on("click", click);
+    // arrow at 70% of the shape length, rotated along travel
+    const pts = ll; let tot = 0; const seg = [];
+    for (let i = 1; i < pts.length; i++) { const dx = (pts[i][0] - pts[i - 1][0]) * Math.cos(pts[0][1] * Math.PI / 180), dy = pts[i][1] - pts[i - 1][1]; const d = Math.hypot(dx, dy); seg.push(d); tot += d; }
+    let want = tot * 0.7, i = 0; while (i < seg.length - 1 && want > seg[i]) { want -= seg[i]; i++; }
+    const t = seg[i] ? want / seg[i] : 0, a0 = pts[i], a1 = pts[i + 1];
+    const pos = [a0[1] + (a1[1] - a0[1]) * t, a0[0] + (a1[0] - a0[0]) * t];
+    const bearing = Math.atan2((a1[0] - a0[0]) * Math.cos(a0[1] * Math.PI / 180), a1[1] - a0[1]) * 180 / Math.PI;
+    const m = L.marker(pos, { icon: L.divIcon({ className: "", iconSize: [16, 16], iconAnchor: [8, 8], html: `<div class="arrow${a ? " asg" : ""}" style="transform:rotate(${bearing}deg)">&#9650;</div>` }) }).addTo(Ln.layer);
+    m.bindTooltip(tip); m.on("click", click);
+  }
+}
+function lPickEdge(eid) {
+  if (!Ln.sel || Ln.dir === null) { showErr("Select a line and click 'Pick edge' on one of its directions first."); return; }
+  clearErr();
+  const v = Ln.lines[Ln.sel].directions[Ln.dir];
+  v.sumo_edge = v.sumo_edge === eid ? null : eid;
+  lRender(); lDrawEdges();
+}
+async function lSave() {
+  try {
+    const r = await putJSON("/api/lines", { lines: Ln.lines });
+    cfg.lines = JSON.parse(JSON.stringify(Ln.lines));
+    $("l-status").textContent = `saved ${r.lines} lines at ${now()}`; clearErr();
+    hFillWin();
+  } catch (e) { $("l-status").textContent = "SAVE FAILED"; showErr(e.message); }
+}
+
+/* ---------------- tab 3: locate cameras ---------------- */
+const P = { inited: false, sel: null, map: null, markers: {}, cams: {}, tmp: null };
+async function initLocate() {
+  if (!P.inited) {
+    P.inited = true;
+    P.cams = JSON.parse(JSON.stringify(cfg.archive_cameras || {}));
+    P.map = L.map("map3").setView([13.756, 100.508], 15);
+    tilesLayers(P.map);
+    P.map.on("click", ev => { if (!P.sel) { showErr("Select a camera frame first."); return; } clearErr(); pSet(P.sel, ev.latlng.lat, ev.latlng.lng); });
+    $("p-save").onclick = pSave;
+    $("p-note").oninput = pStore;
+    document.querySelectorAll("input[name=p-in]").forEach(r => r.onchange = pStore);
+    try {
+      const b = await api("/api/netbox");
+      L.rectangle([[b.south, b.west], [b.north, b.east]], { color: "#ff3b30", weight: 2, fill: false, dashArray: "6 4" }).addTo(P.map).bindTooltip("SUMO net extent");
+    } catch (e) { showErr(e.message); }
+    pGrid();
+    for (const n of Object.keys(P.cams)) pMarker(n);
+  }
+  setTimeout(() => P.map.invalidateSize(), 50);
+}
+function pGrid() {
+  const g = $("p-grid"); g.innerHTML = "";
+  if (!cfg.peek.length) g.innerHTML = '<div class="status">No peek frames found.</div>';
+  for (const p of cfg.peek) {
+    const d = document.createElement("div"); d.className = "th" + (p.name in P.cams ? " done" : "") + (p.name === P.sel ? " sel" : "");
+    d.innerHTML = `<img loading="lazy" src="${p.url}" alt="${p.name}">${p.name}`;
+    d.querySelector("img").onerror = () => showErr("Frame failed to load: " + p.url);
+    d.onclick = () => pSelect(p.name);
+    g.appendChild(d);
+  }
+}
+function pSelect(n) {
+  P.sel = n; pGrid();
+  const p = cfg.peek.find(x => x.name === n), c = P.cams[n];
+  $("p-name").textContent = n; $("p-big").src = p.url; $("p-big").style.display = "block";
+  $("p-pos").textContent = c ? `${c.lat.toFixed(5)}, ${c.lon.toFixed(5)}` : "not placed: click the map";
+  $("p-note").value = c ? c.note || "" : "";
+  const v = !c || c.in_net === null || c.in_net === undefined ? "unknown" : c.in_net ? "yes" : "no";
+  document.querySelector(`input[name=p-in][value=${v}]`).checked = true;
+  if (c) P.map.panTo([c.lat, c.lon]);
+}
+function pInVal() { const v = document.querySelector("input[name=p-in]:checked").value; return v === "yes" ? true : v === "no" ? false : null; }
+function pSet(n, lat, lon) { P.cams[n] = { lat, lon, in_net: pInVal(), note: $("p-note").value }; pMarker(n); $("p-pos").textContent = `${lat.toFixed(5)}, ${lon.toFixed(5)}`; pGrid(); }
+function pStore() { if (P.sel && P.cams[P.sel]) { P.cams[P.sel].in_net = pInVal(); P.cams[P.sel].note = $("p-note").value; } }
+function pMarker(n) {
+  if (P.markers[n]) P.map.removeLayer(P.markers[n]);
+  const c = P.cams[n];
+  P.markers[n] = L.marker([c.lat, c.lon]).addTo(P.map).bindTooltip(n);
+  P.markers[n].on("click", () => pSelect(n));
+}
+async function pSave() {
+  try {
+    const r = await putJSON("/api/archive_cameras", P.cams);
+    $("p-status").textContent = `saved ${r.cameras} cameras at ${now()}`; clearErr();
+  } catch (e) { $("p-status").textContent = "SAVE FAILED"; showErr(e.message); }
+}
+
+/* ---------------- start ---------------- */
+(async function () {
+  try {
+    cfg = await api("/api/config");
+    if (!cfg.cameras.length) throw new Error("No cameras in count_lines.yaml.");
+    hFillCam();
+  } catch (e) { showErr(e.message); }
+})();
+</script>
+</body>
+</html>

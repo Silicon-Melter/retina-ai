@@ -1,0 +1,49 @@
+# RETINA edge: camera relay + fast ambulance detector.
+# Secrets come from ./.env (mode 600, never committed).
+# `docker compose up -d` starts only the relay (Raspberry Pi 5).
+# `docker compose --profile reflex up -d` also starts the detector (Jetson / NVIDIA laptop).
+
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1.21.2
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      MTX_PATHS_CAM1_SOURCE: ${CAM_URL:?set CAM_URL in .env}
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    logging:  # cap on-disk logs (root is a USB thumb drive)
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+  reflex:
+    profiles: ["reflex"]  # needs an NVIDIA GPU; not run on the Pi
+    build:
+      context: .
+      args:
+        BASE: ${BASE:-pytorch/pytorch:2.14.1-cuda13.0-cudnn9-runtime}
+    image: retina-edge/reflex:latest
+    runtime: nvidia  # Thor: toolkit in CSV mode refuses the --gpus path (deploy block); keep both
+    user: "${PUID:-1000}:${PGID:-1000}"
+    network_mode: host
+    restart: unless-stopped
+    depends_on: [mediamtx]
+    env_file: .env
+    environment:
+      RTSP_URL: rtsp://127.0.0.1:8554/cam1
+      SOURCE: cam1
+      TZ: Asia/Bangkok
+      MODEL_DIR: /models
+      LOG_DIR: /app/logs
+      SPOOL_DIR: /app/spool
+    volumes:
+      - ./models:/models
+      - ./logs:/app/logs
+      - ./spool:/app/spool
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

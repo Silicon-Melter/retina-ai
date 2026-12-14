@@ -1,0 +1,16 @@
+[Unit]
+Description=RETINA hub (dashboard, ingest, logs)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@ROOT@
+EnvironmentFile=@ROOT@/.env
+ExecStart=@ROOT@/.venv/bin/python @ROOT@/hub/hub.py
+# binding the tailnet IP fails until tailscaled has it; the restart retries
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+# Record one camera at 1 frame/s to the SSD; %i = camera name.
+# The snapshot URL is read from ~/.config/retina-recorder/%i.env (SNAPSHOT_URL=...), never from this file.
+# Install: deploy/install.sh <name> ...   Logs: journalctl --user -u record@<name> -f
+[Unit]
+Description=Record camera %i
+After=network-online.target
+Wants=network-online.target
+# Never write frames to the SD card: do nothing unless the SSD is mounted
+ConditionPathIsMountPoint=/srv/retina
+
+[Service]
+WorkingDirectory=%h/retina-ai/recorder-pi
+EnvironmentFile=%h/.config/retina-recorder/%i.env
+ExecStart=%h/miniforge3/envs/retina-recorder/bin/python -u recorder/record.py --cam %i --out /srv/retina/raw
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

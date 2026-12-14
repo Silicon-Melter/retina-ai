@@ -1,0 +1,71 @@
+# Camera poses for E4 auto-mapping (scripts/e4_automap.py fit). Frame 1920x1080.
+PN-10_30:
+  source: fit to tracks
+  origin:
+  - 13.75739
+  - 100.49493
+  pose:
+    x: 19.75
+    y: 0.0
+    h: 7.09
+    yaw: 82.98
+    pitch: 13.61
+    f: 1146.03
+  score: 0.589
+  score_30deg_off: 0.543
+PP-03_17:
+  source: fit to tracks
+  origin:
+  - 13.75642
+  - 100.50965
+  pose:
+    x: 0.0
+    y: -41.69
+    h: 7.78
+    yaw: 297.68
+    pitch: 22.11
+    f: 1350.04
+  score: 0.608
+  score_30deg_off: 0.596
+PN-10_32:
+  source: fit to tracks
+  origin:
+  - 13.75695
+  - 100.49477
+  pose:
+    x: 45.0
+    y: -0.0
+    h: 8.53
+    yaw: 58.17
+    pitch: 40.0
+    f: 2637.58
+  score: 0.571
+  score_30deg_off: 0.476
+DS-33_58:
+  source: fit to tracks
+  origin:
+  - 13.75709
+  - 100.52063
+  pose:
+    x: 0.0
+    y: 41.36
+    h: 8.23
+    yaw: 40.25
+    pitch: 20.47
+    f: 2236.84
+  score: 0.665
+  score_30deg_off: 0.65
+DS-33_59:
+  source: fit to tracks
+  origin:
+  - 13.75741
+  - 100.52063
+  pose:
+    x: 40.52
+    y: -19.82
+    h: 14.8
+    yaw: 229.32
+    pitch: 33.11
+    f: 2492.26
+  score: 0.601
+  score_30deg_off: 0.583

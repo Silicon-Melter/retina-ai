@@ -1,0 +1,79 @@
+# MediaMTX on the hub (v1.21.2, same as the edge device).
+#   /live = the edge device's relay (Raspberry Pi 5 `retina-edge`: rtsp://retina-edge:8554/cam1, H.264 + G.711 PCMA),
+#           pulled natively over the tailnet. The real URL comes from EDGE_RTSP in .env (docker-compose.yml sets
+#           MTX_PATHS_LIVE_SOURCE), so the `source` below is only a placeholder.
+#   Viewers: WebRTC (WHEP) for tailnet viewers (sub-second, plays the PCMA audio), low-latency HLS as the fallback
+#   and for Funnel.
+# The perception service reads rtsp://127.0.0.1:8554/live. While the edge is down, `live` keeps serving a placeholder
+# (alwaysAvailable), so readers stay connected; ask the API whether the real source is online (`online` field of
+# GET /v3/paths/get/live; `available` stays true while the placeholder plays).
+logLevel: info
+metrics: no
+pprof: no
+playback: no
+
+# Control API: localhost only (the AI service and scripts/check.sh use it).
+api: yes
+apiAddress: 127.0.0.1:9997
+
+rtsp: yes
+rtspTransports: [tcp]
+rtspAddress: 127.0.0.1:8554
+rtmp: no
+srt: no
+moq: no
+
+# WebRTC: the signalling (WHEP) is HTTP on :8889 and the media is UDP on :8189. Funnel can't carry UDP, so only
+# tailnet viewers get WebRTC. ICE candidates come from tailscale0 only, so viewers never try the LAN or docker IPs.
+# A tailnet needs no STUN/TURN (webrtcICEServers2 stays empty). Access is limited to the tailnet by authInternalUsers.
+webrtc: yes
+webrtcAddress: :8889
+webrtcAllowOrigins: ['*']
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: ''
+webrtcIPsFromInterfaces: yes
+webrtcIPsFromInterfacesList: [tailscale0]
+webrtcICEServers2: []
+
+# HLS fallback (and the public Funnel view): Funnel :8443 -> 127.0.0.1:8888.
+hls: yes
+hlsAddress: 127.0.0.1:8888
+hlsVariant: lowLatency
+hlsAllowOrigins: ['*']  # the dashboard is on :443, the video on :8443 (a different origin)
+hlsAlwaysRemux: yes  # keep the muxer running so a viewer's first load starts at once
+
+# Who may do what. Replaces the default users (which let any IP publish and read).
+#   read/playback: localhost and the tailnet (the Funnel's HLS requests arrive from 127.0.0.1)
+#   api:           localhost only
+#   publish:       localhost only (nobody publishes now; the hub pulls the edge)
+authMethod: internal
+authInternalUsers:
+  - user: any
+    pass:
+    ips: ['127.0.0.1', '::1']
+    permissions:
+      - action: publish
+      - action: read
+      - action: playback
+      - action: api
+  - user: any
+    pass:
+    ips: ['100.64.0.0/10', 'fd7a:115c:a1e0::/48']
+    permissions:
+      - action: read
+      - action: playback
+
+paths:
+  live:
+    source: rtsp://retina-edge:8554/cam1  # placeholder; MTX_PATHS_LIVE_SOURCE (from EDGE_RTSP) overrides it
+    rtspTransport: tcp
+    sourceOnDemand: no  # pull all the time: the AI service always reads, and MediaMTX reconnects by itself
+    # While the edge is offline, MediaMTX plays a built-in placeholder with these tracks, so /live and the HLS/WebRTC
+    # sessions stay up and the AI service doesn't have to reconnect. They must match the edge's codecs.
+    alwaysAvailable: yes
+    alwaysAvailableTracks:
+      - codec: H264
+      - codec: G711
+        sampleRate: 8000
+        channelCount: 1
+        muLaw: no  # PCMA = A-law

@@ -1,0 +1,6 @@
+.venv
+data
+.git
+mediamtx/mediamtx
+**/__pycache__
+.env

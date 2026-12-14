@@ -1,0 +1,7 @@
+# Hua Chiew ambulance route (perception docs/camera_groups.yaml, group huachiew).
+# Paths are relative to the repo root.
+# The net is read from ../map; never modify it there.
+net: ../map/sumo/groups/huachiew/huachiew.net.xml
+# SUMO x, y (m) of the POIs in huachiew.poi.xml
+start: [578.44, 1288.53]   # Phan Phiphop Lila bridge junction
+goal: [2832.63, 515.58]    # Hua Chiew Hospital

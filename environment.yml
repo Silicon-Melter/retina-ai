@@ -1,0 +1,36 @@
+# One environment for perception/, planner/, map/ and hub/ tests:
+#   conda env create -f environment.yml && conda activate retina
+# recorder-pi/ (Raspberry Pi) and edge/ (Docker) have their own.
+name: retina
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch
+      - torchvision
+      - transformers
+      - opencv-python
+      - pillow
+      - pydantic
+      - numpy
+      - pandas
+      - pyarrow
+      - pyyaml
+      - scipy
+      - av  # PyAV: live stream decode in perception/scripts/serve.py
+      - requests
+      - pytest
+      - eclipse-sumo==1.28.*
+      - traci==1.28.*
+      - sumolib==1.28.*
+      - pyproj
+      - shapely
+      - osmnx
+      - matplotlib
+      - fastapi
+      - uvicorn[standard]
+      - httpx
+      - websockets

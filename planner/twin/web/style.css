@@ -1,0 +1,48 @@
+:root { --bg:#0b0f14; --panel:rgba(16,22,30,.88); --ink:#e6edf3; --muted:#8b98a8; --warn:#ffb020; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink);
+  font:13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow:hidden; }
+#map { position:fixed; inset:0; }
+#banner { position:fixed; top:0; left:0; right:0; z-index:10; padding:8px 16px; text-align:center;
+  background:var(--warn); color:#1a1200; font-weight:700; letter-spacing:.01em; }
+#clock, #legend { position:fixed; z-index:5; background:var(--panel); border-radius:8px; padding:8px 12px; }
+#clock { top:48px; left:12px; display:flex; gap:12px; align-items:baseline; }
+#clock b { font-variant-numeric:tabular-nums; font-size:15px; }
+#status { color:var(--muted); font-size:12px; }
+#legend { left:12px; bottom:32px; }
+#legend div { display:flex; align-items:center; gap:8px; margin:2px 0; }
+#legend i { display:inline-block; width:18px; height:8px; border-radius:2px; }
+#legend i.dot { width:9px; height:9px; border-radius:50%; margin-right:-4px; }
+#side { position:fixed; z-index:5; top:48px; right:12px; width:min(330px, calc(100vw - 24px)); display:flex; flex-direction:column; gap:8px;
+  max-height:calc(100vh - 110px); overflow-y:auto; }
+#card, #plan { background:var(--panel); border-radius:8px; padding:8px 12px; }
+#card h3 { margin:0 0 6px; font-size:13px; }
+#card table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+#card th { color:var(--muted); font-weight:500; text-align:right; padding:0 0 2px 10px; }
+#card th:first-child, #card td:first-child { text-align:left; padding-left:0; }
+#card td { text-align:right; padding:1px 0 1px 10px; }
+.muted { color:var(--muted); }
+#camtoggle { position:fixed; z-index:6; right:12px; bottom:32px; padding:6px 12px; border:0; border-radius:6px;
+  background:#2b6cb0; color:#fff; font:inherit; cursor:pointer; }
+#campanel { position:fixed; z-index:6; right:12px; bottom:70px; width:min(480px, calc(100vw - 24px)); height:300px;
+  background:#000; border-radius:8px; overflow:hidden; box-shadow:0 4px 18px rgba(0,0,0,.6); }
+#campanel[hidden], #err[hidden] { display:none; }
+#campanel iframe { width:100%; height:100%; border:0; }
+#err { position:fixed; z-index:20; left:12px; right:12px; bottom:60px; padding:8px 12px; background:#7a1010; color:#fff;
+  border-radius:6px; font-family:monospace; white-space:pre-wrap; }
+#attrib { position:fixed; z-index:5; right:6px; bottom:4px; font-size:11px; color:var(--muted); }
+#plan h3 { margin:0 0 4px; font-size:13px; }
+#plan .big { font-size:15px; font-weight:600; margin-bottom:2px; }
+.planlegend { display:flex; flex-wrap:wrap; gap:2px 14px; margin-top:6px; font-size:12px; color:var(--muted); }
+.planlegend i { display:inline-block; width:22px; height:6px; border-radius:3px; margin-right:8px; vertical-align:middle; }
+#follow { position:fixed; z-index:6; right:170px; bottom:32px; padding:6px 12px; border:0; border-radius:6px;
+  background:#444c58; color:#fff; font:inherit; cursor:pointer; }
+#follow.nocam { right:12px; }
+#follow.on { background:#c0392b; }
+#card[hidden], #plan[hidden], #follow[hidden], #camtoggle[hidden] { display:none; }
+.routeblock { margin-top:7px; padding-top:6px; border-top:1px solid rgba(255,255,255,.12); }
+.routeblock .route { font-weight:600; font-size:12.5px; }
+.routeblock .route.chosen { color:#3cffbe; }
+.routeblock .route.usual { color:#ff8e86; }
+.routeblock .why { color:var(--muted); font-size:12px; }
+body.clean #legend, body.clean #follow, body.clean #camtoggle, body.clean #card, body.clean #campanel { display:none; }

@@ -1,0 +1,7 @@
+# OSM lane tags from sim.supply (measured saturation flow, E4b plan A); read by net.build
+'23610038':
+  lanes: '5'
+  lanes:backward: '3'
+  lanes:forward: '2'
+'974403345':
+  lanes: '3'

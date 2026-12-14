@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latency clock</title>
+<style>
+  /* Hold this in front of the camera while scripts/latency.sh runs. Black on white so OCR can read it. */
+  html, body { margin: 0; height: 100%; background: #fff; color: #000; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #t { font: bold 13vw/1 "DejaVu Sans Mono", "Courier New", monospace; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="t">--:--:--.---</div>
+<script>
+  // Local wall-clock time with milliseconds, redrawn every display frame.
+  const el = document.getElementById("t");
+  const p = (n, w) => String(n).padStart(w, "0");
+  function tick() {
+    const d = new Date();
+    el.textContent = `${p(d.getHours(), 2)}:${p(d.getMinutes(), 2)}:${p(d.getSeconds(), 2)}.${p(d.getMilliseconds(), 3)}`;
+    requestAnimationFrame(tick);
+  }
+  tick();
+</script>
+</body>
+</html>
