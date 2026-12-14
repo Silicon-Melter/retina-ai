@@ -1,6 +1,6 @@
-# One environment for perception/, planner/, map/ and hub/ tests:
+# One environment for perception/, planner/, map/ and server/ tests:
 #   conda env create -f environment.yml && conda activate retina
-# recorder-pi/ (Raspberry Pi) and edge/ (Docker) have their own.
+# roadside/ (Docker) has its own.
 name: retina
 channels:
   - conda-forge

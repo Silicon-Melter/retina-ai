@@ -1,4 +1,4 @@
-# edge
+# roadside (the RETINA edge devices)
 
 The RETINA edge device: a Raspberry Pi 5 (relay only) and, since 2026-12-06, an Advantech MIC-743-AT (Jetson Thor)
 running `reflex`. The earlier NVIDIA laptop setup still works. Same compose file everywhere: the Pi runs only
@@ -37,7 +37,7 @@ The Pi only relays the camera; `reflex` is not run (no NVIDIA GPU).
      - (b) camera cabled straight to the Pi's Ethernet while the Pi uses Wi-Fi: give the Ethernet a private address
        with no default route (step 5 under Host setup; on Ubuntu Server without NetworkManager, write the same in
        a netplan file).
-2. **Repo:** `git clone <retina-ai repo URL> ~/retina-ai && cd ~/retina-ai/edge`, then
+2. **Repo:** `git clone <retina-ai repo URL> ~/retina-ai && cd ~/retina-ai/roadside`, then
    `cp .env.example .env && chmod 600 .env` and fill in `CAM_URL`. `HUB_URL` and `RETINA_INGEST_TOKEN` are only for
    reflex. Check the camera with `set -a; . ./.env; ffprobe -rtsp_transport tcp "$CAM_URL"`.
 3. **Run:** `docker compose up -d && docker compose ps` shows only `mediamtx`. Check
@@ -49,8 +49,8 @@ The Pi only relays the camera; `reflex` is not run (no NVIDIA GPU).
    - Best fix: reserve the camera's and the Pi's IPs on the router.
    - Fallback: set `CAM_MAC` in `.env` and add `scripts/cam_watchdog.sh` to `crontab -e`:
      ```
-     @reboot sleep 30 && ~/retina-ai/edge/scripts/cam_watchdog.sh
-     */2 * * * * ~/retina-ai/edge/scripts/cam_watchdog.sh
+     @reboot sleep 30 && ~/retina-ai/roadside/scripts/cam_watchdog.sh
+     */2 * * * * ~/retina-ai/roadside/scripts/cam_watchdog.sh
      ```
      It starts `mediamtx` if it isn't running (a running one is left alone). If the camera stops answering, it finds
      the camera by MAC on the /24, rewrites only the IP in `.env` and recreates `mediamtx`. It logs to

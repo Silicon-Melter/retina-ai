@@ -9,7 +9,7 @@ picks the route that will be fastest *after* clearing, and turns each light gree
 has gone by the time the ambulance arrives.
 
 This repository holds the AI and traffic side of the project: perception, the map and digital twin, the
-planner, the hub server and the edge devices. The EMS dispatch app, which talks to the hub's API, is a separate
+planner, the central server and the roadside devices. The EMS dispatch app, which talks to the server's API, is a separate
 project and is not included.
 
 > **Status: research prototype.** Every planner result below comes from simulation (SUMO). Nothing here has
@@ -19,7 +19,7 @@ project and is not included.
 
 ```mermaid
 flowchart LR
-    subgraph roadside["Roadside (edge/)"]
+    subgraph roadside["roadside/"]
         cam["CCTV camera<br/>(already installed)"]
         relay["Camera relay<br/>MediaMTX on Raspberry Pi 5"]
         amb["Ambulance detector<br/>YOLO11 + CLIP on Jetson Thor"]
@@ -32,7 +32,7 @@ flowchart LR
     end
 
     calib["map/<br/>camera calibration<br/>pixel to lat/lon"]
-    hub["hub/<br/>ingest, dashboard,<br/>traffic map, plan queue"]
+    hub["server/<br/>ingest, dashboard,<br/>traffic map, plan queue"]
 
     subgraph planner["planner/"]
         costs["1. Live travel time<br/>per road and light"]
@@ -62,9 +62,9 @@ flowchart LR
 3. **Planner** (`planner/`) measures live travel times, finds up to three distinct routes to the hospital, plans
    an early green for every traffic light on each route, and picks the route with the earliest predicted arrival.
    While the ambulance drives, it re-plans the greens every second. [How the planner works](#the-planner-in-short).
-4. **Hub** (`hub/`) is the server between the parts: it takes observations in, serves the dashboard and the live
+4. **Server** (`server/`, called "the hub" in the code) sits between the parts: it takes observations in, serves the dashboard and the live
    traffic map, keeps the case record and queues route-plan requests for the planner.
-5. **Edge** (`edge/`) runs at the roadside: a camera relay (MediaMTX) on a Raspberry Pi 5, plus an
+5. **Roadside** (`roadside/`) is the hardware next to the camera: a camera relay (MediaMTX) on a Raspberry Pi 5, plus an
    ambulance detector on an NVIDIA Jetson Thor.
 
 ## Repository layout
@@ -74,9 +74,8 @@ flowchart LR
 | [`perception/`](perception/) | Vehicle detection, per-lane queues, evaluation, privacy edge, archive counting | `scripts/serve.py`, `scripts/edge.py`, `scripts/eval_queue.py` |
 | [`planner/`](planner/) | Route choice, early-green scheduler, SUMO experiments, 3D digital twin | `python -m sim.run`, `python -m twin.server` |
 | [`map/`](map/) | Camera calibration (homography), camera-to-map projection, SUMO nets per camera group | `scripts/run.py`, `scripts/check_calib.py` |
-| [`hub/`](hub/) | FastAPI hub: ingest, dashboard, case record, plan queue, traffic map | `docker compose up` (see `hub/SETUP.md`) |
-| [`edge/`](edge/) | Roadside relay (MediaMTX) and ambulance detector (YOLO11 + ByteTrack + CLIP) | `docker compose up` |
-| [`recorder-pi/`](recorder-pi/) | Raspberry Pi 5 frame recorder: saves 1 frame/s from a camera snapshot URL | `deploy/install.sh` |
+| [`server/`](server/) | Central server ("the hub", FastAPI): ingest, dashboard, case record, plan queue, traffic map | `docker compose up` (see `server/SETUP.md`) |
+| [`roadside/`](roadside/) | Devices next to the camera: video relay (MediaMTX) and ambulance detector (YOLO11 + ByteTrack + CLIP) | `docker compose up` |
 | [`docs/`](docs/) | Results of every experiment: question, setup, pass bar, numbers, verdict | [`docs/RESULTS.md`](docs/RESULTS.md) |
 
 ## Results
@@ -147,11 +146,11 @@ python -m sim.run --config config/huachiew_wide.yaml --mode planner --level mid 
 cd ../perception
 pytest
 RETINA_INGEST_HOST=127.0.0.1 RETINA_INGEST_TOKEN=<token> \
-  python scripts/serve.py --src <video.mp4> --cam 1654 --model dfine_x   # posts lane states to a running hub
+  python scripts/serve.py --src <video.mp4> --cam 1654 --model dfine_x   # posts lane states to a running server
 ```
 
-Detector weights download from Hugging Face on first use. The hub and edge run in Docker; see
-`hub/SETUP.md` and `edge/README.md`. Each folder's README lists its commands.
+Detector weights download from Hugging Face on first use. The server and roadside parts run in Docker; see
+`server/SETUP.md` and `roadside/README.md`. Each folder's README lists its commands.
 
 ## Data and privacy
 
@@ -178,7 +177,7 @@ Detector weights download from Hugging Face on first use. The hub and edge run i
 [SUMO](https://eclipse.dev/sumo/) (EPL-2.0) · [OpenStreetMap](https://www.openstreetmap.org/copyright) data
 (© OpenStreetMap contributors, ODbL) · [D-FINE](https://github.com/Peterande/D-FINE) and RT-DETRv2 via Hugging Face
 Transformers · SAM 2.1 · [VisDrone](https://github.com/VisDrone/VisDrone-Dataset) (fine-tuning) · YOLO11
-([Ultralytics](https://github.com/ultralytics/ultralytics), AGPL-3.0, used by `edge/` only) · OpenAI CLIP ·
+([Ultralytics](https://github.com/ultralytics/ultralytics), AGPL-3.0, used by `roadside/` only) · OpenAI CLIP ·
 FastAPI · MediaMTX · deck.gl · hls.js. Vendored files keep their own licences; see `THIRD_PARTY_NOTICES.md`.
 
 ## Licence

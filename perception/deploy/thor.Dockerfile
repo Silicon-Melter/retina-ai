@@ -1,6 +1,6 @@
 # Privacy edge (scripts/edge.py) on a Jetson Thor (JetPack 7 / L4T r39). Build on the Thor from this repo's root:
 #   docker build -f deploy/thor.Dockerfile -t retina-observe .
-# Run next to edge/'s reflex (host network: the relay on 127.0.0.1:8554, the hub PC by its tailnet name; the
+# Run next to roadside/'s reflex (host network: the relay on 127.0.0.1:8554, the hub PC by its tailnet name; the
 # panel stays on the Thor's 127.0.0.1:8092). lanes/ is mounted, so a new calibration needs a new lanes/ file and a restart:
 #   docker run -d --name retina-observe --restart unless-stopped --runtime nvidia --network host \
 #     -v $PWD/lanes:/app/lanes:ro -v retina-observe-hf:/root/.cache/huggingface retina-observe \

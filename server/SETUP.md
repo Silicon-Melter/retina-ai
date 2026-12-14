@@ -4,7 +4,7 @@ This turns an Ubuntu PC into the hub that shows the RETINA camera, ambulance ale
 
 **You need:**
 - The Ubuntu PC (22.04 or 24.04, always on, any internet connection).
-- The camera site: the edge device in [../edge](../edge/README.md), or any machine that relays the camera over RTSP.
+- The camera site: the edge device in [../roadside](../roadside/README.md), or any machine that relays the camera over RTSP.
 - A free Tailscale account (https://tailscale.com).
 
 **How it works:**
@@ -14,11 +14,11 @@ This turns an Ubuntu PC into the hub that shows the RETINA camera, ambulance ale
 
 ## 1. Camera site
 
-Set up the edge device as in [../edge/README.md](../edge/README.md), joined to the same tailnet.
+Set up the edge device as in [../roadside/README.md](../roadside/README.md), joined to the same tailnet.
 
 ## 2. Hub PC (Ubuntu)
 
-1. Copy this folder (`hub/` of the RETINA repo) to the PC: `git clone` the repo, or copy the folder on a USB stick.
+1. Copy this folder (`server/` of the RETINA repo) to the PC: `git clone` the repo, or copy the folder on a USB stick.
 2. Install and log in to Tailscale:
    ```bash
    curl -fsSL https://tailscale.com/install.sh | sh
@@ -36,7 +36,7 @@ Set up the edge device as in [../edge/README.md](../edge/README.md), joined to t
 
 ## 3. Connect the detector
 
-Any detector that POSTs to `/api/ingest` on the hub's ingest address with the Bearer token from step 2.3 works, e.g. the edge's reflex ([../edge](../edge/README.md): `HUB_URL` and `RETINA_INGEST_TOKEN` in `edge/.env`) or `perception/scripts/serve.py` ([../perception](../perception/README.md): `RETINA_INGEST_HOST` and `RETINA_INGEST_TOKEN`).
+Any detector that POSTs to `/api/ingest` on the hub's ingest address with the Bearer token from step 2.3 works, e.g. the edge's reflex ([../roadside](../roadside/README.md): `HUB_URL` and `RETINA_INGEST_TOKEN` in `roadside/.env`) or `perception/scripts/serve.py` ([../perception](../perception/README.md): `RETINA_INGEST_HOST` and `RETINA_INGEST_TOKEN`).
 
 ## 4. Watch
 

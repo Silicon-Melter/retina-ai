@@ -2,7 +2,7 @@
 
     HUB_INGEST_URL=http://<hub tailnet IP>:8001 RETINA_INGEST_TOKEN=<token> python -m planner.hub_daemon [--once]
 
-Replaces the hub's hub/scripts/stub_planner.py: polls GET /api/plans?state=pending, PUTs a plan (and the explored wave)
+Replaces the hub's server/scripts/stub_planner.py: polls GET /api/plans?state=pending, PUTs a plan (and the explored wave)
 for each row. Standard library only. The token is only ever sent as a header, never printed or logged.
 """
 import argparse

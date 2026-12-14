@@ -31,7 +31,7 @@ def row(i=1, position=START, destination=GOAL):
 
 
 def check_plan(plan):
-    """The hub's parse_plan rules (hub/store.py needs fastapi, so they are repeated here)."""
+    """The hub's parse_plan rules (server/hub/store.py needs fastapi, so they are repeated here)."""
     assert plan["state"] in ("planned", "no_route") and type(plan["version"]) is int
     route = plan["route"]
     if route is not None:

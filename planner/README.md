@@ -68,7 +68,7 @@ Hub link:
 
 | Command | Purpose |
 |---|---|
-| `HUB_INGEST_URL=http://<hub>:8001 RETINA_INGEST_TOKEN=<token> python -m planner.hub_daemon [--once]` | answer the hub's pending route requests with static free-flow costs (replaces `../hub/scripts/stub_planner.py`) |
+| `HUB_INGEST_URL=http://<hub>:8001 RETINA_INGEST_TOKEN=<token> python -m planner.hub_daemon [--once]` | answer the hub's pending route requests with static free-flow costs (replaces `../server/scripts/stub_planner.py`) |
 | `python -m planner.hub_daemon --live --incident none\|corridor\|route1\|<edges> --level mid --seed 0 [--twin-port 8096]` | with `--live`, run headless SUMO on the wide net with background demand, one sim second per wall second: routes are chosen by predicted arrival with clearing, the sim ambulance drives each answered leg, its position is POSTed to the hub every second and the SUMO traffic layer every 10 s. Wide net, mid demand: about 30 ms per sim second, a plan about 0.2 s. `--twin-port` also serves the 3D viewer from the daemon's own SUMO on 127.0.0.1 |
 
 3D twin (`twin/`; viewer in `twin/web/`):

@@ -147,4 +147,4 @@ Frames came from the public traffic-camera website of the Bangkok Metropolitan A
 | Overlays | date and time at top-left, camera code and name at bottom-left: mask both |
 | Night | live with street lighting; headlight glare and blur |
 
-The site is not an official API. This repository does not document how to read it; `recorder-pi/` records from any camera snapshot URL you are allowed to use.
+The site is not an official API. This repository does not document how to read it; use only a camera you are allowed to record.

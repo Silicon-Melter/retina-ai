@@ -3,7 +3,7 @@
 Camera to map. It puts vehicle bounding boxes from one fixed traffic CCTV camera onto a real lat/lon map, and holds the SUMO networks of the camera areas. The work is the image-to-map geometry: detection accuracy is out of scope here, so a stock pretrained detector is used.
 
 - Camera **1654**: TF-PY-03, Pradiphat junction (แยกประดิพัทธ), Bangkok. It looks SSW down the west frontage road beside the elevated expressway. The far crosswalk, stop line and SW corner island are in view.
-- Frames are 352x288 at about 1 fps, recorded as in [../recorder-pi](../recorder-pi/README.md) (the packed day files are read by `../perception`; `recorder-pi/recorder/pack_day.py --unpack` writes JPEGs back out for `scripts/run.py`).
+- Frames are 352x288 at about 1 fps, recorded one JPEG per second; `scripts/run.py` reads a folder of JPEGs.
 - Pipeline: RT-DETRv2 box, ground point at the box bottom-centre, planar homography (image px to local metres), lat/lon.
 - Another camera only needs its own `calib/<id>.yaml` and satellite image.
 

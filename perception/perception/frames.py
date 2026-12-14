@@ -1,4 +1,4 @@
-"""Read decoded frames straight from the packed camera-day Parquet files (see recorder-pi/recorder/pack_day.py)."""
+"""Read decoded frames straight from the packed camera-day Parquet files (one row per frame: ts, file, md5, jpeg)."""
 from pathlib import Path
 
 import cv2

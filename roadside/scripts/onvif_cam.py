@@ -1,4 +1,4 @@
-"""Minimal ONVIF media client (stdlib only). Credentials come from CAM_URL in edge/.env; never printed.
+"""Minimal ONVIF media client (stdlib only). Credentials come from CAM_URL in roadside/.env; never printed.
     python3 onvif_cam.py show
     python3 onvif_cam.py set <encoder-config-token> <width> <height> <fps> <kbps> <gop>
 """

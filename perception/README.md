@@ -17,7 +17,7 @@ cd perception
 
 All commands below run from inside `perception/`. A CUDA GPU is needed for the detectors. Everything is sized to fit an 8 GB card (RTX 3060 Ti); every speed figure below names its GPU.
 
-Footage, frames, labels and model checkpoints go under `data/` (gitignored). The frames show faces and licence plates (PDPA), so they are not published. The scripts expect packed camera-days at `data/raw/<cam>/<YYYY-MM-DD>.parquet` (original JPEG bytes plus a timestamp), the format that `../recorder-pi/recorder/pack_day.py` writes. Detector weights download from Hugging Face on first use, except `dfine_x_vd` (D-FINE-X fine-tuned on VisDrone), which is read from `data/models/dfine_x_visdrone` and is not included in this repo.
+Footage, frames, labels and model checkpoints go under `data/` (gitignored). The frames show faces and licence plates (PDPA), so they are not published. The scripts expect packed camera-days at `data/raw/<cam>/<YYYY-MM-DD>.parquet` (original JPEG bytes plus a timestamp) (one row per frame with columns `ts, file, md5, jpeg`; any recorder that saves one JPEG per second can be packed into it). Detector weights download from Hugging Face on first use, except `dfine_x_vd` (D-FINE-X fine-tuned on VisDrone), which is read from `data/models/dfine_x_visdrone` and is not included in this repo.
 
 ## How it works
 
@@ -63,7 +63,7 @@ Live use:
 
 | Command | Purpose |
 |---|---|
-| `RETINA_INGEST_HOST=127.0.0.1 RETINA_INGEST_TOKEN=<token> python scripts/serve.py --src <rtsp or file> --cam 1654 --model dfine_x` | read the newest keyframe every second, run the detector and queue logic (lanes from `lanes/<cam>.yaml`), and POST a `lane_state` record to a running hub's ingest at `RETINA_INGEST_HOST:RETINA_INGEST_PORT` (port default 8001). Both variables are required; use the hub's values from its `.env`, see [../hub](../hub/README.md). About 70 ms per frame with D-FINE-X on an RTX 3060 Ti. The stream must show the lane file's view: view registration is not applied here. Docker image: `deploy/server.Dockerfile`, run by `../hub/docker-compose.yml` (profile `perception`) |
+| `RETINA_INGEST_HOST=127.0.0.1 RETINA_INGEST_TOKEN=<token> python scripts/serve.py --src <rtsp or file> --cam 1654 --model dfine_x` | read the newest keyframe every second, run the detector and queue logic (lanes from `lanes/<cam>.yaml`), and POST a `lane_state` record to a running hub's ingest at `RETINA_INGEST_HOST:RETINA_INGEST_PORT` (port default 8001). Both variables are required; use the hub's values from its `.env`, see [../server](../server/README.md). About 70 ms per frame with D-FINE-X on an RTX 3060 Ti. The stream must show the lane file's view: view registration is not applied here. Docker image: `deploy/server.Dockerfile`, run by `../server/docker-compose.yml` (profile `perception`) |
 | `python scripts/edge.py --replay 2026-10-19 --from 17:20 --to-url http://127.0.0.1:8093/observations` | privacy edge for the 3D twin: each frame becomes an anonymous observation (class, lat/lon, lane, lane counts; no pixels, boxes, scores or track ids, see `perception/observe.py`) POSTed to the twin server of [../planner](../planner/README.md). `--src <stream>` reads a live stream instead; the only pixels go to a local presenter panel on 127.0.0.1 |
 
 Vehicle counts from archived CCTV footage (used to calibrate SUMO demand; line files and camera poses are in `docs/e4/`):

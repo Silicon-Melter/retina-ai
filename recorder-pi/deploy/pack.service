@@ -1,9 +1,0 @@
-# Pack yesterday's frames into one lossless Parquet file per camera-day and verify every frame.
-[Unit]
-Description=Pack and verify recorded frames (nightly)
-ConditionPathIsMountPoint=/srv/retina
-
-[Service]
-Type=oneshot
-WorkingDirectory=%h/retina-ai/recorder-pi
-ExecStart=%h/retina-ai/recorder-pi/deploy/pack_daily.sh

@@ -1,9 +1,9 @@
-# hub
+# server (the RETINA hub)
 
 The RETINA hub is the proof-of-concept "cloud" of the system. It is a small FastAPI server (plus a MediaMTX video relay) that receives detection records from the edge and from the perception service, keeps the ambulance alerts and lane queues, and serves them to viewers on a dashboard with live video. A second, private part of the same API stores cases, units, ambulance positions and route plans, which the planner answers; an EMS app uses these routes through the API. A traffic-map endpoint turns camera detections into a congestion level per road segment.
 
 ```
-camera -> edge device (MediaMTX relay, see ../edge) --RTSP--> hub MediaMTX --WebRTC/HLS--> dashboard
+camera -> edge device (MediaMTX relay, see ../roadside) --RTSP--> hub MediaMTX --WebRTC/HLS--> dashboard
                                                                  |
                                                                  +-> perception service (../perception, GPU) -- lane_state --+
 edge detections (ambulance_detected, snapshot) --POST /api/ingest (Bearer token)---------------------------------------------+
@@ -35,7 +35,7 @@ To try the hub on its own, without video:
 RETINA_INGEST_TOKEN=test RETINA_INGEST_HOST=127.0.0.1 python hub/hub.py
 ```
 
-The dashboard is then at http://127.0.0.1:8000 and the ingest at http://127.0.0.1:8001. Installing needs the root environment (`conda env create -f environment.yml && conda activate retina`, from the repo root) or `pip install -r hub/requirements.txt`; the commands run from inside `hub/`.
+The dashboard is then at http://127.0.0.1:8000 and the ingest at http://127.0.0.1:8001. Installing needs the root environment (`conda env create -f environment.yml && conda activate retina`, from the repo root) or `pip install -r hub/requirements.txt`; the commands run from inside `server/`.
 
 Settings are in `.env` (see `.env.example`): `RETINA_INGEST_TOKEN`, `RETINA_INGEST_HOST`/`PORT`, `RETINA_PUBLIC_HOST`/`PORT`, `RETENTION_DAYS` (daily logs, default 90), `CASE_RETENTION_DAYS` (closed cases and GPS fixes, default 30), `EDGE_RTSP` (the edge's stream) and, for the perception service, `PERCEPTION_CAM` and `PERCEPTION_MODEL`.
 
