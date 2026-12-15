@@ -18,3 +18,5 @@ runs/
 __pycache__/
 *.pyc
 .pytest_cache/
+# The one public-domain example photo
+!examples/bangkok.jpg

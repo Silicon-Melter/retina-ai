@@ -30,4 +30,4 @@ __pycache__/
 
 # The only images in the repository: README figures and the public example photo.
 !docs/img/*
-!perception/examples/*.jpg
+!perception/examples/bangkok.jpg
