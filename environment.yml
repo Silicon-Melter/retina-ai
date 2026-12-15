@@ -1,6 +1,8 @@
 # One environment for perception/, planner/, map/ and server/ tests:
 #   conda env create -f environment.yml && conda activate retina
 # roadside/ (Docker) has its own.
+# Versions are pinned to the set the tests last passed on (2026-12-15, Ubuntu 24.04). torch comes from PyPI
+# (CUDA 13.2 build); the packages these pull in are not pinned.
 name: retina
 channels:
   - conda-forge
@@ -8,29 +10,28 @@ dependencies:
   - python=3.12
   - pip
   - pip:
-      - --extra-index-url https://download.pytorch.org/whl/cu128
-      - torch
-      - torchvision
-      - transformers
-      - opencv-python
-      - pillow
-      - pydantic
-      - numpy
-      - pandas
-      - pyarrow
-      - pyyaml
-      - scipy
-      - av  # PyAV: live stream decode in perception/scripts/serve.py
-      - requests
-      - pytest
-      - eclipse-sumo==1.28.*
-      - traci==1.28.*
-      - sumolib==1.28.*
-      - pyproj
-      - shapely
-      - osmnx
-      - matplotlib
-      - fastapi
-      - uvicorn[standard]
-      - httpx
-      - websockets
+      - torch==2.15.0
+      - torchvision==0.29.2
+      - transformers==5.27.1
+      - opencv-python==5.1.0.95
+      - pillow==13.0.0
+      - pydantic==2.14.4
+      - numpy==2.5.5
+      - pandas==3.1.2
+      - pyarrow==26.0.1
+      - pyyaml==6.0.5
+      - scipy==1.18.1
+      - av==19.1.0  # PyAV: live stream decode in perception/scripts/serve.py
+      - requests==2.34.2
+      - pytest==9.2.0
+      - eclipse-sumo==1.28.0
+      - traci==1.28.0
+      - sumolib==1.28.0
+      - pyproj==3.8.0
+      - shapely==2.2.0
+      - osmnx==2.2.0
+      - matplotlib==3.11.2
+      - fastapi==0.168.1
+      - uvicorn[standard]==0.57.0
+      - httpx==0.29.0
+      - websockets==17.4

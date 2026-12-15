@@ -1,0 +1,29 @@
+camera: bangkok  # example only: a public photo from a footbridge, not one of the project's cameras
+# Photo: Bernard Spragg, "Bangkok Traffic", public domain (CC0), via Wikimedia Commons; scaled to 1200 px, the
+# nearest licence plates blurred. Four lanes of the queue coming toward the camera, drawn by hand.
+frame: [1200, 803]
+# Image (u, v) -> local metres on a flat road, from a pinhole camera with no roll: x = h (u - u0) / (v - v0),
+# y = f h / (v - v0). Nothing was measured: the horizon v0 = 371 is where the lane lines meet, f = 942 px assumes a
+# 28 mm-equivalent lens, and the camera height h = 6.3 m makes the lanes 3.2 m wide. Treat every distance as rough.
+H:
+  - [6.3, 0.0, -3780.0]
+  - [0.0, 0.0, 5934.6]
+  - [0.0, 1.0, -371.0]
+gap_m: 5
+# Lane lines run from the vanishing point (241, 371). Each polygon goes from the image's bottom edge (the vehicles
+# that stopped on the crosswalk are inside) to v = 485, about 35 m behind the stop line; farther back the cars hide
+# each other's wheels from this low viewpoint. Lanes are numbered 1-4 left to right.
+lanes:
+  - id: "1"
+    polygon: [[361.6, 800], [578.7, 800], [330.7, 485], [273.0, 485]]
+    stop_line: [[332.7, 697], [492.0, 690]]
+  - id: "2"
+    polygon: [[578.7, 800], [799.2, 800], [389.3, 485], [330.7, 485]]
+    stop_line: [[492.0, 690], [646.8, 683]]
+  - id: "3"
+    polygon: [[799.2, 800], [1045.6, 800], [454.8, 485], [389.3, 485]]
+    stop_line: [[646.8, 683], [812.0, 675]]
+  - id: "4"
+    polygon: [[1045.6, 800], [1292.0, 800], [520.3, 485], [454.8, 485]]
+    stop_line: [[812.0, 675], [969.5, 668]]
+masks: []

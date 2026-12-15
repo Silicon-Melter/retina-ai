@@ -8,6 +8,11 @@ the queue in front of the light has no time to drive away. RETINA reads the queu
 picks the route that will be fastest *after* clearing, and turns each light green early enough that its queue
 has gone by the time the ambulance arrives.
 
+<p align="center">
+  <img src="docs/img/early-green.gif" width="420" alt="Simulation: about 25 cars wait at a red light; the light turns green 42 s before the ambulance arrives, the queue drives away and the ambulance passes through an empty lane">
+</p>
+<p align="center"><em>How an early green works, at one junction of a simulated run (SUMO traffic, drawn in Blender on OpenStreetMap buildings).</em></p>
+
 This repository holds the AI and traffic side of the project: perception, the map and digital twin, the
 planner, the central server and the roadside devices. The EMS dispatch app, which talks to the server's API, is a separate
 project and is not included.
@@ -67,6 +72,38 @@ flowchart LR
 5. **Roadside** (`roadside/`) is the hardware next to the camera: a camera relay (MediaMTX) on a Raspberry Pi 5, plus an
    ambulance detector on an NVIDIA Jetson Thor.
 
+## What it looks like
+
+**Perception.** The detector and the queue logic on a public photo. Each box takes the colour of the hand-drawn
+lane it falls in; the per-lane counts come from `perception/perception/queue.py`.
+
+![A queue at a Bangkok junction seen from a footbridge, with a box on every detected vehicle, four tinted lanes, a red stop line and a count and queue length per lane](docs/img/perception-example.jpg)
+
+*Run it yourself: `python scripts/example_photo.py` in `perception/` (needs a CUDA GPU). This photo is not from a
+project camera, and its lane outlines and ground scale are rough, so it shows what the pipeline does, not how
+accurate it is; the measured accuracy is under [Results](#results). Photo: Bernard Spragg, public domain (CC0), via
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bangkok_Traffic._(48058090672).jpg); nearest licence
+plates blurred.*
+
+**Planner.** One run of the experiment, same traffic on both sides, 4 min 10 s after the ambulance (circled) left.
+
+![Two SUMO views of the same road: with pre-emption the ambulance is at the back of a queue; with RETINA's early greens the road is clear and it is two junctions further on](docs/img/sumo-comparison.jpg)
+
+*With pre-emption (left) the ambulance is at the back of a queue. With RETINA's early greens on the same route
+(right) the queues have cleared and it is two junctions further on. It arrived after 587 s with pre-emption and
+452 s with early greens. SUMO, measured signal timings, mid traffic, seed 43: one run, not an average.*
+
+**Field test, 7 December 2026.** The roadside box on a footbridge at a KMITL level crossing, and the live twin it fed.
+
+<p>
+  <img src="docs/img/field-hardware.jpg" width="38%" alt="An open outdoor cabinet on a footbridge holding a Jetson Thor, a network switch and a router">
+  <img src="docs/img/field-twin.jpg" width="60%" alt="3D twin of the level crossing with car models where the camera saw vehicles">
+</p>
+
+*Left: the Jetson Thor, a network switch and a router in an outdoor cabinet, wired to the camera. Right: the twin at
+16:28. Each car model stands for a vehicle the camera saw at that second, placed from its class and map position
+only. Map data © OpenStreetMap contributors.*
+
 ## Repository layout
 
 | Folder | What it is | Main entry points |
@@ -84,6 +121,11 @@ All figures are from the project's own measurements. [`docs/RESULTS.md`](docs/RE
 pass bar set before each test, the data split and the verdict; `perception/docs/design.md` and `planner/docs/design.md` have the method.
 
 **Planner (simulation, SUMO 1.28, Hua Chiew Hospital area, Bangkok)**
+
+![Map of the simulated network: every road, 38 traffic lights, the usual route to the hospital and 20 other start points](docs/img/network.svg)
+
+*The test network, drawn from the simulation's own files: 3,596 roads, 38 traffic lights, the usual 2.5 km route to
+Hua Chiew Hospital, and the 20 other start points of test E3. Road data © OpenStreetMap contributors.*
 
 | Test | Result |
 |---|---|
@@ -142,9 +184,10 @@ python -m net.build --config config/huachiew_wide.yaml          # road network f
 python -m sim.demand --config config/huachiew_wide.yaml --levels mid
 python -m sim.run --config config/huachiew_wide.yaml --mode planner --level mid --seed 0   # ~1 min, prints the trip
 
-# perception: tests, then the live service on a video file of your own
+# perception: tests, the example on a public photo (CUDA GPU), then the live service on your own video
 cd ../perception
 pytest
+python scripts/example_photo.py                                 # writes data/example/bangkok.jpg, prints the lane states
 RETINA_INGEST_HOST=127.0.0.1 RETINA_INGEST_TOKEN=<token> \
   python scripts/serve.py --src <video.mp4> --cam 1654 --model dfine_x   # posts lane states to a running server
 ```
@@ -154,8 +197,9 @@ Detector weights download from Hugging Face on first use. The server and roadsid
 
 ## Data and privacy
 
-- **No camera footage, frames, labels or crops are in this repository.** Under Thailand's PDPA they stay on the
-  project's own machines. The tools here run on footage you supply.
+- **No footage, frames, labels or crops from the project's cameras are in this repository.** Under Thailand's
+  PDPA they stay on the project's own machines. The tools here run on footage you supply. The one street photo
+  (`perception/examples/bangkok.jpg`) is a public-domain picture from Wikimedia Commons.
 - The privacy edge sends no pixels: only vehicle class, map position, lane and lane counts.
 - Camera IDs, names and positions refer to public Bangkok traffic cameras.
 - Any patient data in tests and examples is invented.

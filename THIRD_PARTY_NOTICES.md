@@ -15,6 +15,7 @@ The RETINA code is under the MIT licence (`LICENSE`). These parts come from othe
 | Files | Source | Licence |
 |---|---|---|
 | `map/sumo/**/*.osm.xml`, `*.net.xml`, `*.poi.xml`, `planner/net/*.osm.xml.gz`, `planner/net/*_buildings.osm.json.gz`, `server/hub/cams/segments.geojson`, `perception/docs/camera_groups.geojson`, `planner/net/site_9001_rail.json`, and the SUMO networks built from them | [OpenStreetMap](https://www.openstreetmap.org/copyright) | © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/) |
+| `perception/examples/bangkok.jpg`, `docs/img/perception-example.jpg` | Bernard Spragg, ["Bangkok Traffic"](https://commons.wikimedia.org/wiki/File:Bangkok_Traffic._(48058090672).jpg), via Wikimedia Commons; scaled down, nearest licence plates blurred | CC0 (public domain) |
 
 Camera IDs, names and positions refer to the public traffic cameras of the Bangkok Metropolitan Administration (BMA).
 

@@ -19,6 +19,18 @@ All commands below run from inside `perception/`. A CUDA GPU is needed for the d
 
 Footage, frames, labels and model checkpoints go under `data/` (gitignored). The frames show faces and licence plates (PDPA), so they are not published. The scripts expect packed camera-days at `data/raw/<cam>/<YYYY-MM-DD>.parquet` (original JPEG bytes plus a timestamp) (one row per frame with columns `ts, file, md5, jpeg`; any recorder that saves one JPEG per second can be packed into it). Detector weights download from Hugging Face on first use, except `dfine_x_vd` (D-FINE-X fine-tuned on VisDrone), which is read from `data/models/dfine_x_visdrone` and is not included in this repo.
 
+## Try it on a public photo
+
+No footage of your own is needed for this one:
+
+```bash
+python scripts/example_photo.py     # examples/bangkok.jpg -> data/example/bangkok.jpg, prints one LaneState per lane
+```
+
+![The example photo with a box on every detected vehicle, four tinted lanes, a stop line and the count and queue per lane](../docs/img/perception-example.jpg)
+
+The photo (Bernard Spragg, public domain, via Wikimedia Commons) is taken from a footbridge, not from a project camera. Its lane file `examples/bangkok.yaml` is drawn by hand, and its ground scale rests on an assumed lens and lane width, so the output shows what the pipeline does, not how accurate it is. From this low viewpoint the cars hide each other's wheels, which is why the lanes stop about 35 m behind the stop line.
+
 ## How it works
 
 1. **View registration** (`perception/view.py`). Camera 1654 is a PTZ camera that its operator moves. Lanes are drawn on a reference view (the per-pixel median of a time window named in the lane file). Every frame is registered to it by phase correlation, its boxes are moved back by the frame's offset, and frames that do not match the view are skipped.
