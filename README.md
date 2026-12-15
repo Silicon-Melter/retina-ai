@@ -9,9 +9,10 @@ picks the route that will be fastest *after* clearing, and turns each light gree
 has gone by the time the ambulance arrives.
 
 <p align="center">
-  <img src="docs/img/early-green.gif" width="420" alt="Simulation: about 25 cars wait at a red light; the light turns green 42 s before the ambulance arrives, the queue drives away and the ambulance passes through an empty lane">
+  <a href="docs/video/retina-early-greens.mp4"><img src="docs/img/early-green.gif" width="420" alt="Simulation: about 25 cars wait at a red light; the light turns green 42 s before the ambulance arrives, the queue drives away and the ambulance passes through an empty lane"></a>
 </p>
-<p align="center"><em>How an early green works, at one junction of a simulated run (SUMO traffic, drawn in Blender on OpenStreetMap buildings).</em></p>
+<p align="center"><em>How an early green works, at one junction of a simulated run (SUMO traffic, drawn in Blender on OpenStreetMap buildings).</em><br>
+<a href="docs/video/retina-early-greens.mp4"><strong>▶ Watch the full video (51 s)</strong></a>: the problem, the plan and the same trip with and without RETINA.</p>
 
 This repository holds the AI and traffic side of the project: perception, the map and digital twin, the
 planner, the central server and the roadside devices. The EMS dispatch app, which talks to the server's API, is a separate

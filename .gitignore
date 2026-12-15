@@ -28,6 +28,7 @@ __pycache__/
 *.db-wal
 *.db-shm
 
-# The only images in the repository: README figures and the public example photo.
+# The only images and video in the repository: README figures, the simulation video and the public example photo.
 !docs/img/*
+!docs/video/*.mp4
 !perception/examples/bangkok.jpg
